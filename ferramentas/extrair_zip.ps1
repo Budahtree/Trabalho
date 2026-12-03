@@ -1,5 +1,5 @@
 # Extrai um zip corrigindo nomes que o Windows recusa:
-# pontos/espacos no fim, caracteres invalidos, nomes reservados e caminhos compridos.
+# pontos e virgulas no nome, espacos no fim, caracteres invalidos, nomes reservados e caminhos compridos.
 # Uso: colar no PowerShell, ou: powershell -ExecutionPolicy Bypass -File extrair_zip.ps1
 
 $nomeZip = "Projeto_exec_arquitetos_2022_2026-07-19_1942"
@@ -18,8 +18,17 @@ Write-Host "Zip: $($zip.FullName)"
 $invalidos  = [IO.Path]::GetInvalidFileNameChars()
 $reservados = @('CON','PRN','AUX','NUL') + (1..9 | ForEach-Object { "COM$_"; "LPT$_" })
 
-function Limpar([string]$s) {
+function Limpar([string]$s, [bool]$ficheiro) {
     foreach ($c in $invalidos) { $s = $s.Replace([string]$c, '_') }
+    # pontos e virgulas no meio do nome -> "_" (mantem so o ponto da extensao nos ficheiros)
+    $ext0 = ''
+    if ($ficheiro) {
+        $i = $s.LastIndexOf('.')
+        if ($i -gt 0 -and ($s.Length - $i) -le 6 -and $s.Substring($i + 1) -match '^[A-Za-z0-9]+$') {
+            $ext0 = $s.Substring($i); $s = $s.Substring(0, $i)
+        }
+    }
+    $s = ($s -replace '[.,;]+', '_').Trim('_', ' ') + $ext0
     $s = $s.Trim().TrimEnd('.', ' ')
     if ($s -eq '') { $s = '_' }
     if ($reservados -contains $s.Split('.')[0].ToUpper()) { $s = "_$s" }
@@ -40,7 +49,8 @@ $usados = @{}; $ok = 0; $falhas = @(); $alterados = @()
 foreach ($e in $arc.Entries) {
     if ($e.FullName.EndsWith('/') -or $e.FullName.EndsWith('\')) { continue }
     $partes = @($e.FullName -split '[\\/]' | Where-Object { $_ -ne '' })
-    $limpo  = @($partes | ForEach-Object { Limpar $_ })
+    $limpo  = @()
+    for ($k = 0; $k -lt $partes.Count; $k++) { $limpo += Limpar $partes[$k] ($k -eq $partes.Count - 1) }
     $rel = $limpo -join '\'
     $base = $rel; $n = 1
     while ($usados.ContainsKey($rel.ToLower())) {
