@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-02 17:55 (Lisboa), verificação diária automática
-- Email verificado até: 2026-12-02 17:50
+- Data/hora: 2026-12-03 17:52 (Lisboa), verificação diária automática
+- Email verificado até: 2026-12-03 17:50
 
 ## Estado conhecido
 - TEC registadas até à TEC 123 (folha TEC Extra).
@@ -41,3 +41,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-11-30 17:48 (verificação diária): TEC 123 recebida (alterações AVAC bloco A1, 1 300,88 €, aguarda). TEC pendentes: 342 746,49 € (5). Maja informa autos de pavimentação ainda não faturados (auto 05: 6 738,85 €; auto 02 TC-01: 1 998,44 €) - registar quando a fatura chegar.
 - 2026-12-01 17:50 (verificação diária): sem alterações ao mapa. TEC 123: o Pedro pediu esclarecimentos à Oreco (máquina a azoto; comandos não deviam ser extra), continua a aguardar. Oreco enviou preparação dos tetos falsos do SPA piso -1 (pé-direito 3100 mm, sanca de cortinado na entrada SPA/ginásio), sem valor. Faturas Maja, Broadway Malyan e Casa Ferreira ainda não chegaram.
 - 2026-12-02 17:55 (verificação diária): faturas Broadway Malyan (ENC-044) registadas: FT-263 2/2992 paisagismo 12 500 € + IVA (06/10, vencida a 05/11, 2ª via) e FT-264 2/3048 arquitetura quartos 16 416 € + IVA (27/11, vence 27/12); enviadas pela Sandra para validação. ENC-044 faturado 47 441 € de 123 500 €. Faturas 2/2916 (34 475 €) e 2/2917 (8 750 €) referidas nas faturas mas não constam do mapa - confirmar. TEC 123: comandos (528,25 €) a retirar, aguarda TEC revista. Maja: autos AM05 e TC01 AM02 aprovados pelo Pedro (sem fatura). CCTV Strong Charon reviu a proposta em baixa (sem adjudicação). Tetos SPA: preparação aprovada com sanca n.º 2.
+- 2026-12-03 17:52 (verificação diária): fatura Maja FT FA.2026A/512 (30/11, pronto pagamento, IVA autoliquidado) registada como FT-265 na ENC-037: 8 737,29 € (auto 05 6 738,85 € + auto TC01 n.º 1 1 998,44 €). ENC-037 faturado 145 515,77 € de 191 806,79 €. CCTV: Sérgio prefere aluguer a 60 meses (ainda sem adjudicação). Oreco: tetos falsos do SPA com alturas definidas na reunião de 03/12 (sem valor). Sem novas TEC nem aprovações.
