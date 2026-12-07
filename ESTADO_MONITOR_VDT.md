@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-04 17:55 (Lisboa), verificação diária automática
-- Email verificado até: 2026-12-04 17:50
+- Data/hora: 2026-12-07 17:55 (Lisboa), verificação diária automática
+- Email verificado até: 2026-12-07 17:50
 
 ## Estado conhecido
 - TEC registadas até à TEC 123 (folha TEC Extra).
@@ -43,3 +43,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-02 17:55 (verificação diária): faturas Broadway Malyan (ENC-044) registadas: FT-263 2/2992 paisagismo 12 500 € + IVA (06/10, vencida a 05/11, 2ª via) e FT-264 2/3048 arquitetura quartos 16 416 € + IVA (27/11, vence 27/12); enviadas pela Sandra para validação. ENC-044 faturado 47 441 € de 123 500 €. Faturas 2/2916 (34 475 €) e 2/2917 (8 750 €) referidas nas faturas mas não constam do mapa - confirmar. TEC 123: comandos (528,25 €) a retirar, aguarda TEC revista. Maja: autos AM05 e TC01 AM02 aprovados pelo Pedro (sem fatura). CCTV Strong Charon reviu a proposta em baixa (sem adjudicação). Tetos SPA: preparação aprovada com sanca n.º 2.
 - 2026-12-03 17:52 (verificação diária): fatura Maja FT FA.2026A/512 (30/11, pronto pagamento, IVA autoliquidado) registada como FT-265 na ENC-037: 8 737,29 € (auto 05 6 738,85 € + auto TC01 n.º 1 1 998,44 €). ENC-037 faturado 145 515,77 € de 191 806,79 €. CCTV: Sérgio prefere aluguer a 60 meses (ainda sem adjudicação). Oreco: tetos falsos do SPA com alturas definidas na reunião de 03/12 (sem valor). Sem novas TEC nem aprovações.
 - 2026-12-04 17:55 (verificação diária): TEC 102 Rev01 (tetos falsos bloco A) aprovada na reunião de obra de 26/11, enviada pela Oreco a 04/12: 131 122,35 € (antes 129 828,54 €, aguardava). Executa a Transcabo's (ex-SCRS, orçamento 058) via Oreco; Pedro deu ok a 04/12. PA-010 (estimativa 100 000 €) passa a Incluir = N para não duplicar (efeito líquido +31 122,35 €). TEC aprovadas: 3 771 486,38 € (103); pendentes 212 917,95 € (4: 109, 110, 122, 123). Moldow enviou 3 propostas para a garrafeira (não adjudicadas).
+- 2026-12-07 17:55 (verificação diária): Suspended anulou a FT B/215 (por falta de pagamento) e emitiu a FT B/221 de 07/12 com o mesmo valor (5 962,50 € + IVA 1 371,38 €, pronto pagamento); FT-257 atualizada (n.º e data), continua por pagar. Sem novas TEC nem aprovações: aprovadas 3 771 486,38 € (103), pendentes 212 917,95 € (4). Sem registo: coletes e capacetes de visitas (Success Weekend, pagamento de 50%, fora do CAPEX da obra); proposta final ASSA ABLOY do painel exterior e orçamento de artesanato da Casa do Esparto (não adjudicados).
