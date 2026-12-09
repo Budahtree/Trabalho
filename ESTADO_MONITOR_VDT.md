@@ -3,12 +3,12 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-09 09:55 (Lisboa), verificação pedida pelo Pedro
-- Email verificado até: 2026-12-09 09:50
+- Data/hora: 2026-12-09 17:55 (Lisboa), verificação diária automática
+- Email verificado até: 2026-12-09 17:47
 
 ## Estado conhecido
-- TEC registadas até à TEC 123 (folha TEC Extra).
-- TEC a aguardar aprovação: 102, 109 (pedido esclarecimento), 110, 123, 122 (pedida decomposição em preços unitários). Por receber: TEC dos tetos de pladur (SCR via Oreco) e dos revestimentos de paredes e tetos (via Oreco).
+- TEC registadas até à TEC 124 (folha TEC Extra).
+- TEC a aguardar aprovação: 109 (pedido esclarecimento), 110 (pedido parecer a 09/12), 122 (pedida decomposição em preços unitários).
 - Masternatura: adjudicação registada na ENC-064 (68 905,58 €), não na Por Adjudicar. Chapas PT Mendes & Faustino (PA-025) marcadas como Adjudicado (encomenda automática na linha 156 das Encomendas).
 - Autos de outubro (Contratual n.º 34 e TNC n.º 37, € 223 395,35) enviados pela Oreco a 04/11 para aprovação.
 
@@ -46,3 +46,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-07 17:55 (verificação diária): Suspended anulou a FT B/215 (por falta de pagamento) e emitiu a FT B/221 de 07/12 com o mesmo valor (5 962,50 € + IVA 1 371,38 €, pronto pagamento); FT-257 atualizada (n.º e data), continua por pagar. Sem novas TEC nem aprovações: aprovadas 3 771 486,38 € (103), pendentes 212 917,95 € (4). Sem registo: coletes e capacetes de visitas (Success Weekend, pagamento de 50%, fora do CAPEX da obra); proposta final ASSA ABLOY do painel exterior e orçamento de artesanato da Casa do Esparto (não adjudicados).
 - 2026-12-08 17:50 (verificação diária): sem alterações ao mapa. Sem novas TEC, aprovações, adjudicações nem faturas. Suspended: FT B/221 (FT-257) continua por pagar. Visita da Broadway Malyan ao quarto modelo marcada para 15/12. Alisha O'Reilly contratada como consultora para a abertura do IN TEMPO (sem valor no mapa).
 - 2026-12-09 09:55 (pedido do Pedro): divisória do PT adjudicada à Rolear ON (proposta 2640399 00 de 23/11, rede de separação transformador/equipamentos com porta de correr): 2 206,51 € + IVA, 100% na adjudicação. Pedro deu 'Avança' a 09/12. Nova linha PA-026 na Por Adjudicar (Adjudicado), que entra no bloco automático das Encomendas (linha 157). TEC 102: Pedro avisou a Oreco que vão desaparecer bastantes sancas e o preço terá de ser ajustado (nota na obs, valor sem alteração). TEC aprovadas 3 771 486,38 € (103); pendentes 212 917,95 € (4).
+- 2026-12-09 17:55 (verificação diária): TEC 123 Rev01 (só desmontagem da unidade VRF do bar A1, sem comandos) aprovada a 09/12: 772,63 €; TEC 123 inicial (1 300,88 €) passa a Reprovado. TEC 124 (portas metálicas pivotantes dos blocos A e D, a forrar a pedra) recebida e aprovada a 09/12: saldo 558,52 € (5 793,30 a mais, 5 234,78 a menos; pedido para validar a porta da casa das máquinas). TEC aprovadas: 3 772 817,53 € (105); pendentes 211 617,07 € (3: 109, 110, 122). Sandra (Winds): pagamentos pendentes condicionados ao reforço de saldo da conta da Valeandro. Sem novas faturas.
