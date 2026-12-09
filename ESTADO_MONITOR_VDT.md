@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-08 17:50 (Lisboa), verificação diária automática
-- Email verificado até: 2026-12-08 17:47
+- Data/hora: 2026-12-09 09:55 (Lisboa), verificação pedida pelo Pedro
+- Email verificado até: 2026-12-09 09:50
 
 ## Estado conhecido
 - TEC registadas até à TEC 123 (folha TEC Extra).
@@ -45,3 +45,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-04 17:55 (verificação diária): TEC 102 Rev01 (tetos falsos bloco A) aprovada na reunião de obra de 26/11, enviada pela Oreco a 04/12: 131 122,35 € (antes 129 828,54 €, aguardava). Executa a Transcabo's (ex-SCRS, orçamento 058) via Oreco; Pedro deu ok a 04/12. PA-010 (estimativa 100 000 €) passa a Incluir = N para não duplicar (efeito líquido +31 122,35 €). TEC aprovadas: 3 771 486,38 € (103); pendentes 212 917,95 € (4: 109, 110, 122, 123). Moldow enviou 3 propostas para a garrafeira (não adjudicadas).
 - 2026-12-07 17:55 (verificação diária): Suspended anulou a FT B/215 (por falta de pagamento) e emitiu a FT B/221 de 07/12 com o mesmo valor (5 962,50 € + IVA 1 371,38 €, pronto pagamento); FT-257 atualizada (n.º e data), continua por pagar. Sem novas TEC nem aprovações: aprovadas 3 771 486,38 € (103), pendentes 212 917,95 € (4). Sem registo: coletes e capacetes de visitas (Success Weekend, pagamento de 50%, fora do CAPEX da obra); proposta final ASSA ABLOY do painel exterior e orçamento de artesanato da Casa do Esparto (não adjudicados).
 - 2026-12-08 17:50 (verificação diária): sem alterações ao mapa. Sem novas TEC, aprovações, adjudicações nem faturas. Suspended: FT B/221 (FT-257) continua por pagar. Visita da Broadway Malyan ao quarto modelo marcada para 15/12. Alisha O'Reilly contratada como consultora para a abertura do IN TEMPO (sem valor no mapa).
+- 2026-12-09 09:55 (pedido do Pedro): divisória do PT adjudicada à Rolear ON (proposta 2640399 00 de 23/11, rede de separação transformador/equipamentos com porta de correr): 2 206,51 € + IVA, 100% na adjudicação. Pedro deu 'Avança' a 09/12. Nova linha PA-026 na Por Adjudicar (Adjudicado), que entra no bloco automático das Encomendas (linha 157). TEC 102: Pedro avisou a Oreco que vão desaparecer bastantes sancas e o preço terá de ser ajustado (nota na obs, valor sem alteração). TEC aprovadas 3 771 486,38 € (103); pendentes 212 917,95 € (4).
