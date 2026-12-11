@@ -3,12 +3,12 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-11 (Lisboa), pedido do Pedro
-- Email verificado até: 2026-12-11 09:39
+- Data/hora: 2026-12-11 17:55 (Lisboa), verificação diária automática
+- Email verificado até: 2026-12-11 17:48
 
 ## Estado conhecido
 - TEC registadas até à TEC 125 (folha TEC Extra).
-- TEC a aguardar aprovação: 109 (pedido esclarecimento), 110 (arquitetos a 10/12: substrato e rega já estão no contrato, não são trabalhos a mais), 122 (pedida decomposição em preços unitários), 125 (lajetas do bloco A, 29 665,93 €; a TEC 115 deu-as como sem custo).
+- TEC a aguardar aprovação: 109 (pedido esclarecimento), 110 (arquitetos a 10/12: substrato e rega já estão no contrato; orçamento Nutrofertil do substrato 39 816 € / 54 406,80 € + IVA 6%), 125 (lajetas do bloco A, 29 665,93 €; a 11/12 o Pedro pediu à Oreco a revisão com o trabalho a menos contratual de cerca de 126 000 €).
 - Masternatura: adjudicação registada na ENC-064 (68 905,58 €), não na Por Adjudicar. Chapas PT Mendes & Faustino (PA-025) marcadas como Adjudicado (encomenda automática na linha 156 das Encomendas).
 - Autos de outubro (Contratual n.º 34 e TNC n.º 37, € 223 395,35) enviados pela Oreco a 04/11 para aprovação.
 
@@ -49,3 +49,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-09 17:55 (verificação diária): TEC 123 Rev01 (só desmontagem da unidade VRF do bar A1, sem comandos) aprovada a 09/12: 772,63 €; TEC 123 inicial (1 300,88 €) passa a Reprovado. TEC 124 (portas metálicas pivotantes dos blocos A e D, a forrar a pedra) recebida e aprovada a 09/12: saldo 558,52 € (5 793,30 a mais, 5 234,78 a menos; pedido para validar a porta da casa das máquinas). TEC aprovadas: 3 772 817,53 € (105); pendentes 211 617,07 € (3: 109, 110, 122). Sandra (Winds): pagamentos pendentes condicionados ao reforço de saldo da conta da Valeandro. Sem novas faturas.
 - 2026-12-10 17:58 (verificação diária): TEC 125 recebida (lajetas de betão branco 60x40 nas coberturas do bloco A, 889 m2 x 33,37 € = 29 665,93 €, aguarda; a TEC 115 aprovada a 17/11 deu as lajetas como trabalho em contrato, sem custo - confirmar). TEC 110: parecer dos arquitetos Freire Oliveira (substrato de 40 cm e adaptação da rega fazem parte da cobertura ajardinada contratada, não são trabalhos a mais) anotado na obs. Rolear vai faturar as propostas 2640326 00 (grelha de ventilação, 2 318,40 €; nova PA-027 Adjudicado, a confirmar a adjudicação) e 2640361 00 (já na ENC-062). TEC aprovadas 3 772 817,53 € (105); pendentes 241 283,00 € (4: 109, 110, 122, 125). Sem registo: memo CCTV Strong Charon (esclarecimentos, aluguer a 60 meses ainda por fechar); pedido do novobanco para atualizar a análise financeira.
 - 2026-12-11 (pedido do Pedro): sem novas TEC, aprovações, faturas ou adjudicações desde 10/12 17:48; mapa sem alterações. Lidos: agenda da reunião de direção de 11/12 (Pedro: correções da auditoria ambiental de 7/12; RNET), relatório 'Perspetivas 09/12' do Miguel Ângelo (só registo fotográfico), tarifas Blueotter 2027. Rascunhos do Pedro (resposta aos arquitetos sobre a TEC 110, CCTV, novobanco, cabides) ainda não enviados. TEC aprovadas 3 772 817,53 € (105); pendentes 241 283,00 € (4: 109, 110, 122, 125).
+- 2026-12-11 17:55 (verificação diária): TEC 122 (estação elevatória) aprovada pelo Pedro a 11/12 pelo valor da proposta, 26 805,44 € (abertura das valas pode ir para o César, ajustando depois o valor). TEC 125: o Pedro pediu à Oreco para incluir o trabalho a menos contratual (cerca de 126 000 €); aguarda revisão. TEC 110: orçamento Nutrofertil do substrato (806 m3: 39 816 € + IVA 6% com recolha; 54 406,80 € + IVA 6% entregue), não adjudicado. TEC aprovadas 3 799 622,97 € (106); pendentes 214 477,56 € (3: 109, 110, 125). Sem registo: CCTV ainda em discussão (Pedro propôs 24 000 € em CAPEX e 839 € em OPEX; o José Pais não aceita a atualização anual integral da renda); estereotomia do teto exterior do SPA (sem valor); ações da direção de 11/12 (pagamentos da Valeandro sem a Oreco; resposta ao novobanco; RNET).
