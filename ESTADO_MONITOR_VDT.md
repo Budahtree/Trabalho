@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-10 17:58 (Lisboa), verificação diária automática
-- Email verificado até: 2026-12-10 17:48
+- Data/hora: 2026-12-11 (Lisboa), pedido do Pedro
+- Email verificado até: 2026-12-11 09:39
 
 ## Estado conhecido
 - TEC registadas até à TEC 125 (folha TEC Extra).
@@ -48,3 +48,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-09 09:55 (pedido do Pedro): divisória do PT adjudicada à Rolear ON (proposta 2640399 00 de 23/11, rede de separação transformador/equipamentos com porta de correr): 2 206,51 € + IVA, 100% na adjudicação. Pedro deu 'Avança' a 09/12. Nova linha PA-026 na Por Adjudicar (Adjudicado), que entra no bloco automático das Encomendas (linha 157). TEC 102: Pedro avisou a Oreco que vão desaparecer bastantes sancas e o preço terá de ser ajustado (nota na obs, valor sem alteração). TEC aprovadas 3 771 486,38 € (103); pendentes 212 917,95 € (4).
 - 2026-12-09 17:55 (verificação diária): TEC 123 Rev01 (só desmontagem da unidade VRF do bar A1, sem comandos) aprovada a 09/12: 772,63 €; TEC 123 inicial (1 300,88 €) passa a Reprovado. TEC 124 (portas metálicas pivotantes dos blocos A e D, a forrar a pedra) recebida e aprovada a 09/12: saldo 558,52 € (5 793,30 a mais, 5 234,78 a menos; pedido para validar a porta da casa das máquinas). TEC aprovadas: 3 772 817,53 € (105); pendentes 211 617,07 € (3: 109, 110, 122). Sandra (Winds): pagamentos pendentes condicionados ao reforço de saldo da conta da Valeandro. Sem novas faturas.
 - 2026-12-10 17:58 (verificação diária): TEC 125 recebida (lajetas de betão branco 60x40 nas coberturas do bloco A, 889 m2 x 33,37 € = 29 665,93 €, aguarda; a TEC 115 aprovada a 17/11 deu as lajetas como trabalho em contrato, sem custo - confirmar). TEC 110: parecer dos arquitetos Freire Oliveira (substrato de 40 cm e adaptação da rega fazem parte da cobertura ajardinada contratada, não são trabalhos a mais) anotado na obs. Rolear vai faturar as propostas 2640326 00 (grelha de ventilação, 2 318,40 €; nova PA-027 Adjudicado, a confirmar a adjudicação) e 2640361 00 (já na ENC-062). TEC aprovadas 3 772 817,53 € (105); pendentes 241 283,00 € (4: 109, 110, 122, 125). Sem registo: memo CCTV Strong Charon (esclarecimentos, aluguer a 60 meses ainda por fechar); pedido do novobanco para atualizar a análise financeira.
+- 2026-12-11 (pedido do Pedro): sem novas TEC, aprovações, faturas ou adjudicações desde 10/12 17:48; mapa sem alterações. Lidos: agenda da reunião de direção de 11/12 (Pedro: correções da auditoria ambiental de 7/12; RNET), relatório 'Perspetivas 09/12' do Miguel Ângelo (só registo fotográfico), tarifas Blueotter 2027. Rascunhos do Pedro (resposta aos arquitetos sobre a TEC 110, CCTV, novobanco, cabides) ainda não enviados. TEC aprovadas 3 772 817,53 € (105); pendentes 241 283,00 € (4: 109, 110, 122, 125).
