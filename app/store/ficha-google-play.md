@@ -53,7 +53,7 @@ Sobrevivência, Espaço, Arcada, Multijogador, Ficção científica
 https://poeira-estelar.web.app
 
 ## Política de privacidade (URL)
-https://poeira-estelar.web.app/privacidade.html
+https://poeira-estelar.web.app/privacidade.html (termos de utilização: https://poeira-estelar.web.app/termos.html)
 
 ## URL para apagar a conta (pedido na secção "Segurança dos dados")
 https://poeira-estelar.web.app/privacidade.html#apagar

@@ -7,7 +7,7 @@ Já está pronto:
   - ecrã inteiro;
   - "Entrar com Apple" ativado (a Apple obriga a ter, porque o jogo tem login Google);
 - **capturas para a App Store** no tamanho que a Apple pede (6,9", 1320×2868): pasta `store/capturas-iphone/`;
-- **política de privacidade**: https://poeira-estelar.web.app/privacidade.html;
+- **política de privacidade**: https://poeira-estelar.web.app/privacidade.html (termos de utilização: https://poeira-estelar.web.app/termos.html);
 - **textos da loja**: os mesmos da Google Play, em `store/ficha-google-play.md`.
 
 A Apple **não tem** a regra dos 12 testers durante 14 dias. A revisão costuma demorar 1 a 2 dias.

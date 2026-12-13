@@ -2,7 +2,7 @@
 
 Já está pronto:
 - **projeto Android** (pasta `android/`): ícone, ecrã de arranque, modo vertical e ecrã inteiro. Já compilado e testado;
-- **política de privacidade**: https://poeira-estelar.web.app/privacidade.html;
+- **política de privacidade**: https://poeira-estelar.web.app/privacidade.html (termos de utilização: https://poeira-estelar.web.app/termos.html);
 - **ficha da loja**: textos, respostas aos questionários e imagens, em `store/ficha-google-play.md` e na pasta `store/`.
 
 O resto fazes tu, no Mac, seguindo os passos abaixo.
