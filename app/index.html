@@ -275,7 +275,8 @@ h3{font-size:19px;margin:14px 0 6px}
 
 <div class="ov" id="shop"><div class="pan">
   <div class="top"><h2>Hangar</h2><span class="coins"><i></i><span id="scoins">0</span></span></div>
-  <p class="sub">Compra naves com créditos ou com bilhetes das missões. Cada nave começa com poderes diferentes, e as marcadas com ★ têm um poder especial que não se encontra em mais lado nenhum. Ao comprar escolhes uma das duas armas, para sempre.</p>
+  <p class="sub">Compra naves com créditos ou com bilhetes das missões. Cada nave começa com poderes diferentes, e as marcadas com ★ têm um poder especial que não se encontra em mais lado nenhum. Ao comprar escolhes uma das duas armas.</p>
+  <button class="btn gold" id="respb">🔁 Trocar arma principal · 4,99 €</button>
   <div class="grid" id="grid"></div>
   <button class="btn alt" id="shopx">Voltar</button>
 </div></div>
@@ -1292,18 +1293,27 @@ function renderShop(){
   $('scoins').textContent=SAVE.coins;
 }
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)charDetail(b.dataset.id)});
+$('respb').addEventListener('click',()=>respecInfo(SAVE.sel));
+const RESPEC_PR='4,99 €';
+function respecInfo(id){const c=CH[id],o=SAVE.own[id];if(!o||!o.w){charDetail(id);return}
+  const n=(o.tree||[]).length,other=c.ws.find(w=>w!==o.w);
+  modal('Trocar arma principal','<p class="sub" style="text-align:left">Este item deixa-te escolher de novo a arma principal da <b>'+esc(c.name)+'</b>. Arma atual: <b>'+esc(WEAP[o.w].names[0])+'</b>. Alternativa: <b>'+esc(WEAP[other].names[0])+'</b>.</p><div class="warn">Atenção: a <b>árvore de evolução desta nave volta a zero</b>'+(n?' (perdes as '+n+' melhorias que tens)':'')+' e os créditos gastos nela <b>não são devolvidos</b>. As outras naves, os créditos que tens e o resto do progresso não mudam.</div><p class="sub" style="text-align:left">Preço: <b style="color:var(--gold)">'+RESPEC_PR+'</b> por cada troca.</p>',
+   [['Comprar · '+RESPEC_PR,'gold',()=>buyRespec(id)],['Voltar','alt',()=>charDetail(id)]])}
+function buyRespec(id){if(window.__peBuy){window.__peBuy('respec',()=>grantRespec(id));return}
+  modal('Compras na app','<p class="sub" style="text-align:left">A troca de arma vai poder ser comprada na app do Poeira Estelar para Android e iPhone, que está quase a sair.</p>',[['Percebi','']])}
+function grantRespec(id){const o=SAVE.own[id];if(!o)return false;o.w=null;o.tree=[];persist();renderShop();refreshMenu();if(NR)pres(lobbyPres());banner('Árvore de evolução reposta. Escolhe a nova arma!');charDetail(id);return true}
 function charDetail(id){
   const c=CH[id],o=SAVE.own[id];
   const stats='<p class="sub" style="text-align:left;margin:4px 0">'+esc(c.desc)+' Casco '+(100+c.hp)+' · velocidade '+Math.round(c.spd*100)+'%</p><p class="sub" style="text-align:left;margin:4px 0">Começa com: <b>'+esc(startTxt(id))+'</b></p>'+(SPS[id]?'<div class="spc">★ Poder especial, só desta nave: <b>'+esc(SPEC[SPS[id]].name)+'</b>. '+esc(SPEC[SPS[id]].d)+'</div>':'');
   if(o&&o.w){
-    modal(c.name,stats+weaponBlock(o.w)+'<p class="sub" style="text-align:left">A outra arma ('+esc(WEAP[c.ws.find(w=>w!==o.w)].names[0])+') ficou para trás: a escolha é definitiva.</p>',[[SAVE.sel===id?'Já está em uso':'Usar esta nave','',()=>{SAVE.sel=id;persist();renderShop();refreshMenu();if(NR)pres(lobbyPres())}],['Fechar','alt']]);
+    modal(c.name,stats+weaponBlock(o.w)+'<p class="sub" style="text-align:left">A outra arma ('+esc(WEAP[c.ws.find(w=>w!==o.w)].names[0])+') ficou para trás. Só podes mudar com o item «Trocar arma principal».</p>',[[SAVE.sel===id?'Já está em uso':'Usar esta nave','',()=>{SAVE.sel=id;persist();renderShop();refreshMenu();if(NR)pres(lobbyPres())}],['🔁 Trocar arma · '+RESPEC_PR,'gold',()=>respecInfo(id)],['Fechar','alt']]);
     return;
   }
   const owned=!!o,tix=owned?-1:bestTicket(c.price),can=owned||tix>=0||SAVE.coins>=c.price;
   const pick=wid=>{const go=()=>{if(!SAVE.own[id]){const t=bestTicket(c.price);if(t>=0)SAVE.tk.splice(t,1);else{if(SAVE.coins<c.price)return;SAVE.coins-=c.price}}SAVE.own[id]={w:wid,tree:[]};SAVE.sel=id;persist();renderShop();refreshMenu();sfx('evo');if(NR)pres(lobbyPres())};
-    modal('Tens a certeza?','<p>Vais escolher <b>'+esc(WEAP[wid].names[0])+'</b> para '+esc(c.name)+'.</p><div class="warn">Esta escolha é definitiva: não poderás trocar para a outra arma.</div>',[['Sim, escolher','gold',go],['Voltar','alt',()=>charDetail(id)]])};
+    modal('Tens a certeza?','<p>Vais escolher <b>'+esc(WEAP[wid].names[0])+'</b> para '+esc(c.name)+'.</p><div class="warn">Depois de escolhida, só poderás trocar com o item pago «Trocar arma principal» ('+RESPEC_PR+'), que põe a árvore de evolução desta nave a zero.</div>',[['Sim, escolher','gold',go],['Voltar','alt',()=>charDetail(id)]])};
   const btn=wid=>'<button class="btn" data-w="'+wid+'"'+(can?'':' disabled')+'>'+(owned?'Escolher esta arma':tix>=0?'Usar bilhete com esta arma':'Comprar ('+c.price+') com esta arma')+'</button>';
-  modal(c.name,stats+(owned?'':'<p class="sub" style="text-align:left;margin:4px 0">Preço: <b style="color:var(--gold)">'+c.price+' créditos</b> (tens '+SAVE.coins+')'+(tix>=0?'. Tens um bilhete que serve para esta nave!':'.')+'</p>')+'<div class="warn">Escolhe uma das duas armas. Depois de escolhida, não há volta atrás.</div>'+c.ws.map(w=>weaponBlock(w,btn(w))).join(''),[['Fechar','alt']]);
+  modal(c.name,stats+(owned?'':'<p class="sub" style="text-align:left;margin:4px 0">Preço: <b style="color:var(--gold)">'+c.price+' créditos</b> (tens '+SAVE.coins+')'+(tix>=0?'. Tens um bilhete que serve para esta nave!':'.')+'</p>')+'<div class="warn">'+(owned?'Escolhe a nova arma para esta nave.':'Escolhe uma das duas armas. Para trocar mais tarde é preciso o item pago «Trocar arma principal» ('+RESPEC_PR+').')+'</div>'+c.ws.map(w=>weaponBlock(w,btn(w))).join(''),[['Fechar','alt']]);
   for(const b of $('mbody').querySelectorAll('[data-w]'))b.addEventListener('click',()=>{const w=b.dataset.w;show('mod',false);pick(w)});
 }
 function renderTree(){
@@ -1448,6 +1458,7 @@ function drawMenuBg(){const mx=RT*45;drawWorld({menu:1,cx:mx,cy:Math.sin(RT*.3)*
 refreshMenu();
 initCloud();
 window.__game={get state(){return state},get MODE(){return MODE},get G(){return G},get PL(){return PL},get MY(){return MY},get SAVE(){return SAVE},get CV(){return CV},setT:v=>{G.T=v},persist,startRun,DRAW,lit,wellCell,
+ grantRespec,
  grantFx(k){if(!FXP[k]||SAVE.fxo.includes(k))return false;SAVE.fxo.push(k);persist();banner('Novo efeito desbloqueado: '+FXP[k].n+'!');if($('fxs').classList.contains('show'))renderFx();return true},
  addCoins(n,t){SAVE.coins+=n|0;persist();if(t)banner(t);if(state==='menu')refreshMenu()},
  roomCode:()=>state==='lobby'&&CODE?CODE:'',
