@@ -20,6 +20,7 @@ import {
 } from 'firebase/database';
 import { Capacitor } from '@capacitor/core';
 import { firebaseConfig } from './firebase-config.js';
+import { initSocial } from './social.js';
 
 const SAVE_KEY = 'poeira-estelar-save';
 const UID_KEY = 'pe-uid';
@@ -36,7 +37,7 @@ const EMU = local && new URLSearchParams(location.search).has('emu');
 const PROJECT = 'demo-poeira-estelar';
 const config = EMU
   ? { apiKey: 'demo', projectId: PROJECT, authDomain: PROJECT + '.firebaseapp.com',
-      databaseURL: 'http://127.0.0.1:9000?ns=' + PROJECT }
+      databaseURL: 'http://127.0.0.1:9000?ns=' + PROJECT + '-default-rtdb' }
   : firebaseConfig;
 
 if (!config.apiKey || !config.projectId) {
@@ -59,6 +60,9 @@ function start() {
     connectFirestoreEmulator(fs, '127.0.0.1', 8080);
     connectDatabaseEmulator(rtdb, '127.0.0.1', 9000);
   }
+
+  // Amigos, convites e chat (só para contas).
+  const socialApi = initSocial({ auth, rtdb });
 
   // ---------- conta ----------
   let resolved = false;
@@ -327,6 +331,7 @@ function start() {
     if (!confirm('Apagar a conta e TODO o progresso para sempre? Isto não se pode desfazer.')) return;
     const u = auth.currentUser;
     try {
+      await socialApi.cleanup();
       await deleteDoc(doc(fs, 'saves', u.uid));
       await deleteUser(u);
       localStorage.removeItem(SAVE_KEY);

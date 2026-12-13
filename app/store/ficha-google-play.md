@@ -79,11 +79,11 @@ https://poeira-estelar.web.app/privacidade.html#apagar
 - Categoria: **Jogo**
 - Violência: **sim, violência de fantasia/desenho animado** contra criaturas não humanas (monstros do espaço), sem sangue.
 - Sangue, sexo, linguagem imprópria, drogas, jogo a dinheiro: **não**
-- Interação entre utilizadores: **sim** (multijogador online), mas **sem chat**. Os jogadores só veem o nome de jogador uns dos outros.
+- Interação entre utilizadores: **sim**: multijogador online e **chat de texto só entre amigos** (é preciso aceitar a amizade ou usar o código de convite). Tem filtro de palavrões, denúncia e bloqueio.
 - Partilha de localização: **não**
 - Compras digitais: **não** (por agora)
 
-Resultado esperado: PEGI 7 ou similar.
+Resultado esperado: PEGI 7 ou 12 com o aviso "Os utilizadores interagem".
 
 ### Público-alvo
 **13 anos ou mais** (13–15, 16–17, 18+). Não escolher idades abaixo de 13, porque isso obriga às regras do programa "Famílias".
@@ -97,6 +97,8 @@ Resultado esperado: PEGI 7 ou similar.
   - **Informações pessoais > Nome**: opcional; finalidade *Gestão de contas*
   - **Informações pessoais > IDs do utilizador**: obrigatório; finalidades *Funcionalidade da app* e *Gestão de contas*
   - **Atividade na app > Outras ações** (progresso do jogo): obrigatório; finalidade *Funcionalidade da app*
+  - **Mensagens > Outras mensagens na app** (chat entre amigos): opcional; finalidade *Funcionalidade da app*
+  - **Atividade na app > Outro conteúdo gerado pelo utilizador** (nome de jogador, lista de amigos): opcional; finalidade *Funcionalidade da app*
 
 ### App governamental / financeira / saúde / notícias
 Não, não, não, não.

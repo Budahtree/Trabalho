@@ -74,12 +74,13 @@ No App Store Connect, na tua app:
 - **URL de suporte** e **URL de marketing:** https://poeira-estelar.web.app
 - **Política de privacidade (URL):** https://poeira-estelar.web.app/privacidade.html
 - **Categoria:** Jogos > Ação (secundária: Arcada)
-- **Classificação etária:** questionário. Responde "Violência de desenhos animados ou fantasia: pouco frequente/ligeira" e "não" a tudo o resto. Resultado esperado: 9+.
+- **Classificação etária:** questionário. Responde "Violência de desenhos animados ou fantasia: pouco frequente/ligeira" e "não" ao resto, exceto **"Conteúdo gerado pelo utilizador / comunicação entre utilizadores": sim** (o chat entre amigos). O jogo já cumpre a regra 1.2 da Apple: filtro de palavrões, botão **Denunciar**, botão **Bloquear** e email de contacto na ficha.
 - **Privacidade da app** ("Recolha de dados"): **Sim, recolhemos dados**:
   - *Informações de contacto > Endereço de email*: funcionalidade da app; associado à identidade; sem rastreio
   - *Informações de contacto > Nome*: funcionalidade da app; associado à identidade; sem rastreio
   - *Identificadores > ID do utilizador*: funcionalidade da app; associado à identidade; sem rastreio
   - *Conteúdo do utilizador > Conteúdo de jogo*: funcionalidade da app; associado à identidade; sem rastreio
+  - *Conteúdo do utilizador > Outro conteúdo do utilizador* e *Emails ou mensagens de texto* (chat entre amigos): funcionalidade da app; associado à identidade; sem rastreio
 - **Preço:** Gratuito. **Disponibilidade:** todos os países, ou os que quiseres.
 - **Compilação:** escolhe a versão que enviaste no passo 7.
 - **Informações para a revisão:** não é preciso conta de demonstração, porque dá para jogar como convidado. Nas notas escreve: *"Game can be played without an account (guest mode). Sign in is optional and only used to sync progress between devices. Account deletion: menu Conta > Apagar conta e progresso."*
