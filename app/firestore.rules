@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Progresso do jogo: cada conta só lê e escreve o seu.
+    match /saves/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+                   && request.resource.data.keys().hasOnly(['save', 'updated'])
+                   && request.resource.data.save is map;
+    }
+    // Compras (skins, naves premium, sem anúncios): só o servidor escreve,
+    // depois de confirmar o pagamento na Apple/Google. O jogador só lê.
+    match /entitlements/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

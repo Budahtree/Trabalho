@@ -1,0 +1,11 @@
+{
+  "appId": "pt.poeiraestelar.app",
+  "appName": "Poeira Estelar",
+  "webDir": "dist",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com", "apple.com"]
+    }
+  }
+}

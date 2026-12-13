@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && $room.matches(/^pe-[a-z0-9]{4}$/)",
+        "peers": {
+          "$peer": {
+            ".write": "auth != null && $peer.matches(/^[A-Za-z0-9_-]{6,40}$/) && (!data.exists() || data.child('uid').val() === auth.uid) && (!newData.exists() || newData.child('uid').val() === auth.uid)",
+            ".validate": "newData.hasChildren(['uid', 'pr', 't'])",
+            "uid": { ".validate": "newData.isString()" },
+            "pr": { ".validate": "newData.isString() && newData.val().length < 20000" },
+            "t": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
