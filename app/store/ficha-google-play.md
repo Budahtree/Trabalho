@@ -4,12 +4,15 @@
 Poeira Estelar
 
 ## Descrição breve (máx. 80)
-Sobrevive 15 minutos a hordas de monstros do espaço, sozinho ou com 3 amigos!
+Viaja de Plutão ao Sol contra hordas de monstros, sozinho ou com 3 amigos!
 
 ## Descrição completa (máx. 4000)
-Ficaste preso num setor infestado de monstros do espaço. A frota de resgate chega daqui a 15 minutos. Consegues aguentar?
+O Sistema Solar foi invadido por monstros do espaço. Parte de Plutão e abre caminho, planeta a planeta, até ao Sol. Consegues chegar ao fim da viagem?
 
 Poeira Estelar é um jogo de sobrevivência espacial feito para jogar com um só dedo. A tua nave dispara sozinha: tu só tens de te desviar, apanhar cristais de energia e escolher as melhorias certas, enquanto centenas de monstros te cercam por todos os lados.
+
+★ 10 SETORES, DE PLUTÃO AO SOL
+Plutão, Neptuno, Úrano, Saturno, Júpiter, Marte, Lua, Vénus, Mercúrio e o Sol: cada setor tem o seu aspeto, os seus perigos e mais dificuldade. Para avançar tens de encontrar 1, 2 ou 3 artefactos perdidos, guardados por monstros de elite.
 
 ★ HORDAS GIGANTES
 Larvas, medusas, caranguejos espaciais, vermes blindados e piratas que disparam de longe. Cercos em anel, muralhas de monstros e enxames, cada vez mais rápidos e mais perigosos.
@@ -35,7 +38,7 @@ Usa os créditos na árvore de evolução, cumpre missões para ganhar naves gr�
 ★ O TEU PROGRESSO SEMPRE CONTIGO
 Entra com Google ou email e continua no mesmo ponto noutro telemóvel.
 
-Partidas de 15 minutos, perfeitas para jogar em qualquer lado. Boa sorte, piloto!
+Partidas curtas, perfeitas para jogar em qualquer lado. Boa sorte, piloto!
 
 ## Categoria
 Jogos > Ação (ou Arcada)
