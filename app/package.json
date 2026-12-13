@@ -9,12 +9,14 @@
     "build": "npm run sync && vite build",
     "emulators": "firebase emulators:start --project demo-poeira-estelar",
     "deploy": "npm run build && firebase deploy",
-    "android": "npm run build && npx cap sync android && npx cap open android"
+    "android": "npm run build && npx cap sync android && npx cap open android",
+    "ios": "npm run build && npx cap sync ios && npx cap open ios"
   },
   "dependencies": {
     "@capacitor-firebase/authentication": "^8.7.0",
     "@capacitor/android": "^8.7.1",
     "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4",
     "firebase": "^12.19.0"

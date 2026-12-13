@@ -301,6 +301,9 @@ function start() {
     return t !== undefined ? t : 'Não foi possível entrar (' + (c || (e && e.message) || 'erro') + ').';
   }
 
+  // "Continuar com Apple" só no iPhone (na web e no Android precisa de configuração extra na Apple).
+  if (Capacitor.getPlatform() !== 'ios') $('aca').hidden = true;
+
   const open = () => { msg(''); renderAccount(); $('menu').classList.remove('show'); $('acct').classList.add('show'); };
   const close = () => { $('acct').classList.remove('show'); $('menu').classList.add('show'); };
   $('acctb').addEventListener('click', open);
