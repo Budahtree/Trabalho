@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Poeira Estelar</string>
+    <string name="title_activity_main">Poeira Estelar</string>
+    <string name="package_name">pt.poeiraestelar.app</string>
+    <string name="custom_url_scheme">pt.poeiraestelar.app</string>
+</resources>

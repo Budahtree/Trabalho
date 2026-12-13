@@ -25,6 +25,10 @@ const SAVE_KEY = 'poeira-estelar-save';
 const UID_KEY = 'pe-uid';
 const $ = (id) => document.getElementById(id);
 const native = Capacitor.isNativePlatform();
+if (native) {
+  // App: ecrã inteiro, sem barra de estado por cima do jogo.
+  import('@capacitor/status-bar').then(({ StatusBar }) => StatusBar.hide()).catch(() => {});
+}
 
 // Emuladores locais (só para testes no computador): abre com ?emu=1
 const local = ['localhost', '127.0.0.1'].includes(location.hostname);
