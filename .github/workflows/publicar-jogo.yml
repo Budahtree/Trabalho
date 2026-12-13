@@ -1,0 +1,34 @@
+# Publica o Poeira Estelar em https://poeira-estelar.web.app
+# sempre que há alterações ao jogo neste ramo.
+name: Publicar jogo
+
+on:
+  push:
+    branches: [claude/ecstatic-lovelace-n8srkf]
+    paths: ['app/**', 'espaco/**', '.github/workflows/publicar-jogo.yml']
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Instalar
+        working-directory: app
+        run: npm ci
+      - name: Construir
+        working-directory: app
+        run: npm run build
+      - name: Publicar no Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_POEIRA_ESTELAR }}
+          projectId: poeira-estelar
+          channelId: live
+          entryPoint: ./app
