@@ -47,7 +47,7 @@ Jogos > Ação (ou Arcada)
 Sobrevivência, Espaço, Arcada, Multijogador, Ficção científica
 
 ## Email de contacto
-info.poeira.estrelar@gmail.com (público na loja; usar também como email de suporte na App Store)
+(email a criar; fica público na loja e serve também de suporte na App Store)
 
 ## Website
 https://poeira-estelar.web.app

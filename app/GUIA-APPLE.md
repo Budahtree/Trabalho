@@ -72,7 +72,7 @@ No App Store Connect, na tua app:
 - **Capturas de ecrã (iPhone 6,9"):** as imagens de `store/capturas-iphone/`.
 - **Texto promocional / Descrição / Palavras-chave:** copia de `store/ficha-google-play.md`. Palavras-chave sugeridas: `espaço,naves,sobrevivência,hordas,monstros,arcada,multijogador,roguelike`
 - **URL de suporte** e **URL de marketing:** https://poeira-estelar.web.app
-- **Email de contacto (App Review e suporte):** info.poeira.estrelar@gmail.com
+- **Email de contacto (App Review e suporte):** o email do jogo (a criar)
 - **Política de privacidade (URL):** https://poeira-estelar.web.app/privacidade.html
 - **Categoria:** Jogos > Ação (secundária: Arcada)
 - **Classificação etária:** questionário. Responde "Violência de desenhos animados ou fantasia: pouco frequente/ligeira" e "não" ao resto, exceto **"Conteúdo gerado pelo utilizador / comunicação entre utilizadores": sim** (o chat entre amigos). O jogo já cumpre a regra 1.2 da Apple: filtro de palavrões, botão **Denunciar**, botão **Bloquear** e email de contacto na ficha.
