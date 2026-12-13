@@ -633,7 +633,7 @@ function resize(){
   const b=document.createElement('canvas');b.width=Math.max(2,W>>2);b.height=Math.max(2,H>>2);const y=b.getContext('2d'),g2=y.createRadialGradient(b.width*.4,b.height*.35,0,b.width/2,b.height/2,Math.hypot(b.width,b.height)*.7);g2.addColorStop(0,'#141c40');g2.addColorStop(.6,'#080c22');g2.addColorStop(1,'#04050e');y.fillStyle=g2;y.fillRect(0,0,b.width,b.height);bgc=b;
 }
 addEventListener('resize',resize);resize();
-function resetWorld(){Object.assign(G,{T:0,EN:[],BU:[],GE:[],PK:[],FX:[],TX:[],ORB:[],kills:0,spawnAcc:0,evI:0,boss:null,champ:null,chT:0,chOwner:null,xp:0,lvl:1,next:need(1),pending:0,upN:0,ph:'play',upWait:0,co:0,nid:1,evs:[],evId:1,eliteT:55,shake:0,result:null,calcT:0,ES:[],metT:1,bk:0,mk:0,bw:null})}
+function resetWorld(){Object.assign(G,{T:0,EN:[],BU:[],GE:[],PK:[],FX:[],TX:[],ORB:[],kills:0,spawnAcc:0,evI:0,boss:null,champ:null,chT:0,chOwner:null,xp:0,lvl:1,next:need(1),pending:0,upN:0,ph:'play',upWait:0,co:0,nid:1,evs:[],evId:1,eliteT:40,shake:0,result:null,calcT:0,ES:[],metT:1,bk:0,mk:0,bw:null})}
 resetWorld();
 
 /* ---- terrain: asteroids, nebulas, black holes ---- */
@@ -664,8 +664,8 @@ function nearestPl(x,y){let b=null,bd=1e18;for(const p of PL){if(p.dead)continue
 function edgeOf(p,dx,dy,m){const t=Math.min((VW/2+m)/(Math.abs(dx)||1e-6),(VH/2+m)/(Math.abs(dy)||1e-6));return[p.x+dx*t,p.y+dy*t]}
 function spawnPos(){const a=alivePl();const p=a.length?a[ri(a.length)]:PL[0];const an=rnd(0,TAU);return edgeOf(p,Math.cos(an),Math.sin(an),30)}
 function nScale(){return 1+.55*(PL.length-1)}
-function spawn(type,x,y,elite){const b=ET[type];let sc=(1+G.T/140)*(b.boss?1+G.T/200:1)*nScale();if(type==='guardiao')sc=(1+G.T/240)*nScale();if(elite)sc*=8;const e={id:G.nid++,type,x,y,r:b.r*(elite?1.35:1),hp:b.hp*sc,max:b.hp*sc,spd:b.spd*rnd(.92,1.08),dmg:b.dmg*(elite?1.5:1),xp:b.xp*(elite?5:1),col:b.col,boss:!!b.boss,el:!!elite,kx:0,ky:0,fl:0,lo:0,lb:0,lt2:0,lm:0,slow:0,ph:rnd(0,TAU),dc:3,ds:0,dead:false,met:!!b.met,sc:rnd(1,2.5)};if(e.met){const a=rnd(0,TAU);e.vx=Math.cos(a)*b.spd;e.vy=Math.sin(a)*b.spd;e.v=ri(2)}pushRocks(e,e.r,0);G.EN.push(e);return e}
-function typeFor(){const T=G.T,w=[['esporo',T<300?10:6],['traca',T>40?5:0],['besouro',T>100?3+T/90:0],['caracol',T>210?1.5+T/150:0],['pirata',T>150?1.2+T/220:0]];let s=0;for(const a of w)s+=a[1];let r=Math.random()*s;for(const a of w){if((r-=a[1])<0)return a[0]}return'esporo'}
+function spawn(type,x,y,elite){const b=ET[type];let sc=(1+G.T/110)*(b.boss?1+G.T/150:1)*nScale();if(type==='guardiao')sc=(1.3+G.T/180)*nScale();if(elite)sc*=8;const e={id:G.nid++,type,x,y,r:b.r*(elite?1.35:1),hp:b.hp*sc,max:b.hp*sc,spd:b.spd*rnd(.98,1.15)*(1+G.T/1500),dmg:b.dmg*(elite?1.8:1),xp:b.xp*(elite?5:1),col:b.col,boss:!!b.boss,el:!!elite,kx:0,ky:0,fl:0,lo:0,lb:0,lt2:0,lm:0,slow:0,ph:rnd(0,TAU),dc:3,ds:0,dead:false,met:!!b.met,sc:rnd(1,2.5)};if(e.met){const a=rnd(0,TAU);e.vx=Math.cos(a)*b.spd;e.vy=Math.sin(a)*b.spd;e.v=ri(2)}pushRocks(e,e.r,0);G.EN.push(e);return e}
+function typeFor(){const T=G.T,w=[['esporo',T<300?10:6],['traca',T>25?6:0],['besouro',T>70?3+T/70:0],['caracol',T>170?1.5+T/120:0],['pirata',T>110?1.5+T/170:0]];let s=0;for(const a of w)s+=a[1];let r=Math.random()*s;for(const a of w){if((r-=a[1])<0)return a[0]}return'esporo'}
 function doEvent(k){
   if(k==='ring'){const a=alivePl();const t=a.length?a[ri(a.length)]:PL[0];const R=Math.hypot(VW,VH)*.55,n=Math.round(Math.min(110,45+G.T/7)*(1+.3*(PL.length-1)));for(let i=0;i<n&&G.EN.length<650;i++){const an=i/n*TAU;spawn(G.T>300&&i%4===0?'besouro':'esporo',t.x+Math.cos(an)*R,t.y+Math.sin(an)*R)}netfx({k:'n',t:'Estás cercado!'});sfx('boss');return}
   if(k==='wall'){const a=alivePl();const t=a.length?a[ri(a.length)]:PL[0];const an=rnd(0,TAU),c=Math.cos(an),sn=Math.sin(an),D=Math.max(VW,VH)*.62,n=Math.round(Math.min(120,50+G.T/6)*(1+.3*(PL.length-1)));for(let i=0;i<n&&G.EN.length<650;i++){const off=(i/(n-1)-.5)*VW*1.6,dep=(i%3)*26;spawn(G.T>400&&i%5===0?'caracol':'traca',t.x+c*(D+dep)-sn*off,t.y+sn*(D+dep)+c*off)}netfx({k:'n',t:'Uma muralha de monstros aproxima-se!'});sfx('boss');return}
@@ -781,14 +781,14 @@ function simStep(dt){
     if(!p.dead&&p.ld.sp!=='gravidade'&&coreAt(p.x,p.y)){p.hp-=30*dt;if(p.local&&p.hurtT<=0){p.hurtT=.18;sfx('hurt')}}
   }
   const extra=PL.length-1;
-  const cap=Math.min(MODE==='host'?260:460,(14+G.T*.62)*(1+.3*extra)+(G.champ?40:0));
-  G.spawnAcc+=dt*(1.2+G.T/60+Math.max(0,cap-G.EN.length)*.8);if(G.spawnAcc>8)G.spawnAcc=8;
+  const cap=Math.min(MODE==='host'?280:480,(18+G.T*.8)*(1+.3*extra)+(G.champ?40:0));
+  G.spawnAcc+=dt*(1.8+G.T/45+Math.max(0,cap-G.EN.length)*.8);if(G.spawnAcc>8)G.spawnAcc=8;
   while(G.spawnAcc>=1&&G.EN.length<cap){const q=spawnPos(),ty=typeFor(),k=Math.max(1,Math.min(1+ri(G.T>60?6:3),Math.floor(G.spawnAcc)));G.spawnAcc-=k;for(let i=0;i<k;i++)spawn(ty,q[0]+rnd(-28,28),q[1]+rnd(-28,28))}
-  G.eliteT-=dt;if(G.eliteT<=0){G.eliteT=45;const q=spawnPos();spawn(typeFor(),q[0],q[1],true)}
+  G.eliteT-=dt;if(G.eliteT<=0){G.eliteT=35;const q=spawnPos();spawn(typeFor(),q[0],q[1],true)}
   G.metT-=dt;if(G.metT<=0){G.metT=2.5;let n=0;for(const e of G.EN)if(e.met)n++;if(n<5+2*PL.length){const q=spawnPos();const m=spawn('meteoro',q[0],q[1]);const t=nearestPl(m.x,m.y);if(t){const a=Math.atan2(t.y-m.y,t.x-m.x)+rnd(-.7,.7);m.vx=Math.cos(a)*16;m.vy=Math.sin(a)*16}}}
   buildGrid();
   const far=Math.hypot(VW,VH)*.75+100;
-  const dmgK=Math.min(1.4,.4+G.T/380);
+  const dmgK=Math.min(2.4,.6+G.T/260);
   for(const e of G.EN){
     if(e.dead)continue;
     const t=nearestPl(e.x,e.y);if(!t)break;
@@ -796,14 +796,14 @@ function simStep(dt){
     if(e.met){e.x+=e.vx*dt;e.y+=e.vy*dt;e.fl-=dt;pushRocks(e,e.r,0);if(d>far*1.6)e.dead=true;continue}
     let sp=e.spd*(e.slow>G.T?.5:1)*envSlow(e.x,e.y);
     if(!e.boss&&wellPull(e,dt,1.2)){e.hp-=150*dt;e.fl=.05;if(e.hp<=0){kill(e);continue}}
-    if(e.type==='pirata'){e.sc-=dt;if(e.sc<=0&&d<340){e.sc=2.3;const a=Math.atan2(dy,dx);G.ES.push({x:e.x+dx*14,y:e.y+dy*14,vx:Math.cos(a)*150,vy:Math.sin(a)*150,l:3,dm:9*(1+G.T/400),id:G.nid++})}}
+    if(e.type==='pirata'){e.sc-=dt;if(e.sc<=0&&d<400){e.sc=1.7;const a=Math.atan2(dy,dx);G.ES.push({x:e.x+dx*14,y:e.y+dy*14,vx:Math.cos(a)*185,vy:Math.sin(a)*185,l:3,dm:14*(1+G.T/280),id:G.nid++})}}
     if(e.boss){e.dc-=dt;if(e.dc<=0){e.dc=e.type==='guardiao'?2.4:3.5;e.ds=.6}if(e.ds>0){e.ds-=dt;sp*=3}}
     let wx=0,wy=0;if(e.type==='traca'){const w=Math.sin(RT*4+e.ph)*.6;wx=-dy*w;wy=dx*w}
     if(e.type==='pirata'&&d<250){wx=-dy*.8;wy=dx*.8;const bk=d<170?-.7:0;dx*=bk;dy*=bk}
     e.x+=(dx+wx)*sp*dt+e.kx*dt;e.y+=(dy+wy)*sp*dt+e.ky*dt;pushRocks(e,e.r,Math.abs(sp)*dt*.9,t.x,t.y);
     const dec=Math.min(1,9*dt);e.kx-=e.kx*dec;e.ky-=e.ky*dec;e.fl-=dt;
     if(d>far&&!e.boss){const q=edgeOf(t,dx,dy,30);e.x=q[0];e.y=q[1];pushRocks(e,e.r,0)}
-    for(const p of PL){if(p.dead||p.shT>0||p.tc>=3)continue;if(Math.hypot(p.x-e.x,p.y-e.y)<e.r+11){p.tc++;p.hp-=e.dmg*dmgK*dt;if(p.hurtT<=0){p.hurtT=.18;if(p.local){sfx('hurt');G.shake=Math.max(G.shake,1.2)}}}}
+    for(const p of PL){if(p.dead||p.shT>0||p.tc>=5)continue;if(Math.hypot(p.x-e.x,p.y-e.y)<e.r+11){p.tc++;p.hp-=e.dmg*dmgK*dt;if(p.hurtT<=0){p.hurtT=.18;if(p.local){sfx('hurt');G.shake=Math.max(G.shake,1.2)}}}}
   }
   for(const e of G.EN){if(e.dead)continue;query(e.x,e.y,e.r+40,o=>{if(o.id<=e.id||o.dead)return;let dx=o.x-e.x,dy=o.y-e.y;const d2=dx*dx+dy*dy,m=e.r+o.r;if(d2<m*m&&d2>.01){const d=Math.sqrt(d2),q=(m-d)*.3/d;dx*=q;dy*=q;const be=e.boss?.1:1,bo=o.boss?.1:1;e.x-=dx*be;e.y-=dy*be;o.x+=dx*bo;o.y+=dy*bo}})}
   G.ORB.length=0;
@@ -819,7 +819,7 @@ function simStep(dt){
     if(k.k==='alt'){if(k.own===p.id&&!G.champ){k.got=true;startChallenge(p)}continue}
     k.got=true;
     if(k.k==='coin'){G.co+=k.v;if(p.local)sfx('coin')}
-    else if(k.k==='fruto'){p.hp=Math.min(p.max,p.hp+30);if(p.local){sfx('pick');G.TX.push({x:p.x,y:p.y-20,v:'+30',l:.9,c:'#8dff9a'})}}
+    else if(k.k==='fruto'){p.hp=Math.min(p.max,p.hp+25);if(p.local){sfx('pick');G.TX.push({x:p.x,y:p.y-20,v:'+25',l:.9,c:'#8dff9a'})}}
     else if(k.k==='flor'){for(const m of G.GE)m.pull=p;if(p.local)sfx('pick')}
     else if(k.k==='casulo'){G.pending++;G.co+=10;burst(G.FX,k.x,k.y,'#ffd75a',24,160);dropEss(k.x,k.y-20);sfx('pick')}
     else if(k.k==='bomba'){for(const e of G.EN){if(e.dead||e.met)continue;if((e.x-p.x)**2+(e.y-p.y)**2<420*420)hit(e,e.boss?300:99999,0,0,0,p,true)}netfx({k:'r',x:Math.round(p.x),y:Math.round(p.y),r:420,c:6,d:.5});G.shake=10;sfx('boom');if(p.local)banner('Bomba de pulso!')}
