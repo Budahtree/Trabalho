@@ -870,7 +870,7 @@ function simStep(dt){
     if(e.met){e.x+=e.vx*dt;e.y+=e.vy*dt;e.fl-=dt;pushRocks(e,e.r,0);if(d>far*1.6)e.dead=true;continue}
     let sp=e.spd*(e.slow>G.T?.5:1)*envSlow(e.x,e.y);
     if(!e.boss&&wellPull(e,dt,1.2)){e.hp-=150*dt;e.fl=.05;if(e.hp<=0){kill(e);continue}}
-    if(e.type==='pirata'){e.sc-=dt;if(e.sc<=0&&d<400){e.sc=1.7;const a=Math.atan2(dy,dx);G.ES.push({x:e.x+dx*14,y:e.y+dy*14,vx:Math.cos(a)*185,vy:Math.sin(a)*185,l:3,dm:14*(1+G.T/280)*Math.sqrt(SD.k),id:G.nid++})}}
+    if(e.type==='pirata'){e.sc-=dt;if(e.sc<=0&&d<400){e.sc=2.2;const a=Math.atan2(dy,dx);G.ES.push({x:e.x+dx*14,y:e.y+dy*14,vx:Math.cos(a)*165,vy:Math.sin(a)*165,l:3,dm:7*(1+G.T/400)*Math.sqrt(SD.k),id:G.nid++})}}
     if(e.boss){e.dc-=dt;if(e.dc<=0){e.dc=e.type==='guardiao'?2.4:3.5;e.ds=.6}if(e.ds>0){e.ds-=dt;sp*=3}}
     let wx=0,wy=0;if(e.type==='traca'){const w=Math.sin(RT*4+e.ph)*.6;wx=-dy*w;wy=dx*w}
     if(e.type==='pirata'&&d<250){wx=-dy*.8;wy=dx*.8;const bk=d<170?-.7:0;dx*=bk;dy*=bk}
