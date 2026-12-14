@@ -45,7 +45,7 @@ swap('<div class="ov" id="miss">', `<div class="ov" id="acct"><div class="pan">
 </div></div>
 
 <div class="ov" id="soc"><div class="pan">
-  <h2>Amigos</h2>
+  <h2>Amigos e guilda</h2>
   <div id="sguest" hidden>
     <p class="sub">Para teres amigos, chat e medalhas de convite, entra com uma conta (Google, Apple ou email). É grátis e também guarda o teu progresso.</p>
     <button class="btn gold" id="sacc">Criar conta ou entrar</button>
@@ -57,6 +57,8 @@ swap('<div class="ov" id="miss">', `<div class="ov" id="acct"><div class="pan">
       <div class="code" id="scode">······</div>
       <button class="btn gold" id="sshare">Convidar amigos</button>
     </div>
+    <h3>Guilda</h3>
+    <div class="scard" id="sguild"></div>
     <div class="scard" id="srew"></div>
     <div id="sinv"></div>
     <div id="sreq"></div>
@@ -93,6 +95,7 @@ swap('</style>', `[hidden]{display:none!important}
 #chat .pan{display:flex;flex-direction:column;height:calc(100vh - 40px);height:calc(100dvh - 40px);margin:0 auto}
 .chathd{display:flex;align-items:center;gap:8px}.chathd b{font-size:20px;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chathd span{font-size:13px;opacity:.75}
 .chathd .btn.sm{margin:0}
+.cmn{display:block;font-size:12px;color:var(--gold);margin-bottom:2px}
 #chmenu{display:flex;gap:6px;margin-top:8px}#chmenu .btn{margin:0;flex:1}
 #chlog{flex:1;overflow-y:auto;margin:10px 0;padding:8px;border-radius:14px;background:rgba(0,0,0,.3);display:flex;flex-direction:column;gap:6px}
 .cm{align-self:flex-start;max-width:80%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.12);text-align:left;overflow-wrap:anywhere;font-size:16px}

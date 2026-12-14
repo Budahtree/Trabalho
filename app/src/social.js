@@ -10,6 +10,10 @@
 //   refs/{quemConvidou}/{convidado}  setores concluídos pelo convidado
 //   blocks/{uid}/{bloqueado}  true
 //   reports/{id}     denúncias (só se leem na consola do Firebase)
+// Guildas:
+//   guilds/{gid}     {n: nome, tag, o: líder, c: código, t}
+//   gmem/{gid}/{uid} {n, r: 'o'|'m', s, t}   ugld/{uid} gid   gcodes/{CÓDIGO} gid   gnames/{nome} gid
+//   gban/{gid}/{uid} true (expulsos)   gchat/{gid}/{msg} {f, n, x, t}
 // Só para contas (Google, Apple, email). Convidados veem um aviso para criar conta.
 import {
   ref, set, update, get, remove, onValue, onDisconnect, push, query, limitToLast,
@@ -25,6 +29,8 @@ const INVITE_BONUS = 50;
 const INV_KEY = 'pe-invite-code';
 const READ_KEY = 'pe-chat-read';
 const INV_TTL = 15 * 60 * 1000;
+const GMAX = 30;
+const gkey = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 // Palavras que aparecem com *** no chat (português e inglês).
 const BAD = ['merda', 'caralho', 'crl', 'foda', 'fodas', 'foder', 'fode', 'fodido', 'puta', 'putas', 'porra', 'cona',
@@ -55,6 +61,9 @@ export function initSocial({ auth, rtdb }) {
   let lastStatus = '';
   let lastRs = -1;
   let reads = {};
+  // guilda
+  let gid = null, guild = null, gmem = {}, gOffs = [], gLast = null, gLoaded = false;
+  const gSt = new Map(); // uid -> {st, off}
   try { reads = JSON.parse(localStorage.getItem(READ_KEY) || '{}') || {}; } catch (e) { reads = {}; }
 
   // Código de convite vindo do link (?c=ABC123).
@@ -89,6 +98,7 @@ export function initSocial({ auth, rtdb }) {
     friends.clear();
     reqs = {}; invs = {}; refsVal = {}; prof = null; lastStatus = ''; lastRs = -1;
     if (chatOff) { chatOff(); chatOff = null; }
+    gDetach();
   }
 
   async function begin() {
@@ -110,6 +120,7 @@ export function initSocial({ auth, rtdb }) {
       invs = v; render(); badge();
     }));
     sub(onValue(R('refs/' + uid), (s) => { refsVal = s.val() || {}; render(); checkTiers(); }));
+    sub(onValue(R('ugld/' + uid), (s) => gAttach(s.val() || null)));
     // Presença: online enquanto a app está aberta.
     sub(onValue(R('.info/connected'), async (s) => {
       if (!s.val()) return;
@@ -158,6 +169,8 @@ export function initSocial({ auth, rtdb }) {
     if (n !== prof.n) up.n = n;
     if (sc > (prof.s | 0)) up.s = sc;
     if (Object.keys(up).length) update(R('profiles/' + me), up).catch(() => {});
+    const mine = gid && gmem[me];
+    if (mine && (mine.n !== n || (mine.s | 0) < sc)) update(R('gmem/' + gid + '/' + me), { n, s: Math.max(sc, mine.s | 0) }).catch(() => {});
     if (prof.ref && sc !== lastRs) {
       lastRs = sc;
       set(R('refs/' + prof.ref + '/' + me), sc).catch(() => {});
@@ -223,7 +236,7 @@ export function initSocial({ auth, rtdb }) {
   };
   function markRead(fid) {
     const f = friends.get(fid);
-    reads[fid] = (f && f.last && f.last.t) || now();
+    reads[fid] = fid === '#g' ? ((gLast && gLast.t) || now()) : (f && f.last && f.last.t) || now();
     try { localStorage.setItem(READ_KEY, JSON.stringify(reads)); } catch (e) { /* ignora */ }
     badge();
   }
@@ -237,6 +250,7 @@ export function initSocial({ auth, rtdb }) {
   function badge() {
     let n = Object.keys(reqs).length + liveInvites().length;
     for (const fid of friends.keys()) if (unread(fid)) n++;
+    if (gUnread()) n++;
     $('socdot').hidden = n === 0;
     $('socdot').textContent = n > 9 ? '9+' : String(n);
   }
@@ -333,6 +347,222 @@ export function initSocial({ auth, rtdb }) {
     catch (e) { msg('O teu código é ' + c + '. Envia-o aos teus amigos.'); }
   }
 
+
+  // ---------- guilda ----------
+  function gDetach() {
+    for (const o of gOffs) { try { o(); } catch (e) { /* ignora */ } }
+    gOffs = [];
+    for (const v of gSt.values()) { try { v.off(); } catch (e) { /* ignora */ } }
+    gSt.clear();
+    gid = null; guild = null; gmem = {}; gLast = null; gLoaded = false;
+  }
+  function gAttach(g) {
+    if (g === gid) return;
+    gDetach();
+    gid = g;
+    render(); badge();
+    if (!g) return;
+    gOffs.push(onValue(R('guilds/' + g), (s) => {
+      guild = s.val();
+      if (!guild && gid === g) { remove(R('ugld/' + me)).catch(() => {}); toast('A tua guilda foi desfeita.'); }
+      render();
+    }));
+    gOffs.push(onValue(R('gmem/' + g), (s) => {
+      gmem = s.val() || {};
+      if (gid === g && !gmem[me]) {
+        remove(R('ugld/' + me)).catch(() => {});
+        if (guild) toast('Saíste da guilda ' + guild.n + '.');
+        return;
+      }
+      for (const [u, v] of gSt) if (!gmem[u]) { v.off(); gSt.delete(u); }
+      for (const u in gmem) {
+        if (u === me || gSt.has(u) || friends.has(u)) continue;
+        const v = { st: null, off: () => {} };
+        gSt.set(u, v);
+        let tries = 0, alive = true, offS = null, retry = null;
+        const watch = () => {
+          offS = onValue(R('status/' + u), (x) => { v.st = x.val(); render(); }, () => {
+            v.st = null;
+            if (alive && tries++ < 20) retry = setTimeout(watch, 1500);
+          });
+        };
+        watch();
+        v.off = () => { alive = false; clearTimeout(retry); if (offS) offS(); };
+      }
+      render();
+    }));
+    gOffs.push(onValue(query(R('gchat/' + g), limitToLast(1)), (s) => {
+      let m = null;
+      s.forEach((c) => { m = c.val(); });
+      const prev = gLast;
+      gLast = m;
+      if (gLoaded && m && m.f !== me && (!prev || m.t !== prev.t) && chatWith !== '#g') {
+        toast('🛡 ' + m.n + ': ' + clean(m.x).slice(0, 60), () => openChat('#g'));
+      }
+      gLoaded = true;
+      render(); badge();
+    }, () => {}));
+  }
+  const gUnread = () => !!(gLast && gLast.f !== me && (gLast.t || 0) > (reads['#g'] || 0));
+  const gStatus = (u) => (friends.has(u) ? friends.get(u).st : (gSt.get(u) || {}).st);
+  const gMine = () => !!(guild && guild.o === me);
+
+  async function gNewCode() {
+    for (let i = 0; i < 8; i++) {
+      let c = '';
+      const b = new Uint8Array(6);
+      crypto.getRandomValues(b);
+      for (const x of b) c += CODE_AB[x % CODE_AB.length];
+      if (!(await get(R('gcodes/' + c))).exists()) return c;
+    }
+    throw new Error('code');
+  }
+
+  async function gCreate() {
+    const n = (prompt('Nome da guilda (3 a 20 letras):', '') || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (!n) return;
+    const k = gkey(n);
+    if (n.length < 3 || k.length < 3) { gmsg('O nome precisa de pelo menos 3 letras ou números.'); return; }
+    if (clean(n) !== n) { gmsg('Escolhe outro nome, por favor.'); return; }
+    const sug = k.slice(0, 3).toUpperCase();
+    const tag = (prompt('Sigla da guilda (2 a 4 letras, aparece antes do nome):', sug) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    if (tag.length < 2) { gmsg('A sigla precisa de 2 a 4 letras.'); return; }
+    gmsg('A criar…');
+    try {
+      if ((await get(R('gnames/' + k))).exists()) { gmsg('Já existe uma guilda com esse nome.'); return; }
+      const g = push(R('guilds')).key;
+      const c = await gNewCode();
+      await update(ref(rtdb), {
+        ['guilds/' + g]: { n, tag, o: me, c, t: serverTimestamp() },
+        ['gmem/' + g + '/' + me]: { n: nickNow(), r: 'o', s: secNow(), t: serverTimestamp() },
+        ['ugld/' + me]: g,
+        ['gcodes/' + c]: g,
+        ['gnames/' + k]: g,
+      });
+      gmsg('Guilda criada! Partilha o código ' + c + ' com quem quiseres na guilda.');
+    } catch (e) {
+      gmsg('Não foi possível criar a guilda (' + ((e && (e.code || e.message)) || 'erro') + ').');
+    }
+  }
+
+  async function gJoin() {
+    const c = $('gadd').value.trim().toUpperCase();
+    if (!/^[A-Z0-9]{6}$/.test(c)) { gmsg('O código da guilda tem 6 letras ou números.'); return; }
+    gmsg('A procurar…');
+    try {
+      const g = (await get(R('gcodes/' + c))).val();
+      const info = g && (await get(R('guilds/' + g))).val();
+      if (!info) { gmsg('Não encontrei nenhuma guilda com esse código.'); return; }
+      if ((await get(R('gban/' + g + '/' + me))).exists()) { gmsg('Não podes voltar a entrar nesta guilda.'); return; }
+      const mem = (await get(R('gmem/' + g))).val() || {};
+      if (Object.keys(mem).length >= GMAX) { gmsg('Esta guilda já está cheia (' + GMAX + ' pilotos).'); return; }
+      await update(ref(rtdb), {
+        ['gmem/' + g + '/' + me]: { n: nickNow(), r: 'm', s: secNow(), t: serverTimestamp() },
+        ['ugld/' + me]: g,
+      });
+      if ($('gadd')) $('gadd').value = '';
+      gmsg('Entraste na guilda ' + info.n + '!');
+    } catch (e) {
+      gmsg('Não foi possível entrar (' + ((e && e.code) || 'erro') + ').');
+    }
+  }
+
+  async function gLeave(silent) {
+    if (!gid || !guild) return;
+    const g = gid, info = guild;
+    const others = Object.entries(gmem).filter(([u]) => u !== me).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
+    if (!silent && !confirm(info.o === me && others.length ? 'Sair da guilda? A liderança passa para ' + others[0][1].n + '.' : info.o === me ? 'Sair da guilda? Como és o único membro, a guilda é desfeita.' : 'Sair da guilda ' + info.n + '?')) return;
+    const up = { ['gmem/' + g + '/' + me]: null, ['ugld/' + me]: null };
+    if (info.o === me) {
+      if (others.length) {
+        up['guilds/' + g + '/o'] = others[0][0];
+        up['gmem/' + g + '/' + others[0][0] + '/r'] = 'o';
+      } else {
+        Object.assign(up, { ['guilds/' + g]: null, ['gcodes/' + info.c]: null, ['gnames/' + gkey(info.n)]: null, ['gchat/' + g]: null, ['gban/' + g]: null });
+      }
+    }
+    try { await update(ref(rtdb), up); } catch (e) { if (!silent) gmsg('Não foi possível sair (' + ((e && e.code) || 'erro') + ').'); }
+  }
+
+  async function gKick(u) {
+    const m = gmem[u];
+    if (!gMine() || !m || !confirm('Expulsar ' + m.n + ' da guilda? Não poderá voltar a entrar.')) return;
+    try { await update(ref(rtdb), { ['gmem/' + gid + '/' + u]: null, ['gban/' + gid + '/' + u]: true }); } catch (e) { gmsg('Erro: ' + e.code); }
+  }
+
+  async function gShare() {
+    if (!guild) return;
+    const text = 'Junta-te à minha guilda ' + guild.n + ' [' + guild.tag + '] no Poeira Estelar! 🛡 Vai a Amigos › Guilda e usa o código ' + guild.c + '.';
+    try {
+      const { Capacitor } = await import('@capacitor/core');
+      if (Capacitor.isNativePlatform()) {
+        const { Share } = await import('@capacitor/share');
+        await Share.share({ title: 'Poeira Estelar', text, url: SITE, dialogTitle: 'Convidar para a guilda' });
+        return;
+      }
+    } catch (e) { /* sem plugin */ }
+    if (navigator.share) { try { await navigator.share({ title: 'Poeira Estelar', text, url: SITE }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text + ' ' + SITE); gmsg('Convite copiado.'); } catch (e) { gmsg('O código da guilda é ' + guild.c + '.'); }
+  }
+  const gmsg = (t) => { const el = $('gmsg'); if (el) el.textContent = t || ''; };
+
+  function renderGuild() {
+    const box = $('sguild');
+    box.textContent = '';
+    if (!gid || !guild) {
+      const p = document.createElement('p');
+      p.className = 'sub';
+      p.style.margin = '0 0 6px';
+      p.textContent = gid ? 'A carregar…' : 'Junta-te a uma guilda com o código que te enviarem, ou cria a tua (até ' + GMAX + ' pilotos, com chat de guilda).';
+      box.append(p);
+      if (gid) return;
+      const inr = document.createElement('div');
+      inr.className = 'chatin';
+      inr.innerHTML = '<input class="field" id="gadd" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Código da guilda">';
+      inr.append(btn('Entrar', '', gJoin));
+      box.append(inr, btn('Criar guilda', 'gold', gCreate));
+      box.lastChild.style.margin = '8px 0 0';
+      box.lastChild.style.width = '100%';
+    } else {
+      const mem = Object.entries(gmem).sort((a, b) => ((b[1].r === 'o') - (a[1].r === 'o')) || (!!(gStatus(b[0]) || {}).s - !!(gStatus(a[0]) || {}).s) || a[1].n.localeCompare(b[1].n));
+      const tot = mem.reduce((a, [, v]) => a + (v.s | 0), 0);
+      const hd = document.createElement('div');
+      hd.innerHTML = '<p style="margin:0;font-size:20px"><b style="color:var(--gold)">[' + esc(guild.tag) + ']</b> <b>' + esc(guild.n) + '</b></p><p class="sub" style="margin:4px 0 0">' + mem.length + '/' + GMAX + ' pilotos · ◆ ' + tot + ' planetas no total · código <b>' + esc(guild.c) + '</b></p>';
+      box.append(hd);
+      const acts = document.createElement('div');
+      acts.style.cssText = 'display:flex;gap:6px;margin-top:8px';
+      const ch = btn('Chat da guilda', 'gold', () => openChat('#g'));
+      if (gUnread()) ch.innerHTML = 'Chat da guilda <span class="sdot">!</span>';
+      acts.append(ch, btn('Convidar', 'alt', gShare));
+      for (const b of acts.children) { b.style.flex = '1'; b.style.margin = '0'; }
+      box.append(acts);
+      const code = G() && G().roomCode();
+      for (const [u, v] of mem) {
+        const st = u === me ? { s: 'menu' } : gStatus(u);
+        const on = !!(st && st.s);
+        const d = document.createElement('div');
+        d.className = 'sfr';
+        d.innerHTML = '<i class="' + (on ? 'on' : '') + '"></i><div><b>' + esc(v.n) + (v.r === 'o' ? ' 👑' : '') + (u === me ? ' (tu)' : '') + '</b><small>' + (u === me ? 'online' : on ? ({ menu: 'online', lobby: 'numa sala de grupo', play: 'a jogar' }[st.s] || 'online') : 'offline') + ' · ◆ ' + (v.s | 0) + '/10 planetas</small></div>';
+        if (u !== me && code && on && st.s !== 'play' && !(st.s === 'lobby' && st.r === code)) {
+          d.append(btn('Convidar', 'gold', async (ev) => {
+            ev.target.disabled = true;
+            try { await inviteToRoom(u); ev.target.textContent = 'Enviado ✓'; } catch (e) { ev.target.textContent = 'Erro'; }
+          }));
+        }
+        if (u !== me && gMine()) d.append(btn('✕', 'alt', () => gKick(u)));
+        box.append(d);
+      }
+      const lv = btn('Sair da guilda', 'alt', () => gLeave(false));
+      lv.style.cssText = 'margin:10px 0 0;width:100%';
+      box.append(lv);
+    }
+    const m = document.createElement('p');
+    m.id = 'gmsg';
+    m.className = 'sub';
+    m.style.cssText = 'min-height:1.2em;margin:6px 0 0';
+    box.append(m);
+  }
+
   // ---------- ecrã Amigos ----------
   function render() {
     if (!$('soc').classList.contains('show')) return;
@@ -352,6 +582,11 @@ export function initSocial({ auth, rtdb }) {
     }
     h += '</div><p class="sub" style="font-size:14px;margin:6px 0 0">Cada medalha dá um efeito de nave que podes ligar e desligar em «Efeitos da nave». O amigo convidado ganha ' + INVITE_BONUS + ' créditos.</p>';
     $('srew').innerHTML = h;
+    const keepMsg = $('gmsg') ? $('gmsg').textContent : '';
+    const keepIn = $('gadd') ? $('gadd').value : '';
+    if (!(document.activeElement && document.activeElement.id === 'gadd')) renderGuild();
+    if (keepMsg) gmsg(keepMsg);
+    if ($('gadd')) $('gadd').value = keepIn;
 
     // Convites para jogar
     const iv = liveInvites();
@@ -433,32 +668,36 @@ export function initSocial({ auth, rtdb }) {
 
   // ---------- chat ----------
   function openChat(fid) {
-    const f = friends.get(fid);
+    const isG = fid === '#g';
+    const f = isG ? (guild && { n: '[' + guild.tag + '] ' + guild.n }) : friends.get(fid);
     if (!f) return;
     const st = G() && G().state;
     if (st !== 'menu' && st !== 'lobby') return;
     for (const id of ['menu', 'lobby', 'fxs', 'soc']) $(id).classList.remove('show');
     chatWith = fid;
     $('chn').textContent = f.n;
-    $('chon').textContent = where(f);
+    $('chon').textContent = isG ? Object.keys(gmem).length + ' pilotos' : where(f);
     $('chmenu').hidden = true;
+    $('chblk').hidden = isG;
+    $('chrem').hidden = isG;
     $('chlog').textContent = '';
     $('chat').classList.add('show');
     if (chatOff) chatOff();
-    chatOff = onValue(query(R('chats/' + pairOf(me, fid)), limitToLast(50)), (s) => {
+    chatOff = onValue(query(R(isG ? 'gchat/' + gid : 'chats/' + pairOf(me, fid)), limitToLast(50)), (s) => {
       const log = $('chlog');
       log.textContent = '';
       s.forEach((c) => {
         const m = c.val();
         const d = document.createElement('div');
         d.className = 'cm' + (m.f === me ? ' me' : '');
-        d.textContent = clean(m.x);
+        if (isG && m.f !== me) { const b = document.createElement('b'); b.className = 'cmn'; b.textContent = m.n || 'Piloto'; d.append(b); }
+        d.append(document.createTextNode(clean(m.x)));
         log.append(d);
       });
-      if (!log.children.length) log.innerHTML = '<p class="sub">Diz olá a ' + esc(f.n) + '! Sê simpático: podes denunciar ou bloquear quem não for.</p>';
+      if (!log.children.length) log.innerHTML = isG ? '<p class="sub">Chat da guilda: todos os membros veem estas mensagens. Sê simpático!</p>' : '<p class="sub">Diz olá a ' + esc(f.n) + '! Sê simpático: podes denunciar ou bloquear quem não for.</p>';
       log.scrollTop = log.scrollHeight;
       markRead(fid);
-    }, () => { $('chlog').innerHTML = '<p class="sub">Já não são amigos.</p>'; });
+    }, () => { $('chlog').innerHTML = isG ? '<p class="sub">Já não estás nesta guilda.</p>' : '<p class="sub">Já não são amigos.</p>'; });
   }
   function closeChat() {
     if (chatOff) { chatOff(); chatOff = null; }
@@ -474,7 +713,10 @@ export function initSocial({ auth, rtdb }) {
     if (Date.now() - lastSend < 800) return;
     lastSend = Date.now();
     $('chtx').value = '';
-    try { await set(push(R('chats/' + pairOf(me, chatWith))), { f: me, x: clean(t), t: serverTimestamp() }); }
+    try {
+      if (chatWith === '#g') await set(push(R('gchat/' + gid)), { f: me, n: nickNow(), x: clean(t), t: serverTimestamp() });
+      else await set(push(R('chats/' + pairOf(me, chatWith))), { f: me, x: clean(t), t: serverTimestamp() });
+    }
     catch (e) { $('chtx').value = t; }
   }
 
@@ -530,6 +772,18 @@ export function initSocial({ auth, rtdb }) {
     closeChat();
   });
   $('chrep').addEventListener('click', async () => {
+    if (chatWith === '#g') {
+      if (!guild || !confirm('Denunciar mensagens desta guilda? As últimas 30 mensagens são enviadas para revisão.')) return;
+      try {
+        let log = '';
+        const s = await get(query(R('gchat/' + gid), limitToLast(30)));
+        s.forEach((c) => { const m = c.val(); log += (m.n || '?') + ' (' + m.f + '): ' + m.x + '\n'; });
+        await set(push(R('reports')), { by: me, who: 'guild:' + gid, n: guild.n.slice(0, 20), x: log.slice(0, 3000), t: serverTimestamp() });
+        alert('Denúncia enviada. Obrigado!');
+      } catch (e) { alert('Não foi possível enviar a denúncia.'); }
+      $('chmenu').hidden = true;
+      return;
+    }
     const f = friends.get(chatWith);
     if (!f || !confirm('Denunciar ' + f.n + '? As últimas mensagens desta conversa são enviadas para revisão.')) return;
     const fid = chatWith;
@@ -545,6 +799,7 @@ export function initSocial({ auth, rtdb }) {
     async cleanup() {
       if (!me) return;
       const uid = me;
+      await gLeave(true);
       const fids = [...friends.keys()];
       for (const fid of fids) {
         await remove(R('friends/' + fid + '/' + uid)).catch(() => {});
@@ -553,7 +808,7 @@ export function initSocial({ auth, rtdb }) {
       const code = prof && prof.c;
       const refBy = prof && prof.ref;
       stop();
-      const paths = ['friends/' + uid, 'req/' + uid, 'inv/' + uid, 'refs/' + uid, 'blocks/' + uid, 'status/' + uid];
+      const paths = ['ugld/' + uid, 'friends/' + uid, 'req/' + uid, 'inv/' + uid, 'refs/' + uid, 'blocks/' + uid, 'status/' + uid];
       if (refBy) paths.push('refs/' + refBy + '/' + uid);
       for (const p of paths) await remove(R(p)).catch(() => {});
       await remove(R('profiles/' + uid)).catch(() => {});
