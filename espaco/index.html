@@ -540,6 +540,16 @@ const GW={
  g_pulso:{name:'Campo de força',beh:'aura',ci:2,b:{dm:5,cd:.6,sz:.9},max:10,u:'Escudo Estelar',desc:'Um campo de força fere quem se aproxima.'},
  g_bolotas:{name:'Granadas',beh:'lob',ci:3,b:{dm:22,cd:2.4,n:1,sz:1},max:10,u:'Chuva de Bombas',desc:'Lança granadas que explodem.'},
  g_raio:{name:'Arco iónico',beh:'chain',ci:4,b:{dm:15,cd:1.9,n:1,ch:2},max:10,u:'Tempestade Iónica',desc:'Um raio salta entre inimigos.'},
+ g_feixe:{name:'Feixe de varrimento',beh:'beam',ci:10,b:{dm:12,cd:1.7,n:1,sz:.9},max:10,u:'Lança de Fotões',desc:'Um raio em linha recta atravessa tudo.'},
+ g_missil:{name:'Mísseis teleguiados',beh:'homing',ci:12,b:{dm:9,cd:1.3,n:2,spd:220},max:10,u:'Enxame de Mísseis',desc:'Mísseis que perseguem os inimigos.'},
+ g_minas:{name:'Lança-minas',beh:'mine',ci:5,b:{dm:26,cd:2,n:1,sz:1},max:10,u:'Campo Minado',desc:'Deixa minas que explodem quando os inimigos passam.'},
+ g_drones:{name:'Drones de apoio',beh:'summon',ci:6,b:{dm:5,cd:2.4,n:2,spd:135},max:10,u:'Esquadrilha',desc:'Pequenos drones atacam por ti.'},
+ g_leque:{name:'Canhão de leque',beh:'spread',ci:11,b:{dm:7,cd:1.2,n:3,spd:280,pi:1},max:10,u:'Leque Estelar',desc:'Disparos em leque à tua frente.'},
+ g_radial:{name:'Rajada radial',beh:'burst',ci:3,b:{dm:8,cd:1.7,n:2,spd:300,pi:1},max:10,u:'Coroa de Agulhas',desc:'Dispara em todas as direcções.'},
+ g_onda:{name:'Onda de choque',beh:'nova',ci:13,b:{dm:12,cd:2.3,sz:.9,fx:'push'},max:10,u:'Ruptura Gravítica',desc:'Uma onda empurra e fere quem está à volta.'},
+ g_vortice:{name:'Vórtice',beh:'tornado',ci:7,b:{dm:7,cd:3,n:1,sz:.9},max:10,u:'Furacão Cósmico',desc:'Um vórtice vagueia e tritura inimigos.'},
+ g_orbital:{name:'Ataque orbital',beh:'rain',ci:7,b:{dm:22,cd:1.9,n:1,sz:.9},max:10,u:'Chuva de Estrelas',desc:'Raios caem do espaço sobre os inimigos.'},
+ g_esfera:{name:'Esfera de impacto',beh:'boomer',ci:3,b:{dm:14,cd:1.8,n:1,spd:240,sz:1.1},max:10,u:'Cometa de Ferro',desc:'Uma esfera vai e volta, esmagando inimigos.'},
 };
 const PAS={
  nectar:{name:'Blindagem',desc:'+20 de casco máximo e repara 20.'},
@@ -589,7 +599,7 @@ const ET={
 };
 const ETK=Object.keys(ET);
 const EVENTS=[[50,'ring'],[150,'wall'],[250,'ring'],[420,'wall'],[460,'ring'],[600,'ring'],[680,'wall'],[760,'ring'],[120,'swarm'],[180,'boss'],[300,'swarm'],[360,'boss'],[480,'swarm'],[540,'boss'],[630,'swarm'],[720,'boss'],[780,'swarm'],[840,'boss'],[870,'swarm']].sort((a,b)=>a[0]-b[0]);
-const GOAL=900,MAXW=5;
+const GOAL=900,MAXW=6,MAXP=5;
 
 /* ---- icons ---- */
 function wIcon(beh,col){return mk(52,52,x=>{
@@ -1142,12 +1152,15 @@ function renderInv(){
 /* ================= level up ================= */
 let opts=[],upAt=0,lastEssInv=-1;
 function sigDesc(l){const p=['+16% de dano'];if(l%3===0)p.push('+1 projéctil ou alvo');p.push('recarga mais rápida');return p.join(', ')+'.'}
+// Em grupo, cada arma extra só pode ser usada por um jogador.
+function takenGW(){const t=new Set();if(MODE==='host'){for(const p of PL)if(!p.local)for(const k in(p.ld.lv||{}))if(GW[k])t.add(k)}else if(MODE==='client'){for(const pr of peers()){if(pr.isMe&&pr.sameTab)continue;const lv=pr.presence&&pr.presence.lv;if(lv&&typeof lv==='object')for(const k in lv)if(GW[k]&&lv[k]>0)t.add(k)}}return t}
 function choices(){
   const L=MY.lv,cap=capOf(MY.ev),pool=[];
   if((L.sig|0)<cap)pool.push(['sig',3]);
   const gOwned=Object.keys(L).filter(k=>GW[k]).length;
-  for(const k in GW){const l=L[k]|0;if(l<GW[k].max&&(l||gOwned<MAXW-1))pool.push([k,l===9?2.2:l?1.4:1])}
-  for(const k in PAS)if((L[k]|0)<5)pool.push([k,1]);
+  const tk=takenGW(),pOwned=Object.keys(L).filter(k=>PAS[k]&&L[k]>0).length;
+  for(const k in GW){const l=L[k]|0;if(l<GW[k].max&&(l||(gOwned<MAXW-1&&!tk.has(k))))pool.push([k,l===9?2.2:l?1.4:1])}
+  for(const k in PAS){const l=L[k]|0;if(l<5&&(l||pOwned<MAXP))pool.push([k,1])}
   const def=WEAP[MY.w],es=myEss();let need=-1;if(MY.ev===0&&MY.tr.e1&&!(es>>def.e[0]&1))need=def.e[0];else if(MY.ev===1&&MY.tr.e2&&!(es>>def.e[1]&1))need=def.e[1];
   if(need>=0&&Math.random()<.3)pool.push(['ess'+need,4]);
   const out=[];while(out.length<3&&pool.length){let s=0;for(const a of pool)s+=a[1];let r=Math.random()*s,i=0;for(;i<pool.length-1;i++){if((r-=pool[i][1])<0)break}out.push(pool[i][0]);pool.splice(i,1)}
@@ -1156,12 +1169,12 @@ function choices(){
 function openUp(){
   state='up';joy.on=false;upAt=performance.now();sfx('lvl');opts=choices();
   const lvl=MODE==='client'?(CV.team?CV.team.lv:1):G.lvl;
-  $('uplv').textContent='Nível '+lvl+(MODE==='solo'&&G.pending>1?' · mais '+(G.pending-1)+' por escolher':'');
+  $('uplv').textContent='Nível '+lvl+(MODE==='solo'&&G.pending>1?' · mais '+(G.pending-1)+' por escolher':'')+(MODE!=='solo'?' · em grupo, cada arma só pode ser de um jogador':'');
   $('cards').innerHTML=opts.map((k,i)=>{let name,tag,d,img,cls='';
     if(k==='sig'){const def=WEAP[MY.w],l=MY.lv.sig|0;name=def.names[MY.ev];tag='Arma especial · Nível '+(l+1);d=sigDesc(l);img=ICON[(MY.ev===3?'u_':'w_')+MY.w];cls='sigc'}
     else if(k.startsWith('ess')){const e=ESS[+k.slice(3)];name='Essência de '+e.name;tag='Poder de evolução';d='Necessária para evoluir a tua arma especial.';img=ICON[k];cls='essc'}
     else if(GW[k]){const l=MY.lv[k]|0,nw=Object.keys(MY.lv).filter(q=>GW[q]).length+1;if(l===9){name=GW[k].u;tag='ULTIMATE · Nível 10';d='A forma final: muito mais dano, mais projécteis e recarga rápida.';img=ICON['u_'+k];cls='sigc'}else{name=GW[k].name;tag=l?'Nível '+(l+1)+'/9':'Nova arma ('+(nw+1)+'/'+MAXW+')';d=l?sigDesc(l):GW[k].desc;img=ICON[k]}}
-    else if(PAS[k]){const l=MY.lv[k]|0;name=PAS[k].name;tag=l?'Nível '+(l+1):'Novo!';d=PAS[k].desc;img=ICON[k]}
+    else if(PAS[k]){const l=MY.lv[k]|0,np=Object.keys(MY.lv).filter(q=>PAS[q]&&MY.lv[q]>0).length;name=PAS[k].name;tag=l?'Nível '+(l+1)+'/5':'Novo melhoramento ('+(np+1)+'/'+MAXP+')';d=PAS[k].desc;img=ICON[k]}
     else{name='Reparação';tag='';d='Repara 40 de casco.';img=ICON.cura}
     return '<button class="card '+cls+'" data-i="'+i+'"><img src="'+img+'" alt=""><span><b>'+esc(name)+'</b><em>'+esc(tag)+'</em><small>'+esc(d)+'</small></span></button>'}).join('');
   show('up',true);
@@ -1169,6 +1182,7 @@ function openUp(){
 $('cards').addEventListener('click',e=>{
   const b=e.target.closest('.card');if(!b||state!=='up'||performance.now()-upAt<350)return;
   const k=opts[+b.dataset.i];
+  if(GW[k]&&!(MY.lv[k]|0)&&takenGW().has(k)){banner('O teu companheiro acabou de escolher essa arma. Escolhe outra.');openUp();return}
   if(k==='cura'){if(LPL)LPL.hp=Math.min(LPL.max,LPL.hp+40)}
   else if(k.startsWith('ess')){const i=+k.slice(3);MY.eb|=1<<i;if(LPL)LPL.ess|=1<<i}
   else{MY.lv[k]=(MY.lv[k]|0)+1;if(LPL){calcPl(LPL,false);if(k==='nectar')LPL.hp=Math.min(LPL.max,LPL.hp+20)}}
@@ -1347,7 +1361,7 @@ function renderLobby(){
 $('lstart').addEventListener('click',()=>{if(!IS_HOST)return;pres({ph:'play',s:null});startRun('host')});
 $('lchar').addEventListener('click',()=>{renderShop();show('lobby',false);show('shop',true)});
 $('lleave').addEventListener('click',()=>{leaveRoom();state='menu';hideAll();refreshMenu();show('menu',true)});
-function sendSnap(){if(!NR)return;const s=buildSnap();const lp=LPL?[Math.round(LPL.x),Math.round(LPL.y),+LPL.ang.toFixed(2)]:null;NR.presence({s,p:lp,ch:MY.ch,w:MY.w,nick:MY.nick,fx:MY.fx,host:1,ph:G.result?'lobby':'play'}).catch(()=>{})}
+function sendSnap(){if(!NR)return;const s=buildSnap();const lp=LPL?[Math.round(LPL.x),Math.round(LPL.y),+LPL.ang.toFixed(2)]:null;NR.presence({s,p:lp,ch:MY.ch,w:MY.w,nick:MY.nick,fx:MY.fx,lv:MY.lv,host:1,ph:G.result?'lobby':'play'}).catch(()=>{})}
 let lastPres='';
 function sendMyPres(force){if(!NR||!MY)return;const o={nick:MY.nick,ch:MY.ch,w:MY.w,sp:MY.sp,fx:MY.fx,ev:MY.ev,lv:MY.lv,tb:MY.tb,tr:MY.tr,eb:MY.eb,uc:MY.uc,pk:MY.pk,p:[Math.round(CV.x),Math.round(CV.y),+CV.ang.toFixed(2)]};const js=JSON.stringify(o);if(!force&&js===lastPres)return;lastPres=js;NR.presence(o).catch(()=>{})}
 function checkJoinGame(){if(state!=='lobby'||IS_HOST||!NR)return;const h=hostPeer();if(h&&h.presence.ph==='play'&&h.presence.s&&!h.presence.s.r){MYPEER=myPeerLabel();startRun('client')}}
@@ -1402,7 +1416,7 @@ function drawMenuBg(){const mx=RT*45;drawWorld({menu:1,cx:mx,cy:Math.sin(RT*.3)*
 refreshMenu();
 initCloud();
 window.__game={get state(){return state},get MODE(){return MODE},get G(){return G},get PL(){return PL},get MY(){return MY},get SAVE(){return SAVE},get CV(){return CV},setT:v=>{G.T=v},persist,startRun,DRAW,lit,wellCell,
- grantRespec,
+ grantRespec,choices,takenGW,
  grantFx(k){if(!FXP[k]||SAVE.fxo.includes(k))return false;SAVE.fxo.push(k);persist();banner('Novo efeito desbloqueado: '+FXP[k].n+'!');if($('fxs').classList.contains('show'))renderFx();return true},
  addCoins(n,t){SAVE.coins+=n|0;persist();if(t)banner(t);if(state==='menu')refreshMenu()},
  roomCode:()=>state==='lobby'&&CODE?CODE:'',
