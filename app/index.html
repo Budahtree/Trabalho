@@ -448,16 +448,16 @@ function planet(R,c1,c2,c3,ring,bands){return mk(R*3.4,R*2.6,x=>{const at=x.crea
   if(ring){x.save();x.beginPath();x.rect(-R*2,0,R*4,R*2);x.clip();rg();x.restore()}})}
 function sunSpr(R){return mk(R*3.4,R*3.4,x=>{const co=x.createRadialGradient(0,0,R*.8,0,0,R*1.7);co.addColorStop(0,'rgba(255,190,70,.75)');co.addColorStop(1,'rgba(255,120,20,0)');x.fillStyle=co;x.beginPath();x.arc(0,0,R*1.7,0,TAU);x.fill();const d=x.createRadialGradient(-R*.3,-R*.3,R*.1,0,0,R);d.addColorStop(0,'#fffbe0');d.addColorStop(.55,'#ffd040');d.addColorStop(1,'#ff7a10');x.fillStyle=d;x.beginPath();x.arc(0,0,R,0,TAU);x.fill();for(let i=0;i<9;i++){x.fillStyle='rgba(200,70,0,.25)';x.beginPath();x.arc((hash(i,7)-.5)*R*1.3,(hash(7,i)-.5)*R*1.3,R*(.05+hash(i,i+3)*.1),0,TAU);x.fill()}})}
 const SECT=[
- {n:'Plutão',a:1,k:.7,rk:['#c9d3e0','#b3bfd0','#d8dee8','#a9b6c9'],ro:'#5d6b80',bg:['#1c2c4c','#0b1530','#03060f'],pl:[70,'#f2e4cf','#8c7563','#fff6e6',0,0],rd:.8,wp:.12,np:.32},
- {n:'Neptuno',a:1,k:.8,rk:['#4d6ea6','#3c5d8f','#5b7cb6','#45619a'],ro:'#1f2f58',bg:['#15307a','#081640','#02050f'],pl:[95,'#6f9fff','#18307f','#b8d4ff',0,1],rd:.9,wp:.22,np:.26},
- {n:'Úrano',a:2,k:.9,rk:['#4f8c96','#447e88','#5a9aa4','#3f7480'],ro:'#1f4a52',bg:['#13505a','#082a33','#02080c'],pl:[90,'#a8f4f2','#2b7d8c','#e0ffff',1,0],rd:.95,wp:.26,np:.3},
- {n:'Saturno',a:2,k:1,rk:['#4a5068','#56506a','#3e4a5e','#5a5560'],ro:'#353a4e',bg:['#141c40','#080c22','#04050e'],pl:[90,'#ffd98f','#a06f2c','#ffefc2',1,1],rd:1,wp:.3,np:.24},
- {n:'Júpiter',a:2,k:1.12,rk:['#7a5a46','#6a4e3e','#86644e','#5e4636'],ro:'#3a281e',bg:['#3a2418','#1a0e0a','#060304'],pl:[115,'#ffd2a0','#9c4e26','#fff0d8',0,1],rd:.9,wp:.45,np:.22},
- {n:'Marte',a:2,k:1.25,rk:['#9a4a32','#86402c','#a8563a','#7a3a28'],ro:'#4a1e12',bg:['#40140c','#1c0806','#070202'],pl:[80,'#ff8f5e','#8a2a12','#ffc4a8',0,0],rd:1.15,wp:.3,np:.2},
- {n:'Lua',a:3,k:1.4,rk:['#8a8a90','#7a7a80','#9a9aa0','#6e6e74'],ro:'#3e3e44',bg:['#1a2238','#0a0e1c','#030408'],pl:[110,'#6ab4ff','#1a4a7a','#dfffe8',0,0],rd:1.2,wp:.3,np:.24},
- {n:'Vénus',a:3,k:1.55,rk:['#a08848','#8c763c','#b09452','#7c6a36'],ro:'#4a3e1c',bg:['#4a3a10','#241c08','#080602'],pl:[95,'#fff2b0','#b08a30','#fffbe0',0,1],rd:1,wp:.3,np:.42},
- {n:'Mercúrio',a:3,k:1.7,rk:['#6a625c','#5c5550','#786e66','#524c48'],ro:'#2e2a28',bg:['#3a2a20','#1a120e','#060404'],pl:[60,'#c8bfb4','#5a524c','#efe6da',0,0],rd:1.25,wp:.36,np:.22},
- {n:'Sol',a:3,k:1.9,rk:['#7a3a1a','#8a4420','#6a3016','#963e1a'],ro:'#3a1408',bg:['#5a2008','#2a0c04','#0a0302'],sun:120,rd:.9,wp:.4,np:.34}
+ {n:'Plutão',a:1,k:1,rk:['#c9d3e0','#b3bfd0','#d8dee8','#a9b6c9'],ro:'#5d6b80',bg:['#1c2c4c','#0b1530','#03060f'],pl:[70,'#f2e4cf','#8c7563','#fff6e6',0,0],rd:.8,wp:.12,np:.32},
+ {n:'Neptuno',a:1,k:1.4,rk:['#4d6ea6','#3c5d8f','#5b7cb6','#45619a'],ro:'#1f2f58',bg:['#15307a','#081640','#02050f'],pl:[95,'#6f9fff','#18307f','#b8d4ff',0,1],rd:.9,wp:.22,np:.26},
+ {n:'Úrano',a:2,k:1.85,rk:['#4f8c96','#447e88','#5a9aa4','#3f7480'],ro:'#1f4a52',bg:['#13505a','#082a33','#02080c'],pl:[90,'#a8f4f2','#2b7d8c','#e0ffff',1,0],rd:.95,wp:.26,np:.3},
+ {n:'Saturno',a:2,k:2.35,rk:['#4a5068','#56506a','#3e4a5e','#5a5560'],ro:'#353a4e',bg:['#141c40','#080c22','#04050e'],pl:[90,'#ffd98f','#a06f2c','#ffefc2',1,1],rd:1,wp:.3,np:.24},
+ {n:'Júpiter',a:2,k:2.9,rk:['#7a5a46','#6a4e3e','#86644e','#5e4636'],ro:'#3a281e',bg:['#3a2418','#1a0e0a','#060304'],pl:[115,'#ffd2a0','#9c4e26','#fff0d8',0,1],rd:.9,wp:.45,np:.22},
+ {n:'Marte',a:2,k:3.5,rk:['#9a4a32','#86402c','#a8563a','#7a3a28'],ro:'#4a1e12',bg:['#40140c','#1c0806','#070202'],pl:[80,'#ff8f5e','#8a2a12','#ffc4a8',0,0],rd:1.15,wp:.3,np:.2},
+ {n:'Lua',a:3,k:4.2,rk:['#8a8a90','#7a7a80','#9a9aa0','#6e6e74'],ro:'#3e3e44',bg:['#1a2238','#0a0e1c','#030408'],pl:[110,'#6ab4ff','#1a4a7a','#dfffe8',0,0],rd:1.2,wp:.3,np:.24},
+ {n:'Vénus',a:3,k:5,rk:['#a08848','#8c763c','#b09452','#7c6a36'],ro:'#4a3e1c',bg:['#4a3a10','#241c08','#080602'],pl:[95,'#fff2b0','#b08a30','#fffbe0',0,1],rd:1,wp:.3,np:.42},
+ {n:'Mercúrio',a:3,k:5.9,rk:['#6a625c','#5c5550','#786e66','#524c48'],ro:'#2e2a28',bg:['#3a2a20','#1a120e','#060404'],pl:[60,'#c8bfb4','#5a524c','#efe6da',0,0],rd:1.25,wp:.36,np:.22},
+ {n:'Sol',a:3,k:7,rk:['#7a3a1a','#8a4420','#6a3016','#963e1a'],ro:'#3a1408',bg:['#5a2008','#2a0c04','#0a0302'],sun:120,rd:.9,wp:.4,np:.34}
 ];
 let SEC=3,SD=SECT[3],SALT=0,RKS=null,HERO=null;
 const hs=(x,y)=>hash(x+SALT,y+SALT*3);
@@ -825,7 +825,7 @@ function nearestPl(x,y){let b=null,bd=1e18;for(const p of PL){if(p.dead)continue
 function edgeOf(p,dx,dy,m){const t=Math.min((VW/2+m)/(Math.abs(dx)||1e-6),(VH/2+m)/(Math.abs(dy)||1e-6));return[p.x+dx*t,p.y+dy*t]}
 function spawnPos(){const a=alivePl();const p=a.length?a[ri(a.length)]:PL[0];const an=rnd(0,TAU);return edgeOf(p,Math.cos(an),Math.sin(an),30)}
 function nScale(){return 1+.55*(PL.length-1)}
-function spawn(type,x,y,elite){const b=ET[type];let sc=(1+G.T/110)*(b.boss?1+G.T/150:1)*nScale()*SD.k;if(type==='guardiao')sc=(1.3+G.T/180)*nScale();if(elite)sc*=8;const e={id:G.nid++,type,x,y,r:b.r*(elite?1.35:1),hp:b.hp*sc,max:b.hp*sc,spd:b.spd*rnd(.98,1.15)*(1+G.T/1500),dmg:b.dmg*(elite?1.8:1)*Math.sqrt(SD.k),xp:b.xp*(elite?5:1),col:b.col,boss:!!b.boss,el:!!elite,kx:0,ky:0,fl:0,lo:0,lb:0,lt2:0,lm:0,slow:0,ph:rnd(0,TAU),dc:3,ds:0,dead:false,met:!!b.met,sc:rnd(1,2.5)};if(e.met){const a=rnd(0,TAU);e.vx=Math.cos(a)*b.spd;e.vy=Math.sin(a)*b.spd;e.v=ri(2)}pushRocks(e,e.r,0);G.EN.push(e);return e}
+function spawn(type,x,y,elite){const b=ET[type];let sc=(1+G.T/110)*(b.boss?1+G.T/150:1)*nScale()*SD.k;if(type==='guardiao')sc=(1.3+G.T/180)*nScale()*Math.sqrt(SD.k);if(elite)sc*=8;const e={id:G.nid++,type,x,y,r:b.r*(elite?1.35:1),hp:b.hp*sc,max:b.hp*sc,spd:b.spd*rnd(.98,1.15)*(1+G.T/1500)*(1+.03*(SD.k-1)),dmg:b.dmg*(elite?1.8:1)*Math.pow(SD.k,.6),xp:b.xp*(elite?5:1)*Math.pow(SD.k,.3),col:b.col,boss:!!b.boss,el:!!elite,kx:0,ky:0,fl:0,lo:0,lb:0,lt2:0,lm:0,slow:0,ph:rnd(0,TAU),dc:3,ds:0,dead:false,met:!!b.met,sc:rnd(1,2.5)};if(e.met){const a=rnd(0,TAU);e.vx=Math.cos(a)*b.spd;e.vy=Math.sin(a)*b.spd;e.v=ri(2)}pushRocks(e,e.r,0);G.EN.push(e);return e}
 function typeFor(){const T=G.T,w=[['esporo',T<300?10:6],['traca',T>25?6:0],['besouro',T>70?3+T/70:0],['caracol',T>170?1.5+T/120:0],['pirata',T>110?1.5+T/170:0]];let s=0;for(const a of w)s+=a[1];let r=Math.random()*s;for(const a of w){if((r-=a[1])<0)return a[0]}return'esporo'}
 function doEvent(k){
   if(k==='ring'){const a=alivePl();const t=a.length?a[ri(a.length)]:PL[0];const R=Math.hypot(VW,VH)*.55,n=Math.round(Math.min(110,45+G.T/7)*(1+.3*(PL.length-1)));for(let i=0;i<n&&G.EN.length<650;i++){const an=i/n*TAU;spawn(G.T>300&&i%4===0?'besouro':'esporo',t.x+Math.cos(an)*R,t.y+Math.sin(an)*R)}netfx({k:'n',t:'Estás cercado!'});sfx('boss');return}
@@ -951,7 +951,7 @@ function simStep(dt){
     if(!p.dead&&p.ld.sp!=='gravidade'&&coreAt(p.x,p.y)){p.hp-=30*dt;if(p.local&&p.hurtT<=0){p.hurtT=.18;sfx('hurt')}}
   }
   const extra=PL.length-1;
-  const cap=Math.min(MODE==='host'?280:480,(18+G.T*.8)*(1+.3*extra)*(.85+.15*SD.k)+(G.champ?40:0));
+  const cap=Math.min(MODE==='host'?280:480,(18+G.T*.8)*(1+.3*extra)*(.8+.2*SD.k)+(G.champ?40:0));
   G.spawnAcc+=dt*(1.8+G.T/45+Math.max(0,cap-G.EN.length)*.8);if(G.spawnAcc>8)G.spawnAcc=8;
   while(G.spawnAcc>=1&&G.EN.length<cap){const q=spawnPos(),ty=typeFor(),k=Math.max(1,Math.min(1+ri(G.T>60?6:3),Math.floor(G.spawnAcc)));G.spawnAcc-=k;for(let i=0;i<k;i++)spawn(ty,q[0]+rnd(-28,28),q[1]+rnd(-28,28))}
   G.eliteT-=dt;if(G.eliteT<=0){G.eliteT=35;const q=spawnPos();spawn(typeFor(),q[0],q[1],true)}
@@ -966,7 +966,7 @@ function simStep(dt){
     if(e.met){e.x+=e.vx*dt;e.y+=e.vy*dt;e.fl-=dt;pushRocks(e,e.r,0);if(d>far*1.6)e.dead=true;continue}
     let sp=e.spd*(e.slow>G.T?.5:1)*envSlow(e.x,e.y);
     if(!e.boss&&wellPull(e,dt,1.2)){e.hp-=150*dt;e.fl=.05;if(e.hp<=0){kill(e);continue}}
-    if(e.type==='pirata'){e.sc-=dt;if(e.sc<=0&&d<400){e.sc=2.2;const a=Math.atan2(dy,dx);G.ES.push({x:e.x+dx*14,y:e.y+dy*14,vx:Math.cos(a)*165,vy:Math.sin(a)*165,l:3,dm:7*(1+G.T/400)*Math.sqrt(SD.k),id:G.nid++})}}
+    if(e.type==='pirata'){e.sc-=dt;if(e.sc<=0&&d<400){e.sc=2.2;const a=Math.atan2(dy,dx);G.ES.push({x:e.x+dx*14,y:e.y+dy*14,vx:Math.cos(a)*165,vy:Math.sin(a)*165,l:3,dm:7*(1+G.T/400)*Math.pow(SD.k,.6),id:G.nid++})}}
     if(e.boss){e.dc-=dt;if(e.dc<=0){e.dc=e.type==='guardiao'?2.4:3.5;e.ds=.6}if(e.ds>0){e.ds-=dt;sp*=3}}
     let wx=0,wy=0;if(e.type==='traca'){const w=Math.sin(RT*4+e.ph)*.6;wx=-dy*w;wy=dx*w}
     if(e.type==='pirata'&&d<250){wx=-dy*.8;wy=dx*.8;const bk=d<170?-.7:0;dx*=bk;dy*=bk}
