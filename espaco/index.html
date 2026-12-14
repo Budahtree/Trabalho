@@ -380,7 +380,7 @@ const SECT=[
  {n:'Sol',a:3,k:7,rk:['#7a3a1a','#8a4420','#6a3016','#963e1a'],ro:'#3a1408',bg:['#5a2008','#2a0c04','#0a0302'],sun:120,rd:.9,wp:.4,np:.34}
 ];
 // Dificuldade por planeta: k=vida/dano, tm=velocidade a que a partida aperta, to=inimigos fortes mais cedo (s), wp=buracos negros, ev=ritmo dos eventos, el=intervalo de elites
-[[.75,1,0,.14,1,35],[1.35,1.1,25,.24,.92,30],[1.8,1.2,50,.3,.85,26],[2.35,1.32,80,.36,.78,22],[3,1.45,110,.44,.72,19],[3.8,1.6,140,.48,.66,16],[4.7,1.75,170,.54,.6,14],[5.8,1.9,200,.6,.55,12],[7.2,2.1,240,.66,.5,10],[9,2.3,280,.74,.45,8]].forEach((v,i)=>{const d=SECT[i];d.k=v[0];d.tm=v[1];d.to=v[2];d.wp=v[3];d.ev=v[4];d.el=v[5];d.grp=i>=8});
+[[.64,1.0,0,.14,1.0,40],[1.15,1.08,21,.24,.93,34],[1.53,1.17,42,.3,.87,30],[2.0,1.27,68,.36,.81,25],[2.55,1.38,94,.44,.76,22],[3.23,1.51,119,.48,.71,18],[4.0,1.64,144,.54,.66,16],[4.93,1.76,170,.6,.62,14],[6.12,1.94,204,.66,.57,12],[7.65,2.1,238,.74,.53,9]].forEach((v,i)=>{const d=SECT[i];d.k=v[0];d.tm=v[1];d.to=v[2];d.wp=v[3];d.ev=v[4];d.el=v[5];d.grp=i>=8});
 let SEC=3,SD=SECT[3],SALT=0,RKS=null,HERO=null;
 const hs=(x,y)=>hash(x+SALT,y+SALT*3);
 function heroOf(d){return d.hs||(d.hs=d.sun?sunSpr(d.sun):planet(...d.pl))}
@@ -751,12 +751,12 @@ function nScale(){return 1+.55*(PL.length-1)}
 const HAZ=[null,{k:'vento',n:'Ventos solares',s:1},{k:'granizo',n:'Granizo de cristais',s:2},{k:'detritos',n:'Detritos dos anéis',s:3},{k:'raios',n:'Tempestade eléctrica',s:4},{k:'areia',n:'Tempestade de areia',s:5},{k:'radiacao',n:'Zonas de radiação',s:6},{k:'acido',n:'Chuva ácida',s:7},{k:'labaredas',n:'Labaredas solares',s:8},{k:'erupcao',n:'Erupções do Sol',s:9}];
 let WIND={x:0,y:0,u:0},ACID=0;
 function hazOn(k){const h=HAZ.find(z=>z&&z.k===k);return !!h&&SEC>=h.s}
-function hazK(k){const h=HAZ.find(z=>z&&z.k===k);return (1+.1*(SEC-h.s))*(1+Math.min(G.lvl,60)/35)*(1+G.T/900)}
+function hazK(k){const h=HAZ.find(z=>z&&z.k===k);return .85*(1+.1*(SEC-h.s))*(1+Math.min(G.lvl,60)/35)*(1+G.T/900)}
 function hazList(i){return HAZ.filter(z=>z&&i>=z.s).map(z=>z.n)}
 function hazStrike(x,y,r,d,dm,sky,c){G.HS.push({x,y,r,t:d,dm,sky,c});netfx({k:'h',x:Math.round(x),y:Math.round(y),r:Math.round(r),d,c})}
 function hazStep(dt){const H=G.hz,f=1+G.T/600,al=alivePl();if(!al.length)return;const P=()=>al[ri(al.length)];
   for(const k in H)H[k]-=dt;
-  if(hazOn('vento')&&!(H.v>0)){const q=hazK('vento'),a=rnd(0,TAU),F=Math.min(320,110*q);H.v=rnd(13,20)/f;netfx({k:'v',a:+a.toFixed(2),f:Math.round(F),d:3.5})}
+  if(hazOn('vento')&&!(H.v>0)){const q=hazK('vento'),a=rnd(0,TAU),F=Math.min(150,50*q);H.v=rnd(18,26)/f;netfx({k:'v',a:+a.toFixed(2),f:Math.round(F),d:2.5})}
   if(hazOn('granizo')&&!(H.g>0)){const q=hazK('granizo');H.g=6/f;for(const p of al){const n=Math.min(7,2+Math.floor(q));for(let i=0;i<n;i++)hazStrike(p.x+rnd(-260,260)+(p.vx||0),p.y+rnd(-260,260),70,1.4,16*q,0,4)}}
   if(hazOn('raios')&&!(H.r>0)){const q=hazK('raios');H.r=Math.max(1.6,4.5/f/Math.sqrt(q));const p=P();hazStrike(p.x+rnd(-40,40),p.y+rnd(-40,40),55,1,28*q,1,9)}
   if(hazOn('radiacao')&&!(H.z>0)){const q=hazK('radiacao');H.z=9/f;const p=P(),x=p.x+rnd(-300,300),y=p.y+rnd(-300,300),r=Math.min(220,110*Math.sqrt(q)),d=9;G.RZ.push({x,y,r,t:d,w:1.2,dm:12*q});netfx({k:'zr',x:Math.round(x),y:Math.round(y),r:Math.round(r),d})}
@@ -938,7 +938,7 @@ function simStep(dt){
   for(const b of G.ES){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;if(rockAt(b.x,b.y,3)){b.l=0;continue}for(const p of PL){if(p.dead||b.l<=0)continue;if((p.x-b.x)**2+(p.y-b.y)**2<15*15){b.l=0;if(p.shT>0)continue;p.hp-=b.dm;if(p.local){sfx('hurt');G.shake=Math.max(G.shake,2)}}}}
   G.ES=G.ES.filter(b=>b.l>0);
   for(const m of G.GE){let p=m.pull;if(!p||p.dead){p=null;for(const q of PL){if(q.dead)continue;if(Math.hypot(q.x-m.x,q.y-m.y)<q.mag){p=q;break}}m.pull=p}if(p){const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy)||1;m.sp+=700*dt;const s=Math.min(d,m.sp*dt);m.x+=dx/d*s;m.y+=dy/d*s;if(d<19){m.got=true;G.xp+=m.v/3;if(p.local)sfx('gem')}}}
-  G.GE=G.GE.filter(m=>!m.got);comboT-=dt;if(comboT<=0)combo=0;
+  const dropT=SEC>=6?10:0;if(dropT){for(const m of G.GE){if(m.b===undefined)m.b=G.T;else if(G.T-m.b>dropT)m.got=true}}G.GE=G.GE.filter(m=>!m.got);comboT-=dt;if(comboT<=0)combo=0;
   for(const k of G.PK){for(const p of PL){if(p.dead||k.got)continue;const d=Math.hypot(p.x-k.x,p.y-k.y);
     if(k.k==='coin'&&d<p.mag*.7&&d>1){k.x+=(p.x-k.x)/d*Math.min(d,300*dt);k.y+=(p.y-k.y)/d*Math.min(d,300*dt)}
     if(d>=25)continue;
@@ -953,6 +953,7 @@ function simStep(dt){
     else if(k.k==='pote'){G.xp+=Math.ceil(G.next*.6);if(p.local){sfx('lvl');G.TX.push({x:p.x,y:p.y-20,v:'+energia',l:1,c:'#7affd4'})}}
     else if(k.k==='ess'){p.ess|=1<<k.e;if(p.local){sfx('evo');banner('Apanhaste a Essência de '+ESS[k.e].name+'!')}}
   }}
+  if(dropT)for(const k of G.PK){if(k.k==='alt'||k.k==='ess'||k.k==='casulo')continue;if(k.b===undefined)k.b=G.T;else if(G.T-k.b>dropT)k.got=true}
   G.PK=G.PK.filter(k=>!k.got);
   for(const p of PL){if(p.dead||p.ultDone||!p.ld.uc||p.altarCD>0||G.champ)continue;if(G.PK.some(k=>k.k==='alt'&&k.own===p.id))continue;const a=rnd(0,TAU);const al={k:'alt',own:p.id,x:p.x+Math.cos(a)*120,y:p.y+Math.sin(a)*120,id:G.nid++};pushRocks(al,24,0);G.PK.push(al);netfx({k:'n',t:'Apareceu um Portal do Desafio!'})}
   if(G.champ){G.chT-=dt;if(G.champ.dead){G.champ=null}else if(G.chT<=0){G.champ.dead=true;burst(G.FX,G.champ.x,G.champ.y,'#ffd75a',30,180);if(G.chOwner)G.chOwner.altarCD=40;G.champ=null;G.chOwner=null;netfx({k:'n',t:'A Sentinela fugiu... o portal volta daqui a pouco.'})}}
@@ -1247,7 +1248,7 @@ function startRun(mode){
   if(mode==='client'){LPL=null;PL=[];CV.me=newPl('me',MY,true);sendMyPres(true)}
   else{LPL=newPl(mode==='host'?(myPeerLabel()||'host'):'me',MY,true);PL=[LPL];if(mode==='host')syncHostPlayers(0);for(let i=0;i<6;i++){const q=spawnPos();spawn('esporo',q[0],q[1])}for(let i=0;i<3;i++){const m=spawn('meteoro',rnd(-140,140),rnd(-280,-120)+(i===1?380:0));m.vx*=.4;m.vy*=.4}}
   renderInv();state='play';last=performance.now();
-  if(mode!=='client'&&HAZ[SEC])netfx({k:'n',t:'Novo perigo: '+HAZ[SEC].n+'!'});
+  if(mode!=='client'&&HAZ[SEC])netfx({k:'n',t:'Novo perigo: '+HAZ[SEC].n+'!'+(SEC>=6?' Os drops só ficam 10 segundos!':'')});
   if(SD.grp&&mode==='solo')netfx({k:'n',t:SD.n+': planeta feito para 2+ jogadores. Sozinho é quase impossível!'});
 }
 function pause(){if(state!=='play')return;state='pause';joy.on=false;if(MODE==='solo'){$('pzt').textContent='Pausa';$('pzs').textContent='';$('res').textContent='Continuar'}else{$('pzt').textContent='Menu';$('pzs').textContent='A partida em grupo continua a correr.';$('res').textContent='Voltar ao jogo'}show('pz',true)}
@@ -1343,7 +1344,7 @@ let secMode='solo';const SECIMG=[];
 function secImg(i){if(SECIMG[i])return SECIMG[i];const h=heroOf(SECT[i]),c=document.createElement('canvas');c.width=192;c.height=150;const x=c.getContext('2d'),k=Math.min(192/h.width,150/h.height);x.drawImage(h,(192-h.width*k)/2,(150-h.height*k)/2,h.width*k,h.height*k);return SECIMG[i]=c.toDataURL()}
 function openSecs(mode){secMode=mode;hideAll();const box=$('slist');box.textContent='';const cur=mode==='lobby'?lobbySec():SAVE.ss;
   SECT.forEach((d,i)=>{const b=document.createElement('button');b.className='sec'+(i===cur?' cur':'')+(SAVE.sec>i?' done':'');b.disabled=i>SAVE.sec;const st='★'.repeat(Math.ceil((i+1)/2)).padEnd(5,'☆');
-    b.innerHTML='<img alt="" src="'+secImg(i)+'"><span><b>'+(i+1)+'. '+esc(d.n)+'</b><small>'+(i>SAVE.sec?'Bloqueado: conclui '+esc(SECT[i-1].n)+' primeiro':'◆ '+d.a+' artefacto'+(d.a>1?'s':'')+' · Perigo '+st+(d.grp?' · 👥 2+ jogadores':'')+(i>0&&i<=SAVE.sec?'<br>⚠ '+esc(hazList(i).join(', ')):''))+'</small></span>';
+    b.innerHTML='<img alt="" src="'+secImg(i)+'"><span><b>'+(i+1)+'. '+esc(d.n)+'</b><small>'+(i>SAVE.sec?'Bloqueado: conclui '+esc(SECT[i-1].n)+' primeiro':'◆ '+d.a+' artefacto'+(d.a>1?'s':'')+' · Perigo '+st+(d.grp?' · 👥 2+ jogadores':'')+(i>0&&i<=SAVE.sec?'<br>⚠ '+esc(hazList(i).join(', '))+(i>=6?', drops desaparecem em 10 s':''):''))+'</small></span>';
     b.addEventListener('click',()=>{if(i>SAVE.sec)return;SAVE.ss=i;persist();setSector(i);if(secMode==='lobby'){pres({sec:i});showLobby()}else startRun('solo')});box.append(b)});
   show('secs',true)}
 $('secx').addEventListener('click',()=>{show('secs',false);if(secMode==='lobby')showLobby();else{refreshMenu();show('menu',true)}});
