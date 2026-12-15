@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-14 17:55 (Lisboa), verificação diária automática
-- Email verificado até: 2026-12-14 17:48
+- Data/hora: 2026-12-15 17:55 (Lisboa), verificação diária automática
+- Email verificado até: 2026-12-15 17:48
 
 ## Estado conhecido
 - TEC registadas até à TEC 125 (folha TEC Extra).
@@ -51,3 +51,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-11 (pedido do Pedro): sem novas TEC, aprovações, faturas ou adjudicações desde 10/12 17:48; mapa sem alterações. Lidos: agenda da reunião de direção de 11/12 (Pedro: correções da auditoria ambiental de 7/12; RNET), relatório 'Perspetivas 09/12' do Miguel Ângelo (só registo fotográfico), tarifas Blueotter 2027. Rascunhos do Pedro (resposta aos arquitetos sobre a TEC 110, CCTV, novobanco, cabides) ainda não enviados. TEC aprovadas 3 772 817,53 € (105); pendentes 241 283,00 € (4: 109, 110, 122, 125).
 - 2026-12-11 17:55 (verificação diária): TEC 122 (estação elevatória) aprovada pelo Pedro a 11/12 pelo valor da proposta, 26 805,44 € (abertura das valas pode ir para o César, ajustando depois o valor). TEC 125: o Pedro pediu à Oreco para incluir o trabalho a menos contratual (cerca de 126 000 €); aguarda revisão. TEC 110: orçamento Nutrofertil do substrato (806 m3: 39 816 € + IVA 6% com recolha; 54 406,80 € + IVA 6% entregue), não adjudicado. TEC aprovadas 3 799 622,97 € (106); pendentes 214 477,56 € (3: 109, 110, 125). Sem registo: CCTV ainda em discussão (Pedro propôs 24 000 € em CAPEX e 839 € em OPEX; o José Pais não aceita a atualização anual integral da renda); estereotomia do teto exterior do SPA (sem valor); ações da direção de 11/12 (pagamentos da Valeandro sem a Oreco; resposta ao novobanco; RNET).
 - 2026-12-14 17:55: Faturas FT-266 Ibericafrio FAA.A26/333 (ENC-063, 34 876,21 € + IVA = 42 897,74 €, pronto pagamento, questionada pelo Sr. JC Leandro); nota na TEC 125 (resposta da Oreco: trabalho a menos já retirado na TEC 118). Sem alterações: CCTV Strong Charon (em negociação, indexação só nos 142 € de manutenção), Solancis (pedido de pagamento da FT-260), sancas (desenhos dos arquitetos).
+- 2026-12-15 17:55: FT-260 Solancis paga a 14/12 (16 158,33 €). Novas faturas: FT-267 Smartfloor FAA 2026/37 (ENC-066, adiantamento de 30%, 5 999,92 €, IVA assumido autoliquidado, paga a 14/12) e FT-268 Urbanwell 1 2600/000593 (ENC-041, 5 625 €, IVA autoliquidado, por validar pelo Pedro). Nota na FT-266 Ibericafrio: o Pedro explicou que o valor sobe por incluir o bar do hotel e o da piscina. Sem registo: auto de dezembro da Casa Ferreira à Oreco (subempreitada); proposta da Ohm-e para calhas trimless (não adjudicada); o Pedro mandou não executar as sancas do bloco A3 (ZC+SPA), sem valor; o Novo Banco pediu a atualização do mapa dos trabalhos (via Sandra Alves).
