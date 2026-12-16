@@ -3,12 +3,12 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-15 17:55 (Lisboa), verificação diária automática
-- Email verificado até: 2026-12-15 17:48
+- Data/hora: 2026-12-16 17:55 (Lisboa), verificação diária automática
+- Email verificado até: 2026-12-16 17:48
 
 ## Estado conhecido
-- TEC registadas até à TEC 125 (folha TEC Extra).
-- TEC a aguardar aprovação: 109 (pedido esclarecimento), 110 (arquitetos a 10/12: substrato e rega já estão no contrato; orçamento Nutrofertil do substrato 39 816 € / 54 406,80 € + IVA 6%), 125 (lajetas do bloco A, 29 665,93 €; a 11/12 o Pedro pediu à Oreco a revisão com o trabalho a menos contratual de cerca de 126 000 €; a 14/12 a Oreco respondeu que esse trabalho a menos já saiu na TEC 118 e mantém o valor).
+- TEC registadas até à TEC 126 (folha TEC Extra).
+- TEC a aguardar aprovação: 126 (portas corta-fogo do grupo gerador, saldo -20 549,05 €), 109 (pedido esclarecimento), 110 (arquitetos a 10/12: substrato e rega já estão no contrato; orçamento Nutrofertil do substrato 39 816 € / 54 406,80 € + IVA 6%), 125 (lajetas do bloco A, 29 665,93 €; a 11/12 o Pedro pediu à Oreco a revisão com o trabalho a menos contratual de cerca de 126 000 €; a 14/12 a Oreco respondeu que esse trabalho a menos já saiu na TEC 118 e mantém o valor).
 - Masternatura: adjudicação registada na ENC-064 (68 905,58 €), não na Por Adjudicar. Chapas PT Mendes & Faustino (PA-025) marcadas como Adjudicado (encomenda automática na linha 156 das Encomendas).
 - Autos de outubro (Contratual n.º 34 e TNC n.º 37, € 223 395,35) enviados pela Oreco a 04/11 para aprovação.
 
@@ -52,3 +52,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-11 17:55 (verificação diária): TEC 122 (estação elevatória) aprovada pelo Pedro a 11/12 pelo valor da proposta, 26 805,44 € (abertura das valas pode ir para o César, ajustando depois o valor). TEC 125: o Pedro pediu à Oreco para incluir o trabalho a menos contratual (cerca de 126 000 €); aguarda revisão. TEC 110: orçamento Nutrofertil do substrato (806 m3: 39 816 € + IVA 6% com recolha; 54 406,80 € + IVA 6% entregue), não adjudicado. TEC aprovadas 3 799 622,97 € (106); pendentes 214 477,56 € (3: 109, 110, 125). Sem registo: CCTV ainda em discussão (Pedro propôs 24 000 € em CAPEX e 839 € em OPEX; o José Pais não aceita a atualização anual integral da renda); estereotomia do teto exterior do SPA (sem valor); ações da direção de 11/12 (pagamentos da Valeandro sem a Oreco; resposta ao novobanco; RNET).
 - 2026-12-14 17:55: Faturas FT-266 Ibericafrio FAA.A26/333 (ENC-063, 34 876,21 € + IVA = 42 897,74 €, pronto pagamento, questionada pelo Sr. JC Leandro); nota na TEC 125 (resposta da Oreco: trabalho a menos já retirado na TEC 118). Sem alterações: CCTV Strong Charon (em negociação, indexação só nos 142 € de manutenção), Solancis (pedido de pagamento da FT-260), sancas (desenhos dos arquitetos).
 - 2026-12-15 17:55: FT-260 Solancis paga a 14/12 (16 158,33 €). Novas faturas: FT-267 Smartfloor FAA 2026/37 (ENC-066, adiantamento de 30%, 5 999,92 €, IVA assumido autoliquidado, paga a 14/12) e FT-268 Urbanwell 1 2600/000593 (ENC-041, 5 625 €, IVA autoliquidado, por validar pelo Pedro). Nota na FT-266 Ibericafrio: o Pedro explicou que o valor sobe por incluir o bar do hotel e o da piscina. Sem registo: auto de dezembro da Casa Ferreira à Oreco (subempreitada); proposta da Ohm-e para calhas trimless (não adjudicada); o Pedro mandou não executar as sancas do bloco A3 (ZC+SPA), sem valor; o Novo Banco pediu a atualização do mapa dos trabalhos (via Sandra Alves).
+- 2026-12-16 17:55: TEC 126 (portas corta-fogo do grupo gerador) registada a aguardar aprovação: a mais 2 864,25 €, a menos 23 413,30 €, saldo -20 549,05 €. FT-266 Ibericafrio: seguiu para pagamento a 16/12 (sem comprovativo). TEC pendentes 193 928,51 € (4: 109, 110, 125, 126); aprovadas 3 799 622,97 € (106). Sem registo: tomadas de pavimento na sala multiusos (a Oreco pergunta se a caixa é de 4 ou 6 módulos); calha NAMO Trimless (Ohm-e, prazo de cerca de 2 semanas, não adjudicada).
