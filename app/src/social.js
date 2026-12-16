@@ -792,7 +792,7 @@ export function initSocial({ auth, rtdb }) {
     else $('chmenu').hidden = true;
   });
 
-  window.__peSocial = { open: openSoc };
+  window.__peSocial = { open: openSoc, guild: () => (gid && guild ? { id: gid, n: guild.n, tag: guild.tag } : null) };
 
   // Apagar conta: limpa os dados sociais antes de apagar o utilizador.
   return {
