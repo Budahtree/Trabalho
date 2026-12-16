@@ -66,7 +66,7 @@ body.playing #hud{display:block}
 .ch .star{position:absolute;top:4px;right:6px;color:var(--gold);font-size:13px}
 .ch.tkt small{color:#7affd4;opacity:1}
 #note{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 24px);text-align:center;font-size:16px;font-weight:600;text-shadow:0 2px 8px #000;display:none}
-.ov{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));background:rgba(4,7,20,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto}
+.ov{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch;background:rgba(4,7,20,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto}
 .ov.show{display:flex}
 #menu{background:radial-gradient(circle at 50% 30%,rgba(122,200,255,.16),rgba(4,7,20,.6) 45%,rgba(4,7,20,.94))}
 #mod{z-index:20;align-items:center}
@@ -935,7 +935,7 @@ function resize(){
   buildBg();
 }
 function buildBg(){const b=document.createElement('canvas');b.width=Math.max(2,W>>2);b.height=Math.max(2,H>>2);const y=b.getContext('2d'),g2=y.createRadialGradient(b.width*.4,b.height*.35,0,b.width/2,b.height/2,Math.hypot(b.width,b.height)*.7);g2.addColorStop(0,SD.bg[0]);g2.addColorStop(.6,SD.bg[1]);g2.addColorStop(1,SD.bg[2]);y.fillStyle=g2;y.fillRect(0,0,b.width,b.height);y.fillStyle='rgba(2,3,6,.5)';y.fillRect(0,0,b.width,b.height);const bw=b.width,bh=b.height;for(let i=0;i<40;i++){const cx=hash(i,4)*bw,cy=hash(i,5)*bh,r=(.05+hash(i,6)*.25)*Math.max(bw,bh),col=i%3?'120,100,90':'70,90,120',d=y.createRadialGradient(cx,cy,0,cx,cy,r);d.addColorStop(0,'rgba('+col+',.07)');d.addColorStop(1,'rgba('+col+',0)');y.fillStyle=d;y.fillRect(0,0,bw,bh)}bgc=b}
-addEventListener('resize',resize);resize();
+addEventListener('resize',resize);addEventListener('orientationchange',()=>{setTimeout(resize,250);setTimeout(resize,700)});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(innerWidth!==W||innerHeight!==H)resize()});resize();
 function resetWorld(){Object.assign(G,{T:0,EN:[],BU:[],GE:[],PK:[],FX:[],TX:[],ORB:[],kills:0,spawnAcc:0,evI:0,boss:null,champ:null,chT:0,chOwner:null,xp:0,lvl:1,next:need(1),pending:0,upN:0,ph:'play',upWait:0,co:0,nid:1,evs:[],evId:1,eliteT:40,shake:0,result:null,calcT:0,ES:[],metT:1,bk:0,mk:0,bw:null,AF:[],PT:null,done:0,hz:{},HS:[],HL:[],RZ:[],acidT:0})}
 resetWorld();
 
