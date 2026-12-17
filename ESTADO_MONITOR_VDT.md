@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-16 17:55 (Lisboa), verificação diária automática
-- Email verificado até: 2026-12-16 17:48
+- Data/hora: 2026-12-17 18:05 (Lisboa), verificação diária automática
+- Email verificado até: 2026-12-17 17:48
 
 ## Estado conhecido
 - TEC registadas até à TEC 126 (folha TEC Extra).
@@ -53,3 +53,5 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-14 17:55: Faturas FT-266 Ibericafrio FAA.A26/333 (ENC-063, 34 876,21 € + IVA = 42 897,74 €, pronto pagamento, questionada pelo Sr. JC Leandro); nota na TEC 125 (resposta da Oreco: trabalho a menos já retirado na TEC 118). Sem alterações: CCTV Strong Charon (em negociação, indexação só nos 142 € de manutenção), Solancis (pedido de pagamento da FT-260), sancas (desenhos dos arquitetos).
 - 2026-12-15 17:55: FT-260 Solancis paga a 14/12 (16 158,33 €). Novas faturas: FT-267 Smartfloor FAA 2026/37 (ENC-066, adiantamento de 30%, 5 999,92 €, IVA assumido autoliquidado, paga a 14/12) e FT-268 Urbanwell 1 2600/000593 (ENC-041, 5 625 €, IVA autoliquidado, por validar pelo Pedro). Nota na FT-266 Ibericafrio: o Pedro explicou que o valor sobe por incluir o bar do hotel e o da piscina. Sem registo: auto de dezembro da Casa Ferreira à Oreco (subempreitada); proposta da Ohm-e para calhas trimless (não adjudicada); o Pedro mandou não executar as sancas do bloco A3 (ZC+SPA), sem valor; o Novo Banco pediu a atualização do mapa dos trabalhos (via Sandra Alves).
 - 2026-12-16 17:55: TEC 126 (portas corta-fogo do grupo gerador) registada a aguardar aprovação: a mais 2 864,25 €, a menos 23 413,30 €, saldo -20 549,05 €. FT-266 Ibericafrio: seguiu para pagamento a 16/12 (sem comprovativo). TEC pendentes 193 928,51 € (4: 109, 110, 125, 126); aprovadas 3 799 622,97 € (106). Sem registo: tomadas de pavimento na sala multiusos (a Oreco pergunta se a caixa é de 4 ou 6 módulos); calha NAMO Trimless (Ohm-e, prazo de cerca de 2 semanas, não adjudicada).
+- 2026-12-17: criados o separador 'Novo Banco' no mapa (mapa consolidado dos trabalhos pedido pelo banco) e o ficheiro VDT_Informacao_Financeira_Banco_2026-12-17.xlsx (7 pontos do pedido de informação financeira). Nota: a secção 3 do separador 'Novo Banco' tem linhas fixas por encomenda; ao surgir uma nova encomenda automática (Por Adjudicar -> Adjudicado), acrescentar a linha correspondente.
+- 2026-12-17 17:48 (verificação diária): PA-028 Casa do Esparto adjudicada (21 620,00 €, IVA isento; proposta revista de 14/12, 'Go' do Pedro a 17/12; o Sérgio confirma por escrito). Entra como encomenda automática (FF&E); linha acrescentada no separador Novo Banco. Investimento total previsto 15 849 972,42 €; margem face aos 16,5 M€: 650 027,58 €. Sem novas TEC nem aprovações. Previsão de conclusão da obra comunicada às entidades: última semana de abril/2027 (alvará prorrogado até 14/01/2028). Em curso sem valor: orçamento retificado dos quartos da Mensagem Intemporal (OR-26-113, aguarda feedback); pedido de cotação da porta do hotel (arquitetos); NOS sensores de piscina/rega.
