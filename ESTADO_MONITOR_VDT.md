@@ -3,14 +3,14 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-17 18:05 (Lisboa), verificação diária automática
-- Email verificado até: 2026-12-17 17:48
+- Data/hora: 2026-12-18 17:55 (Lisboa), verificação diária automática
+- Email verificado até: 2026-12-18 17:48
 
 ## Estado conhecido
 - TEC registadas até à TEC 126 (folha TEC Extra).
 - TEC a aguardar aprovação: 126 (portas corta-fogo do grupo gerador, saldo -20 549,05 €), 109 (pedido esclarecimento), 110 (arquitetos a 10/12: substrato e rega já estão no contrato; orçamento Nutrofertil do substrato 39 816 € / 54 406,80 € + IVA 6%), 125 (lajetas do bloco A, 29 665,93 €; a 11/12 o Pedro pediu à Oreco a revisão com o trabalho a menos contratual de cerca de 126 000 €; a 14/12 a Oreco respondeu que esse trabalho a menos já saiu na TEC 118 e mantém o valor).
 - Masternatura: adjudicação registada na ENC-064 (68 905,58 €), não na Por Adjudicar. Chapas PT Mendes & Faustino (PA-025) marcadas como Adjudicado (encomenda automática na linha 156 das Encomendas).
-- Autos de outubro (Contratual n.º 34 e TNC n.º 37, € 223 395,35) enviados pela Oreco a 04/11 para aprovação.
+- Autos de dezembro da Oreco enviados a 18/12 para aprovação (validados em obra pelo Eng. Miguel Ângelo): Contratual n.º 36 = 16 605,00 € e TNC n.º 39 = 155 768,81 € (total 172 373,81 € s/IVA). Registar nas Faturas quando chegar a fatura.
 
 ## Regras de atualização
 - TEC nova da Oreco (assunto "Proposta de Preço | TECxxx"): nova linha na folha TEC Extra, Estado "Aguarda Aprovação", valor do PDF anexo (s/IVA), data do auto = data do PDF.
@@ -55,3 +55,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-16 17:55: TEC 126 (portas corta-fogo do grupo gerador) registada a aguardar aprovação: a mais 2 864,25 €, a menos 23 413,30 €, saldo -20 549,05 €. FT-266 Ibericafrio: seguiu para pagamento a 16/12 (sem comprovativo). TEC pendentes 193 928,51 € (4: 109, 110, 125, 126); aprovadas 3 799 622,97 € (106). Sem registo: tomadas de pavimento na sala multiusos (a Oreco pergunta se a caixa é de 4 ou 6 módulos); calha NAMO Trimless (Ohm-e, prazo de cerca de 2 semanas, não adjudicada).
 - 2026-12-17: criados o separador 'Novo Banco' no mapa (mapa consolidado dos trabalhos pedido pelo banco) e o ficheiro VDT_Informacao_Financeira_Banco_2026-12-17.xlsx (7 pontos do pedido de informação financeira). Nota: a secção 3 do separador 'Novo Banco' tem linhas fixas por encomenda; ao surgir uma nova encomenda automática (Por Adjudicar -> Adjudicado), acrescentar a linha correspondente.
 - 2026-12-17 17:48 (verificação diária): PA-028 Casa do Esparto adjudicada (21 620,00 €, IVA isento; proposta revista de 14/12, 'Go' do Pedro a 17/12; o Sérgio confirma por escrito). Entra como encomenda automática (FF&E); linha acrescentada no separador Novo Banco. Investimento total previsto 15 849 972,42 €; margem face aos 16,5 M€: 650 027,58 €. Sem novas TEC nem aprovações. Previsão de conclusão da obra comunicada às entidades: última semana de abril/2027 (alvará prorrogado até 14/01/2028). Em curso sem valor: orçamento retificado dos quartos da Mensagem Intemporal (OR-26-113, aguarda feedback); pedido de cotação da porta do hotel (arquitetos); NOS sensores de piscina/rega.
+- 2026-12-18 17:48 (verificação diária): sem alterações ao mapa. Autos de dezembro da Oreco para aprovação (contratual n.º 36: 16 605,00 €; TNC n.º 39: 155 768,81 €), ainda sem fatura. Masternatura enviou a proposta MN26043E do concurso dos espaços exteriores (348 068,72 € s/IVA, sem os artigos 4.1 a 4.6), não adjudicada. Strong Charon pediu esclarecimentos técnicos (sem valor). Sérgio enviou os documentos do financiamento original / business plan (V11 a 15 anos) para a resposta ao Novo Banco. Sem novas TEC nem aprovações.
