@@ -1,0 +1,67 @@
+import json
+Y=list(range(2027,2041))
+rev=[2838365,3613366,3753252,3898594,4049607,4206512]+[4206512]*8
+rev_aloj=[2491916,3148526,3274467,3405446,3541663,3683330]+[3683330]*8
+cmv=[281904,368053,380669,393726,407240,421228]+[421228]*8
+fse=[510906,650406,675585,701747,728929,757172]+[757172]*8
+pes=[1109216,1441167,1493852,1551197,1610836,1672860]+[1672860]*8
+CAPEX=16609281.89; PAGO=9264287.19; LAND=1563921
+PRE_OPEX=1225594.03+109126.79; PRE_CAPEX=956941.67
+DEP_BLD=CAPEX-1184731.51; FFE=1184731.51
+NB_OLD=2362573.5; R_OLD=0.024
+NEW_INV=8598955.36-400000; IVA=400000; R_NEW=0.04; GRACE_END=2028; N_AMORT=15
+T=0.20; MAINT={2037:330000}
+WACC=[0.0810,0.0818,0.0824,0.0835,0.0850,0.0870]+[0.0870]*8; G=0.015
+def run(revf=1.0, r_new=R_NEW, n_amort=N_AMORT):
+    out={k:[] for k in 'rev ebitda dep ebit juros ebt imp rl serv_div dscr divida caixa fcff'.split()}
+    debt_old=NB_OLD; debt_new=NEW_INV; iva=IVA; loss=0; cash=918013.56
+    amort_new=NEW_INV/n_amort
+    for i,y in enumerate(Y):
+        r=rev[i]*revf; var=(cmv[i]+fse[i])*revf  # custos variaveis indexados ao VN
+        ebitda=r-var-pes[i]-(PRE_OPEX if y==2027 else 0)
+        f=8/12 if y==2027 else 1
+        dep=(DEP_BLD*0.02+FFE*0.125)*f + (PRE_CAPEX*0.2*f if y<=2031 else (PRE_CAPEX*0.2*(4/12) if y==2032 else 0)) + sum(v*0.1 for k,v in MAINT.items() if y>k)
+        ebit=ebitda-dep
+        j=debt_old*R_OLD+debt_new*r_new+iva*r_new*(1 if y==2027 else 0.5 if y==2028 else 0)
+        ebt=ebit-j
+        base=ebt+loss
+        if base<0: loss=base; tax=0
+        else: loss=0; tax=base*T
+        rl=ebt-tax
+        p_old=214779 if 2029<=y<=2039 else (NB_OLD-214779*11 if y==2040 else 0)
+        p_new=amort_new if y>GRACE_END else 0
+        p_iva=IVA if y==2028 else 0
+        serv=j+p_old+p_new
+        dscr=(ebitda-tax-MAINT.get(y,0))/serv if serv else None
+        capex=(CAPEX-PAGO+PRE_CAPEX if y==2027 else 0)+MAINT.get(y,0)
+        inflow=(NEW_INV+IVA if y==2027 else 0)
+        cash+= ebitda-tax-j-p_old-p_new-p_iva-capex+inflow-(CAPEX-16500000 if y==2027 else 0)*0
+        debt_old-=p_old; debt_new-=p_new; iva-=p_iva
+        fcff=ebit*(1-T) if ebit>0 else ebit
+        fcff=fcff+dep-capex
+        for k,v in zip(out,[r,ebitda,dep,ebit,j,ebt,tax,rl,serv,dscr,debt_old+debt_new+iva,cash,fcff]): out[k].append(v)
+    # VAL: investimento ate 2026 (terreno + capex pago) em t0
+    inv0=LAND+PAGO
+    flows=[-inv0]+out['fcff'][:]
+    tv=out['fcff'][-1]*(1+G)/(WACC[-1]-G)
+    pv=-inv0; disc=1
+    for i,cf in enumerate(out['fcff']):
+        disc*= (1+WACC[i]); cfx=cf+(tv if i==len(Y)-1 else 0); pv+=cfx/disc
+    fl=[-inv0]+[cf+(tv if i==len(Y)-1 else 0) for i,cf in enumerate(out['fcff'])]
+    lo,hi=-0.5,0.5
+    for _ in range(200):
+        mid=(lo+hi)/2; npv=sum(c/(1+mid)**k for k,c in enumerate(fl))
+        lo,hi=(mid,hi) if npv>0 else (lo,mid)
+    out['val']=pv; out['tir']=mid; out['tv']=tv; out['inv0']=inv0
+    return out
+base=run()
+sens={}
+for f in (1.0,1.1,1.2,1.3): o=run(f); sens[str(f)]=dict(val=o['val'],tir=o['tir'],dscr_min=min(d for d in o['dscr'][2:] if d), ebitda32=o['ebitda'][5])
+# revf para VAL=0
+lo,hi=1.0,2.0
+for _ in range(60):
+    mid=(lo+hi)/2; lo,hi=(lo,mid) if run(mid)['val']>0 else (mid,hi)
+json.dump(dict(Y=Y,base=base,sens=sens,be=mid,rev_aloj=rev_aloj,cmv=cmv,fse=fse,pes=pes),open('model.json','w'))
+for k in 'rev ebitda dep ebit juros rl serv_div dscr divida caixa fcff'.split(): print(k,[round(x/1000) if k!='dscr' else (round(x,2) if x else None) for x in base[k]])
+print('VAL',round(base['val']),'TIR',round(base['tir']*100,2),'inv0',base['inv0'])
+print(json.dumps(sens,indent=0)); print('breakeven revf',mid)
