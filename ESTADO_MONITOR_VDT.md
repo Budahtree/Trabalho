@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-21 17:55 (Lisboa), verificação diária automática
-- Email verificado até: 2026-12-21 17:48
+- Data/hora: 2026-12-22 (Lisboa), atualização a pedido do Pedro
+- Email verificado até: 2026-12-22 10:40
 
 ## Estado conhecido
 - TEC registadas até à TEC 126 (folha TEC Extra).
@@ -57,3 +57,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-17 17:48 (verificação diária): PA-028 Casa do Esparto adjudicada (21 620,00 €, IVA isento; proposta revista de 14/12, 'Go' do Pedro a 17/12; o Sérgio confirma por escrito). Entra como encomenda automática (FF&E); linha acrescentada no separador Novo Banco. Investimento total previsto 15 849 972,42 €; margem face aos 16,5 M€: 650 027,58 €. Sem novas TEC nem aprovações. Previsão de conclusão da obra comunicada às entidades: última semana de abril/2027 (alvará prorrogado até 14/01/2028). Em curso sem valor: orçamento retificado dos quartos da Mensagem Intemporal (OR-26-113, aguarda feedback); pedido de cotação da porta do hotel (arquitetos); NOS sensores de piscina/rega.
 - 2026-12-18 17:48 (verificação diária): sem alterações ao mapa. Autos de dezembro da Oreco para aprovação (contratual n.º 36: 16 605,00 €; TNC n.º 39: 155 768,81 €), ainda sem fatura. Masternatura enviou a proposta MN26043E do concurso dos espaços exteriores (348 068,72 € s/IVA, sem os artigos 4.1 a 4.6), não adjudicada. Strong Charon pediu esclarecimentos técnicos (sem valor). Sérgio enviou os documentos do financiamento original / business plan (V11 a 15 anos) para a resposta ao Novo Banco. Sem novas TEC nem aprovações.
 - 2026-12-21 17:48 (verificação diária): TEC 125 (lajetas do bloco A, 29 665,93 €) e TEC 126 (portas corta-fogo do grupo gerador, -20 549,05 €) aprovadas pelo Pedro a 21/12. TEC aprovadas: 3 808 739,85 € (108); pendentes 184 811,63 € (2: 109 e 110). Investimento total previsto 15 859 089,30 €; margem face aos 16,5 M€: 640 910,70 €. Ficheiro do banco regenerado. Fatura JAS Almeida FT 2026/1304 (transporte Benedita-Albufeira de 17/12, 705,05 € + IVA = 867,21 €) enviada pelo Pedro para pagamento: não registada (sem encomenda associada; confirmar a que fornecimento pertence). Autos de dezembro da Oreco reencaminhados internamente, ainda sem fatura.
+- 2026-12-22 (a pedido): FT-268 Urbanwell (5 625 €, IVA autoliquidado) validada pelo Pedro e enviada para pagamento a 22/12 (nota na folha Faturas). Sem novas TEC, aprovações nem adjudicações. Em análise, sem adjudicação: Carpilux proposta 0822-26 da porta principal (o Pedro pediu prazos); Decorvidro cotação 5970 para concluir o SPA (o Pedro pediu ao Miguel Ângelo para confirmar). Autos de dezembro da Oreco ainda sem fatura.
