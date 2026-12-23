@@ -16,6 +16,8 @@ rev=[r+a*(PRICE-1) for r,a in zip(REV0,rev_aloj)]
 rev_aloj=[a*PRICE for a in rev_aloj]
 cmv=[0.05*r+f for r,f in zip(rev,FB_DIR)]
 fse=[0.18*r for r in rev]
+PES_EXTRA=200000
+pes=[p+PES_EXTRA*(8/12 if i==0 else 1) for i,p in enumerate(pes)]
 T=0.20; MAINT={2037:330000}
 WACC=[0.075]*14; G=0.025
 def run(revf=1.0, r_new=R_NEW, n_amort=N_AMORT):
