@@ -60,7 +60,7 @@ rows=[('sec','O que é este ficheiro'),
 ('k','Verde','Ligação a outra folha.'),
 ('k','Valores em euros','Sem IVA, salvo indicação em contrário. Anos civis; 2027 tem 8 meses de operação (maio a dezembro).'),
 ('sec','Pressupostos principais desta versão'),
-('t','Preços por noite +15% face ao plano de abril (só alojamento; restauração, bar e eventos mantêm os valores de abril). Gastos com pessoal +200 000 € por ano (133 333 € em 2027). Fees de gestão da Potência de 5,5% do total das receitas. CAPEX da obra de 16,48 M€ (o mapa de controlo prevê 16,61 M€; a apresentação usa 16,48 M€ por decisão do promotor). WACC de 7,5% constante e crescimento na perpetuidade de 2,5%.'),
+('t','Preços por noite +25% face ao plano de abril (só alojamento; restauração, bar e eventos mantêm os valores de abril). Gastos com pessoal +200 000 € por ano (133 333 € em 2027). Fees de gestão da Potência de 5,5% do total das receitas. CAPEX da obra de 16,48 M€ (o mapa de controlo prevê 16,61 M€; a apresentação usa 16,48 M€ por decisão do promotor). WACC de 7,5% constante e crescimento na perpetuidade de 2,5%.'),
 ('sec','Simplificações do modelo (a ter presente)'),
 ('t','1. O IRC na avaliação (FCFF) é calculado sobre o EBIT de cada ano, sem reporte de prejuízos; na DR e na tesouraria o reporte é considerado, sem o limite de 65% do lucro tributável previsto no CIRC.'),
 ('t','2. O IVA da obra é tratado só através da linha de IVA de 0,4 M€ (usada em 2027 e reembolsada em 2028). Não há outras variações de fundo de maneio.'),
@@ -83,7 +83,7 @@ cell(ws,f'B{r+1}','Exemplo de célula de entrada',f_in,EUR,fill_in); cell(ws,f'C
 ws=sheet('Pressupostos','Pressupostos','Valores de entrada do modelo. Altere apenas as células a azul; o resto do livro recalcula.',{'A':52,'B':16,'C':10,'D':95})
 header(ws,4,['Pressuposto','Valor','Unidade','Fonte / explicação'])
 P=[('sec','Operação'),
-('FATOR_PRECO','Preços por noite face ao plano de abril',1.15,FAC,'fator','Decisão do promotor (23/12/2026): preços de abril +15%. Aplica-se só às receitas de alojamento.'),
+('FATOR_PRECO','Preços por noite face ao plano de abril',1.25,FAC,'fator','Decisão do promotor (23/12/2026): preços de abril +25%, para compensar os fees de gestão. Aplica-se só às receitas de alojamento.'),
 ('FATOR_CENARIO','Fator de cenário sobre todas as receitas',1,FAC,'fator','1 = caso base. Para reproduzir os cenários da folha Sensibilidade, use 0,9 / 1,1 / 1,2. Os custos variáveis acompanham; o pessoal não.'),
 ('MESES_2027','Meses de operação em 2027',8,'0','meses','Abertura prevista em maio de 2027.'),
 ('PCT_CMV','CMVMC – consumíveis de hotel',0.05,PCT,'% do VN','Plano de abril: consumíveis = 5% do volume de negócios. Acresce o custo direto de F&B de abril (ver Operação).'),
@@ -235,7 +235,7 @@ cell(ws,'A8','Receitas',f_sec)
 yrow(ws,9,'Volume de negócios – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["rev"]}',note='Dados_Abril.',font=f_link)
 yrow(ws,10,'Alojamento – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["aloj"]}',note='Dados_Abril.',font=f_link)
 yrow(ws,11,'Restauração, bar e eventos (complementares)',lambda c,p,j:f'={c}9-{c}10',note='VN de abril – alojamento de abril. Não é afetado pelo aumento de preços por noite.')
-yrow(ws,12,'Alojamento com preços atualizados',lambda c,p,j:f'={c}10*FATOR_PRECO',note='Alojamento de abril × FATOR_PRECO (1,15): preços por noite +15%, mesma ocupação.')
+yrow(ws,12,'Alojamento com preços atualizados',lambda c,p,j:f'={c}10*FATOR_PRECO',note='Alojamento de abril × FATOR_PRECO (1,25): preços por noite +25%, mesma ocupação.')
 yrow(ws,13,'Volume de negócios (caso base)',lambda c,p,j:f'={c}12+{c}11',note='Alojamento atualizado + complementares.')
 yrow(ws,14,'Volume de negócios do cenário',lambda c,p,j:f'={c}13*FATOR_CENARIO',note='Igual ao caso base quando FATOR_CENARIO = 1. É este o VN da DR e da apresentação.',bold=True,fill=fill_tot)
 yrow(ws,15,'Variação face ao plano de abril',lambda c,p,j:f'={c}14/{c}9-1',PCT,'','%')
@@ -394,7 +394,7 @@ cell(ws,'I12','Negativo: quebra que anula o VAL; positivo: aumento necessário p
 cell(ws,'A15','2. Preços por noite face a abril (com pessoal +200 k€/ano e fees de 5,5%)',f_sec)
 header(ws,16,['Preços face a abril','Fator','VAL','TIR','DSCR mínimo','EBITDA 2032','Caixa 2040','Receitas p/ VAL=0'])
 for i,(p,v) in enumerate(SC['price']):
-    r=17+i; cell(ws,f'A{r}',f'+{round((p-1)*100)}%'+(' (atual)' if abs(p-1.15)<1e-9 else ''),f_bold if abs(p-1.15)<1e-9 else f_norm)
+    r=17+i; cell(ws,f'A{r}',f'+{round((p-1)*100)}%'+(' (atual)' if abs(p-1.25)<1e-9 else ''),f_bold if abs(p-1.25)<1e-9 else f_norm)
     cell(ws,f'B{r}',p,f_in,FAC,fill_in); cell(ws,f'C{r}',v['val'],f_in,EUR,fill_in); cell(ws,f'D{r}',round(v['tir'],6),f_in,PCT,fill_in)
     cell(ws,f'E{r}',round(v['dmin'],4),f_in,X,fill_in); cell(ws,f'F{r}',round(v['eb32'],2),f_in,EUR,fill_in); cell(ws,f'G{r}',round(v['c40'],2),f_in,EUR,fill_in)
     cell(ws,f'H{r}',round(v['be']-1,6),f_in,'+0%;-0%;0%',fill_in)
@@ -421,10 +421,10 @@ cell(ws,'E5',1,f_in,FAC,fill_in); cell(ws,'F5',0,f_in,EUR,fill_in); cell(ws,'G5'
 cell(ws,'N5',0,f_in,PCT,fill_in); cell(ws,'O5','Do documento de abril: investimento de 12,81 M€ com terreno; sem pré-abertura e com dívida de 2,36 M€. Não comparável diretamente.',f_note)
 for i,(n,capex,w,g,(p,),*rest) in enumerate([(h[0],h[1],h[2],h[3],(h[4],)) for h in []]): pass
 VER=[('1.ª versão (22/12)',16609281.89,'8,1-8,7%',0.015,1.0,0),('CAPEX 16,48 M€',16480000,'8,1-8,7%',0.015,1.0,0),('WACC 7,5%',16480000,0.075,0.015,1.0,0),('Perpetuidade 2,5%',16480000,0.075,0.025,1.0,0),
-     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15%',16480000,0.075,0.025,1.15,200000),('Fees de gestão 5,5% (versão atual)',16480000,0.075,0.025,1.15,200000)]
+     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15%',16480000,0.075,0.025,1.15,200000),('Fees de gestão 5,5%',16480000,0.075,0.025,1.15,200000),('Preços +25% com fees (versão atual)',16480000,0.075,0.025,1.25,200000)]
 for i,((n,cx,w,g,p,pe),h) in enumerate(zip(VER,SC['hist'])):
     v=h[-1]; r=6+i; b=(i==len(VER)-1)
-    cell(ws,f'N{r}',0.055 if b else 0,f_in,PCT,fill_in)
+    cell(ws,f'N{r}',0.055 if i>=len(VER)-2 else 0,f_in,PCT,fill_in)
     cell(ws,f'A{r}',n,f_bold if b else f_norm,fill=fill_tot if b else None)
     for col,val,fmt in [('B',cx,EUR),('C',w,PCT),('D',g,PCT),('E',p,'0.00'),('F',pe,EUR),('G',v['val'],EUR),('H',round(v['tir'],6),PCT2),('I',round(v['dmin'],4),X),('J',round(v['eb32'],2),EUR),('K',round(v['c27'],2),EUR),('L',round(v['c40'],2),EUR)]:
         cell(ws,f'{col}{r}',val,f_in,fmt if not isinstance(val,str) else None,fill_in)
