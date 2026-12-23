@@ -10,6 +10,12 @@ PRE_OPEX=1225594.03+109126.79; PRE_CAPEX=956941.67
 DEP_BLD=CAPEX-1184731.51; FFE=1184731.51
 NB_OLD=2362573.5; R_OLD=0.024
 NEW_INV=8598955.36-400000; IVA=400000; R_NEW=0.04; GRACE_END=2028; N_AMORT=15
+PRICE=1.25
+REV0=rev[:]; FB_DIR=[c-0.05*r for c,r in zip(cmv,REV0)]
+rev=[r+a*(PRICE-1) for r,a in zip(REV0,rev_aloj)]
+rev_aloj=[a*PRICE for a in rev_aloj]
+cmv=[0.05*r+f for r,f in zip(rev,FB_DIR)]
+fse=[0.18*r for r in rev]
 T=0.20; MAINT={2037:330000}
 WACC=[0.075]*14; G=0.025
 def run(revf=1.0, r_new=R_NEW, n_amort=N_AMORT):
@@ -56,9 +62,9 @@ def run(revf=1.0, r_new=R_NEW, n_amort=N_AMORT):
     return out
 base=run()
 sens={}
-for f in (1.0,1.1,1.2,1.3): o=run(f); sens[str(f)]=dict(val=o['val'],tir=o['tir'],dscr_min=min(d for d in o['dscr'][2:] if d), ebitda32=o['ebitda'][5])
+for f in (0.9,1.0,1.1,1.2): o=run(f); sens[str(f)]=dict(val=o['val'],tir=o['tir'],dscr_min=min(d for d in o['dscr'][2:] if d), ebitda32=o['ebitda'][5])
 # revf para VAL=0
-lo,hi=1.0,2.0
+lo,hi=0.5,1.0
 for _ in range(60):
     mid=(lo+hi)/2; lo,hi=(lo,mid) if run(mid)['val']>0 else (mid,hi)
 json.dump(dict(Y=Y,base=base,sens=sens,be=mid,rev_aloj=rev_aloj,cmv=cmv,fse=fse,pes=pes),open('model.json','w'))
