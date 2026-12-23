@@ -67,7 +67,7 @@ rows=[('sec','O que é este ficheiro'),
 ]+([('sec','Pacote incluído no preço do quarto (esta versão)'),
 ('t','O preço do quarto (+15% face a abril) passa a incluir, por pessoa e por noite, pequeno-almoço e jantar. O tratamento de spa fica dentro do alojamento, sem ventilação nem custo próprio. Densidade média de 2 pessoas por quarto (mínimo indicado pelo promotor). Cálculos na folha Pacote.'),
 ('t','Ventilação indicada pelo promotor: 15 € de pequeno-almoço e 35 € de jantar por pessoa saem do alojamento e passam para F&B. A receita total não muda com a ventilação.'),
-('t','A receita do restaurante prevista em abril (40% dos hóspedes a 50 €, pago à parte) deixa de existir, porque o jantar passa a estar incluído..'),
+('t','A receita total não muda: os valores ventilados saem só do alojamento e entram na receita de F&B. As receitas complementares de abril (restaurante, bar, minibar e eventos) mantêm-se. O custo adicional dos jantares incluídos aplica-se aos 60% de hóspedes que o plano de abril não previa no restaurante.'),
 ('t','Pressupostos a validar (células a azul na folha Pacote): custo do jantar de 40% da ventilação; pequeno-almoço sem custo adicional (já no plano de abril).'),
 ('t','Gastos com pessoal: em 2027 mantém-se o valor do plano; a partir de 2028 ficam limitados a 33% do total da receita (Pressupostos, PES_MAX).'),
 ('k','Pacote','Quartos-noite, hóspedes, ventilação, efeito na receita e nos custos diretos e repartição das receitas por departamento.')] if JS else [])+[
@@ -284,7 +284,9 @@ if JS:
         ('CRESC_COMPL','Atualização anual até 2032',0.03,PCT,'%/ano','Como os preços de F&B do plano de abril (+3%); constante após 2032.'),
         ('CUSTO_JANTAR','Custo direto do jantar',0.40,PCT,'% ventilação','Plano de abril: custo de restaurante de 40% das vendas.'),
         ('CUSTO_PA','Custo direto adicional do pequeno-almoço',0,PCT,'% ventilação','0%: o plano de abril já incluía o pequeno-almoço no preço do quarto, com custo nos consumíveis (5% do VN). A validar.'),
-        ('CUSTO_REST_ABRIL','Custo direto do restaurante no plano de abril',0.40,PCT,'% receita','Sai com a receita do restaurante de abril.')]
+        ('CUSTO_REST_ABRIL','Custo direto do restaurante no plano de abril',0.40,PCT,'% receita','Só relevante se a receita do restaurante de abril sair.'),
+        ('CAPT_JANTAR','Hóspedes que já jantavam no plano de abril',0.40,PCT,'%','Abril: 40% de captação, com custo já incluído. O custo adicional dos jantares incluídos aplica-se aos restantes 60%.'),
+        ('RETIRA_REST','Retirar a receita do restaurante de abril (1 = sim, 0 = não)',0,'0','0/1','0: a receita total não muda (indicação do promotor). A ventilação só passa valor do alojamento para F&B.')]
     for k,(n,lab,v,fmt,u,src) in enumerate(JP):
         rr=6+k; cell(ws,f'A{rr}',lab); cell(ws,f'B{rr}',u,f_note); cell(ws,f'C{rr}',v,f_in,fmt,fill_in)
         cell(ws,f'{L(NOTE)}{rr}',src,f_note,wrap=True); name(n,f"'Pacote'!$C${rr}")
@@ -309,17 +311,17 @@ if JS:
     yrow(ws,33,'Alojamento líquido',lambda c,p,j:f'={c}32-{c}31',bold=True,note='Receita de quartos depois de retirar o pequeno-almoço e o jantar.')
     yrow(ws,34,'Ventilação em % do alojamento',lambda c,p,j:f'={c}31/{c}32',PCT,unit='%')
     cell(ws,'A36','Efeito na receita total',f_sec)
-    yrow(ws,37,'Restaurante do plano de abril (hóspedes)',lambda c,p,j:f"='Dados_Abril'!{c}10",font=f_link,note='Abril: 40% dos hóspedes a jantar a 50 €, pago à parte. Com o jantar incluído, esta receita deixa de existir.')
-    yrow(ws,38,'Variação da receita total',lambda c,p,j:f'=-{c}37',bold=True,fill=fill_tot,note='Entra no volume de negócios (Operação, linha 13).')
+    yrow(ws,37,'Restaurante do plano de abril (hóspedes)',lambda c,p,j:f"='Dados_Abril'!{c}10",font=f_link,note='Abril: 40% dos hóspedes a jantar a 50 €. Mantém-se na receita (RETIRA_REST = 0).')
+    yrow(ws,38,'Variação da receita total',lambda c,p,j:f'=-{c}37*RETIRA_REST',bold=True,fill=fill_tot,note='Entra no volume de negócios (Operação, linha 13).')
     cell(ws,'A40','Efeito nos custos diretos (CMVMC)',f_sec)
-    yrow(ws,41,'Custo dos jantares incluídos',lambda c,p,j:f'={c}30*CUSTO_JANTAR',note='40% da ventilação do jantar (todos os hóspedes).')
+    yrow(ws,41,'Custo adicional dos jantares incluídos',lambda c,p,j:f'={c}30*(1-CAPT_JANTAR)*CUSTO_JANTAR',note='40% da ventilação do jantar, só para os 60% de hóspedes cujo jantar ainda não tinha custo no plano de abril.')
     yrow(ws,42,'Custo adicional do pequeno-almoço',lambda c,p,j:f'={c}29*CUSTO_PA',note='0% por defeito (já no plano de abril).')
-    yrow(ws,43,'Custo do restaurante de abril que deixa de existir',lambda c,p,j:f'=-{c}37*CUSTO_REST_ABRIL')
+    yrow(ws,43,'Custo do restaurante de abril que deixa de existir',lambda c,p,j:f'=-{c}37*CUSTO_REST_ABRIL*RETIRA_REST')
     yrow(ws,44,'Variação do custo direto',lambda c,p,j:f'={c}41+{c}42+{c}43',bold=True,fill=fill_tot,note='Entra no CMVMC (Operação, linha 20).')
     cell(ws,'A46','Repartição das receitas por departamento',f_sec)
     yrow(ws,47,'Alojamento (líquido)',lambda c,p,j:f'={c}33')
-    yrow(ws,48,'F&B do pacote (pequeno-almoço e jantar)',lambda c,p,j:f'={c}31')
-    yrow(ws,49,'Bar, minibar e eventos',lambda c,p,j:f"='Operação'!{c}11-{c}37",note='Complementares de abril sem o restaurante.')
+    yrow(ws,48,'F&B: pequeno-almoço e jantar ventilados',lambda c,p,j:f'={c}31')
+    yrow(ws,49,'Restaurante, bar, minibar e eventos (plano de abril)',lambda c,p,j:f"='Operação'!{c}11+{c}38",note='Complementares de abril (sem alteração).')
     yrow(ws,50,'Volume de negócios',lambda c,p,j:f'=SUM({c}47:{c}49)',bold=True,note="Igual a Operação, linha 13.")
     yrow(ws,51,'Controlo: diferença para a Operação',lambda c,p,j:f"={c}50-'Operação'!{c}13",note='Deve ser 0.')
 

@@ -20,16 +20,16 @@ PES_EXTRA=200000
 pes=[p+PES_EXTRA*(8/12 if i==0 else 1) for i,p in enumerate(pes)]
 import os
 JS=int(os.environ.get('JS','0'))  # 1 = pacote: pequeno-almoço e jantar incluídos no preço do quarto (spa fica no alojamento, sem custo)
-QUARTOS=43; DENS=2.0; V_PA=15.0; V_JANTAR=35.0; G_COMPL=0.03; C_JANTAR=0.40; C_PA=0.0; C_SPA=0.0; C_REST=0.40
+QUARTOS=43; DENS=2.0; V_PA=15.0; V_JANTAR=35.0; G_COMPL=0.03; C_JANTAR=0.40; C_PA=0.0; C_SPA=0.0; C_REST=0.40; CAPT=0.40; RETIRA_REST=0  # receita total não muda: o restaurante de abril mantém-se
 DIAS=[31,28,31,30,31,30,31,31,30,31,30,31]; OCC=[30,40,50,65,70,75,85,89,82,70,40,30]
 REST_ABRIL=[284840,391565,403312,415411,427873,440710]+[440710]*8  # receita do restaurante no plano de abril (hóspedes, 40% captação)
 RN=[QUARTOS*sum(d*o/100 for m,(d,o) in enumerate(zip(DIAS,OCC)) if (y>2027 or m>=4)) for y in Y]
 PAX=[n*DENS for n in RN]; IDX=[(1+G_COMPL)**(min(y,2032)-2027) for y in Y]
 VENT_PA=[JS*p*V_PA*k for p,k in zip(PAX,IDX)]; VENT_J=[JS*p*V_JANTAR*k for p,k in zip(PAX,IDX)]
-REST_OUT=[JS*x for x in REST_ABRIL]
+REST_OUT=[JS*RETIRA_REST*x for x in REST_ABRIL]
 SPA_COST=[JS*p*C_SPA*k for p,k in zip(PAX,IDX)]
 JS_REV=[-x for x in REST_OUT]  # a ventilação não altera a receita total; sai a receita de restaurante de abril
-JS_COST=[vj*C_JANTAR+vp*C_PA+sc-ro*C_REST for vj,vp,sc,ro in zip(VENT_J,VENT_PA,SPA_COST,REST_OUT)]
+JS_COST=[vj*(1-CAPT)*C_JANTAR+vp*C_PA+sc-ro*C_REST for vj,vp,sc,ro in zip(VENT_J,VENT_PA,SPA_COST,REST_OUT)]
 rev=[r+x for r,x in zip(rev,JS_REV)]
 cmv=[c+0.05*x+k for c,x,k in zip(cmv,JS_REV,JS_COST)]
 fse=[0.18*r for r in rev]
