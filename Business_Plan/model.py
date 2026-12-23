@@ -19,14 +19,17 @@ fse=[0.18*r for r in rev]
 PES_EXTRA=200000
 pes=[p+PES_EXTRA*(8/12 if i==0 else 1) for i,p in enumerate(pes)]
 import os
-JS=int(os.environ.get('JS','0'))  # 1 = versão com jantar e tratamento de spa incluídos por pessoa
-QUARTOS=43; DENS=2.0; P_JANTAR=50.0; P_SPA=80.0; G_COMPL=0.03; CAPT_ABRIL=0.40; C_JANTAR=0.40; C_SPA=0.45
+JS=int(os.environ.get('JS','0'))  # 1 = pacote: pequeno-almoço, jantar e spa incluídos no preço do quarto
+QUARTOS=43; DENS=2.0; V_PA=15.0; V_JANTAR=35.0; G_COMPL=0.03; C_JANTAR=0.40; C_PA=0.0; C_SPA=25.0; C_REST=0.40
 DIAS=[31,28,31,30,31,30,31,31,30,31,30,31]; OCC=[30,40,50,65,70,75,85,89,82,70,40,30]
+REST_ABRIL=[284840,391565,403312,415411,427873,440710]+[440710]*8  # receita do restaurante no plano de abril (hóspedes, 40% captação)
 RN=[QUARTOS*sum(d*o/100 for m,(d,o) in enumerate(zip(DIAS,OCC)) if (y>2027 or m>=4)) for y in Y]
-PAX=[n*DENS for n in RN]
-PJ=[P_JANTAR*(1+G_COMPL)**(min(y,2032)-2027) for y in Y]; PS=[P_SPA*(1+G_COMPL)**(min(y,2032)-2027) for y in Y]
-JS_REV_J=[JS*p*(1-CAPT_ABRIL)*pj for p,pj in zip(PAX,PJ)]; JS_REV_S=[JS*p*ps for p,ps in zip(PAX,PS)]
-JS_REV=[a+b for a,b in zip(JS_REV_J,JS_REV_S)]; JS_COST=[a*C_JANTAR+b*C_SPA for a,b in zip(JS_REV_J,JS_REV_S)]
+PAX=[n*DENS for n in RN]; IDX=[(1+G_COMPL)**(min(y,2032)-2027) for y in Y]
+VENT_PA=[JS*p*V_PA*k for p,k in zip(PAX,IDX)]; VENT_J=[JS*p*V_JANTAR*k for p,k in zip(PAX,IDX)]
+REST_OUT=[JS*x for x in REST_ABRIL]
+SPA_COST=[JS*p*C_SPA*k for p,k in zip(PAX,IDX)]
+JS_REV=[-x for x in REST_OUT]  # a ventilação não altera a receita total; sai a receita de restaurante de abril
+JS_COST=[vj*C_JANTAR+vp*C_PA+sc-ro*C_REST for vj,vp,sc,ro in zip(VENT_J,VENT_PA,SPA_COST,REST_OUT)]
 rev=[r+x for r,x in zip(rev,JS_REV)]
 cmv=[c+0.05*x+k for c,x,k in zip(cmv,JS_REV,JS_COST)]
 fse=[0.18*r for r in rev]
@@ -85,7 +88,7 @@ for f in (0.9,1.0,1.1,1.2): o=run(f); sens[str(f)]=dict(val=o['val'],tir=o['tir'
 lo,hi=0.5,2.0
 for _ in range(60):
     mid=(lo+hi)/2; lo,hi=(lo,mid) if run(mid)['val']>0 else (mid,hi)
-json.dump(dict(Y=Y,base=base,sens=sens,be=mid,rev_aloj=rev_aloj,cmv=cmv,fse=fse,pes=pes,fee=[f*x for f,x in zip(FEE_Y,rev)],rn=RN,js_rev=JS_REV,js_cost=JS_COST),open('model_js.json' if JS else 'model.json','w'))
+json.dump(dict(Y=Y,base=base,sens=sens,be=mid,rev_aloj=rev_aloj,cmv=cmv,fse=fse,pes=pes,fee=[f*x for f,x in zip(FEE_Y,rev)],rn=RN,js_rev=JS_REV,js_cost=JS_COST,vent_pa=VENT_PA,vent_j=VENT_J,spa=SPA_COST),open('model_js.json' if JS else 'model.json','w'))
 for k in 'rev ebitda dep ebit juros rl serv_div dscr divida caixa fcff'.split(): print(k,[round(x/1000) if k!='dscr' else (round(x,2) if x else None) for x in base[k]])
 print('VAL',round(base['val']),'TIR',round(base['tir']*100,2),'inv0',base['inv0'])
 print(json.dumps(sens,indent=0)); print('breakeven revf',mid)
