@@ -60,7 +60,7 @@ rows=[('sec','O que é este ficheiro'),
 ('k','Verde','Ligação a outra folha.'),
 ('k','Valores em euros','Sem IVA, salvo indicação em contrário. Anos civis; 2027 tem 8 meses de operação (maio a dezembro).'),
 ('sec','Pressupostos principais desta versão'),
-('t','Preços por noite +15% face ao plano de abril (só alojamento; restauração, bar e eventos mantêm os valores de abril). Gastos com pessoal +200 000 € por ano (133 333 € em 2027). CAPEX da obra de 16,48 M€ (o mapa de controlo prevê 16,61 M€; a apresentação usa 16,48 M€ por decisão do promotor). WACC de 7,5% constante e crescimento na perpetuidade de 2,5%.'),
+('t','Preços por noite +15% face ao plano de abril (só alojamento; restauração, bar e eventos mantêm os valores de abril). Gastos com pessoal +200 000 € por ano (133 333 € em 2027). Fees de gestão da Potência de 5,5% do total das receitas. CAPEX da obra de 16,48 M€ (o mapa de controlo prevê 16,61 M€; a apresentação usa 16,48 M€ por decisão do promotor). WACC de 7,5% constante e crescimento na perpetuidade de 2,5%.'),
 ('sec','Simplificações do modelo (a ter presente)'),
 ('t','1. O IRC na avaliação (FCFF) é calculado sobre o EBIT de cada ano, sem reporte de prejuízos; na DR e na tesouraria o reporte é considerado, sem o limite de 65% do lucro tributável previsto no CIRC.'),
 ('t','2. O IVA da obra é tratado só através da linha de IVA de 0,4 M€ (usada em 2027 e reembolsada em 2028). Não há outras variações de fundo de maneio.'),
@@ -69,7 +69,7 @@ rows=[('sec','O que é este ficheiro'),
 ('t','5. O FF&E (mobiliário e equipamento) é amortizado a 12,5% até ficar totalmente amortizado (agosto de 2035). A única renovação prevista é o CAPEX de manutenção de 330 k€ em 2037.'),
 ('t','6. Os juros são calculados sobre o saldo em dívida no início de cada ano; a nova tranche é usada por inteiro em 2027.'),
 ('sec','Correção feita nesta versão'),
-('t','Ao preparar este ficheiro detetou-se que o FF&E continuava a ser amortizado depois de totalmente amortizado (de 2035 a 2040). Corrigido: o VAL passa de 1,29 M€ para 0,99 M€, a TIR de 8,2% para 8,1% e o DSCR mínimo de 1,14x para 1,11x. A apresentação foi atualizada com os valores corrigidos.'),
+('t','Ao preparar este ficheiro detetou-se que o FF&E continuava a ser amortizado depois de totalmente amortizado (de 2035 a 2040). Corrigido (valores antes dos fees de gestão): o VAL passa de 1,29 M€ para 0,99 M€, a TIR de 8,2% para 8,1% e o DSCR mínimo de 1,14x para 1,11x. A apresentação foi atualizada com os valores corrigidos.'),
 ]
 r=4
 for t in rows:
@@ -88,6 +88,7 @@ P=[('sec','Operação'),
 ('MESES_2027','Meses de operação em 2027',8,'0','meses','Abertura prevista em maio de 2027.'),
 ('PCT_CMV','CMVMC – consumíveis de hotel',0.05,PCT,'% do VN','Plano de abril: consumíveis = 5% do volume de negócios. Acresce o custo direto de F&B de abril (ver Operação).'),
 ('PCT_FSE','Fornecimentos e serviços externos',0.18,PCT,'% do VN','Plano de abril: FSE = 18% do volume de negócios.'),
+('PCT_FEE','Fees de gestão (Potência)',0.055,PCT,'% do VN','Fees de gestão pagos à Potência durante a exploração: 5,5% do total das receitas (decisão do promotor, 23/12/2026). Não há fees na pré-abertura.'),
 ('PES_EXTRA','Reforço anual dos gastos com pessoal',200000,EUR,'€/ano','Decisão do promotor (23/12/2026). Valor fixo, sem atualização; proporcional a 8 meses em 2027.'),
 ('IRC','Taxa de IRC',0.20,PCT,'%','Como no plano de abril.'),
 ('sec','Investimento'),
@@ -247,9 +248,10 @@ yrow(ws,22,'Gastos com pessoal – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["
 yrow(ws,23,'Reforço de pessoal',lambda c,p,j:f'=PES_EXTRA*{c}6',note='200 000 €/ano × fração do ano (133 333 € em 2027).')
 yrow(ws,24,'Gastos com pessoal',lambda c,p,j:f'={c}22+{c}23',note='Fixos: não variam com os cenários de receita.')
 yrow(ws,25,'Gastos de pré-abertura',lambda c,p,j:f'=IF({ano(c)}=2027,PRE_OPEX,0)',note='Gasto operacional da pré-abertura, todo em 2027.')
-yrow(ws,26,'Total de custos operacionais',lambda c,p,j:f'={c}20+{c}21+{c}24+{c}25',bold=True)
+yrow(ws,26,'Fees de gestão (Potência)',lambda c,p,j:f'=PCT_FEE*{c}14',note='5,5% do volume de negócios do cenário (total revenue), em todos os anos de exploração.')
+yrow(ws,27,'Total de custos operacionais',lambda c,p,j:f'={c}20+{c}21+{c}24+{c}25+{c}26',bold=True)
 cell(ws,'A28','Resultado operacional antes de amortizações',f_sec)
-yrow(ws,29,'EBITDA',lambda c,p,j:f'={c}14-{c}26',note='VN do cenário – custos operacionais.',bold=True,fill=fill_tot)
+yrow(ws,29,'EBITDA',lambda c,p,j:f'={c}14-{c}27',note='VN do cenário – custos operacionais.',bold=True,fill=fill_tot)
 yrow(ws,30,'Margem EBITDA',lambda c,p,j:f'=IF({c}14=0,0,{c}29/{c}14)',PCT,'EBITDA / VN.','%')
 yrow(ws,31,'Pessoal em % do VN',lambda c,p,j:f'={c}24/{c}14',PCT,'Indicador de controlo.','%')
 
@@ -381,21 +383,21 @@ ws.column_dimensions['B'].width=14
 ws=sheet('Sensibilidade','Análises de sensibilidade','Diapositivo 14 (cenários de receitas) e análise complementar.',{'A':38,'B':14,'C':12,'D':14,'E':14,'F':14,'G':14,'H':14,'I':60})
 cell(ws,'A4','1. Cenários de receitas (todas as receitas; custos variáveis acompanham, pessoal fixo)',f_sec)
 header(ws,5,['Cenário','Fator','VAL','TIR','DSCR mínimo','EBITDA 2032'])
-for i,(k,lab) in enumerate([('0.9','-10% receitas'),('1.0','Base (preços +15%)'),('1.1','+10% receitas'),('1.2','+20% receitas')]):
+for i,(k,lab) in enumerate([('0.9','-10% receitas'),('1.0','Base'),('1.1','+10% receitas'),('1.2','+20% receitas')]):
     s=M['sens'][k]; r=6+i
     cell(ws,f'A{r}',lab,f_bold if k=='1.0' else f_norm); cell(ws,f'B{r}',float(k),f_in,FAC,fill_in)
     cell(ws,f'C{r}',s['val'],f_in,EUR,fill_in); cell(ws,f'D{r}',round(s['tir'],6),f_in,PCT,fill_in); cell(ws,f'E{r}',round(s['dscr_min'],4),f_in,X,fill_in); cell(ws,f'F{r}',round(s['ebitda32'],2),f_in,EUR,fill_in)
 cell(ws,'I6','Valores obtidos correndo o modelo completo com FATOR_CENARIO igual ao fator da coluna B. Para confirmar: altere FATOR_CENARIO em Pressupostos e veja Avaliação!B32, B37, Dívida!C36 e Operação!H29.',f_note,wrap=True)
 cell(ws,'A11','Controlo: VAL do caso base = Avaliação',f_norm); cell(ws,'C11',f"=C7-{AV}B32",f_norm,EUR); cell(ws,'I11','Deve ser 0 com FATOR_CENARIO = 1.',f_note)
-cell(ws,'A12','Quebra de receitas que anula o VAL',f_bold); cell(ws,'C12',round(M['be']-1,6),f_in,PCT,fill_in)
-cell(ws,'I12','Fator de receitas com VAL = 0, obtido por iteração (bisseção) sobre o modelo completo. Diapositivos 2 e 14.',f_note,wrap=True)
-cell(ws,'A15','2. Preços por noite face a abril (com pessoal +200 k€/ano)',f_sec)
-header(ws,16,['Preços face a abril','Fator','VAL','TIR','DSCR mínimo','EBITDA 2032','Caixa 2040','Quebra p/ VAL=0'])
+cell(ws,'A12','Variação de receitas para VAL = 0',f_bold); cell(ws,'C12',round(M['be']-1,6),f_in,PCT,fill_in)
+cell(ws,'I12','Negativo: quebra que anula o VAL; positivo: aumento necessário para o VAL ficar positivo. Fator de receitas com VAL = 0, obtido por iteração (bisseção) sobre o modelo completo. Diapositivos 2 e 14.',f_note,wrap=True)
+cell(ws,'A15','2. Preços por noite face a abril (com pessoal +200 k€/ano e fees de 5,5%)',f_sec)
+header(ws,16,['Preços face a abril','Fator','VAL','TIR','DSCR mínimo','EBITDA 2032','Caixa 2040','Receitas p/ VAL=0'])
 for i,(p,v) in enumerate(SC['price']):
     r=17+i; cell(ws,f'A{r}',f'+{round((p-1)*100)}%'+(' (atual)' if abs(p-1.15)<1e-9 else ''),f_bold if abs(p-1.15)<1e-9 else f_norm)
     cell(ws,f'B{r}',p,f_in,FAC,fill_in); cell(ws,f'C{r}',v['val'],f_in,EUR,fill_in); cell(ws,f'D{r}',round(v['tir'],6),f_in,PCT,fill_in)
     cell(ws,f'E{r}',round(v['dmin'],4),f_in,X,fill_in); cell(ws,f'F{r}',round(v['eb32'],2),f_in,EUR,fill_in); cell(ws,f'G{r}',round(v['c40'],2),f_in,EUR,fill_in)
-    cell(ws,f'H{r}',(round(v['be']-1,6) if v['val']>0 else 'VAL < 0'),f_in,PCT,fill_in)
+    cell(ws,f'H{r}',round(v['be']-1,6),f_in,'+0%;-0%;0%',fill_in)
 cell(ws,'I17','Modelo completo corrido com FATOR_PRECO igual à coluna B. Para confirmar, altere FATOR_PRECO em Pressupostos.',f_note,wrap=True)
 cell(ws,'A24','3. VAL em função do WACC e do crescimento na perpetuidade (fórmulas)',f_sec)
 cell(ws,'A25','Linhas: WACC. Colunas: crescimento g. Usa os FCFF da folha Avaliação.',f_note)
@@ -412,16 +414,17 @@ cell(ws,'I27','VAL = investimento inicial + Σ FCFF_t/(1+WACC)^t + FCFF_2040 × 
 cell(ws,'A33','Controlo: grelha (7,5%; 2,5%) = Avaliação',f_norm); cell(ws,'B33',f'=D29-{AV}B32',f_norm,EUR)
 
 # ---------------- Comparativo
-ws=sheet('Comparativo','Comparativo entre versões do plano','Cada linha acrescenta uma alteração à anterior. Valores recalculados com o modelo corrigido (amortização do FF&E).',{'A':40,'B':12,'C':9,'D':9,'E':9,'F':11,'G':14,'H':9,'I':12,'J':14,'K':12,'L':12,'M':14})
-header(ws,4,['Versão','CAPEX','WACC','g','Preços','Pessoal +','VAL','TIR','DSCR mín.','EBITDA 2032','Caixa 2027','Caixa 2040','Efeito no VAL'])
+ws=sheet('Comparativo','Comparativo entre versões do plano','Cada linha acrescenta uma alteração à anterior. Valores recalculados com o modelo corrigido (amortização do FF&E).',{'A':40,'B':12,'C':9,'D':9,'E':9,'F':11,'G':14,'H':9,'I':12,'J':14,'K':12,'L':12,'M':14,'N':8})
+header(ws,4,['Versão','CAPEX','WACC','g','Preços','Pessoal +','VAL','TIR','DSCR mín.','EBITDA 2032','Caixa 2027','Caixa 2040','Efeito no VAL','Fees'])
 cell(ws,'A5','Plano de abril (Luck Consultores)',f_norm); cell(ws,'B5',11245000,f_in,EUR,fill_in); cell(ws,'C5','8,0-8,7%',f_in,fill=fill_in); cell(ws,'D5','≈1,5%',f_in,fill=fill_in)
 cell(ws,'E5',1,f_in,FAC,fill_in); cell(ws,'F5',0,f_in,EUR,fill_in); cell(ws,'G5',1160000,f_in,EUR,fill_in); cell(ws,'H5',0.0896,f_in,PCT2,fill_in); cell(ws,'J5',1355252,f_in,EUR,fill_in); cell(ws,'L5',4480000,f_in,EUR,fill_in)
-cell(ws,'N5','Do documento de abril: investimento de 12,81 M€ com terreno; sem pré-abertura e com dívida de 2,36 M€. Não comparável diretamente.',f_note)
+cell(ws,'N5',0,f_in,PCT,fill_in); cell(ws,'O5','Do documento de abril: investimento de 12,81 M€ com terreno; sem pré-abertura e com dívida de 2,36 M€. Não comparável diretamente.',f_note)
 for i,(n,capex,w,g,(p,),*rest) in enumerate([(h[0],h[1],h[2],h[3],(h[4],)) for h in []]): pass
 VER=[('1.ª versão (22/12)',16609281.89,'8,1-8,7%',0.015,1.0,0),('CAPEX 16,48 M€',16480000,'8,1-8,7%',0.015,1.0,0),('WACC 7,5%',16480000,0.075,0.015,1.0,0),('Perpetuidade 2,5%',16480000,0.075,0.025,1.0,0),
-     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15% (versão atual)',16480000,0.075,0.025,1.15,200000)]
+     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15%',16480000,0.075,0.025,1.15,200000),('Fees de gestão 5,5% (versão atual)',16480000,0.075,0.025,1.15,200000)]
 for i,((n,cx,w,g,p,pe),h) in enumerate(zip(VER,SC['hist'])):
-    v=h[4]; r=6+i; b=(i==len(VER)-1)
+    v=h[-1]; r=6+i; b=(i==len(VER)-1)
+    cell(ws,f'N{r}',0.055 if b else 0,f_in,PCT,fill_in)
     cell(ws,f'A{r}',n,f_bold if b else f_norm,fill=fill_tot if b else None)
     for col,val,fmt in [('B',cx,EUR),('C',w,PCT),('D',g,PCT),('E',p,'0.00'),('F',pe,EUR),('G',v['val'],EUR),('H',round(v['tir'],6),PCT2),('I',round(v['dmin'],4),X),('J',round(v['eb32'],2),EUR),('K',round(v['c27'],2),EUR),('L',round(v['c40'],2),EUR)]:
         cell(ws,f'{col}{r}',val,f_in,fmt if not isinstance(val,str) else None,fill_in)
@@ -429,7 +432,7 @@ for i,((n,cx,w,g,p,pe),h) in enumerate(zip(VER,SC['hist'])):
 r=6+len(VER)
 cell(ws,f'A{r+1}','Controlo: versão atual = Avaliação',f_norm); cell(ws,f'G{r+1}',f'=G{r-1}-{AV}B32',f_norm,EUR)
 cell(ws,f'A{r+3}','Leitura',f_sec)
-for k,t in enumerate(['A WACC e a perpetuidade só mudam a avaliação; não alteram a capacidade de pagar a dívida (DSCR igual).','Os preços por noite são a única alteração que mexe na operação: melhoram o EBITDA, o DSCR e a tesouraria.','O reforço de 200 k€/ano em pessoal retira cerca de 2,5 M€ ao VAL e 0,17x ao DSCR mínimo.','Valores de cada linha obtidos correndo o modelo completo com os pressupostos indicados (colunas B a F).']):
+for k,t in enumerate(['A WACC e a perpetuidade só mudam a avaliação; não alteram a capacidade de pagar a dívida (DSCR igual).','Os preços por noite são a única alteração que mexe na operação: melhoram o EBITDA, o DSCR e a tesouraria.','O reforço de 200 k€/ano em pessoal retira cerca de 2,5 M€ ao VAL e 0,17x ao DSCR mínimo; os fees de gestão de 5,5% retiram cerca de 3,2 M€ ao VAL e 0,23x ao DSCR mínimo.','Valores de cada linha obtidos correndo o modelo completo com os pressupostos indicados (colunas B a F).']):
     cell(ws,f'A{r+4+k}',t,f_note)
 
 # ---------------- Diapositivos
@@ -446,7 +449,7 @@ D=[(2,'Sumário executivo','Custo total do projeto','=Investimento!B13',EUR,'Inv
 (2,'Sumário executivo','DSCR mínimo 2029-2036',f'={DV}C37',X,'Dívida!C37'),
 (2,'Sumário executivo','DSCR máximo 2029-2036',f'={DV}C38',X,'Dívida!C38'),
 (2,'Sumário executivo','VAL',f'={AV}B32',EUR,'Avaliação!B32'),
-(2,'Sumário executivo','Quebra de receitas que anula o VAL','=Sensibilidade!C12',PCT,'Sensibilidade!C12'),
+(2,'Sumário executivo','Variação de receitas para VAL = 0','=Sensibilidade!C12',PCT,'Sensibilidade!C12'),
 (5,'Custo total do projeto','CAPEX da obra','=Investimento!B11',EUR,'Investimento!B11'),
 (5,'Custo total do projeto','Pré-abertura','=Investimento!B12',EUR,'Investimento!B12'),
 (6,'Pré-abertura','Equipamento (ativo)','=Investimento!B28',EUR,'Investimento!B28'),
@@ -458,6 +461,7 @@ D=[(2,'Sumário executivo','Custo total do projeto','=Investimento!B13',EUR,'Inv
 (9,'Pressupostos operacionais','Preço suite, época alta',f"={DA_}H15",'#,##0 "€"','Dados_Abril!H15'),
 (10,'Receitas e EBITDA','EBITDA 2027',f'={OP}C29',EUR,'Operação!C29'),
 (10,'Receitas e EBITDA','EBITDA 2028',f'={OP}D29',EUR,'Operação!D29'),
+(10,'Receitas e EBITDA','Fees de gestão 2032',f'={OP}H26',EUR,'Operação!H26'),
 (11,'Demonstração de resultados','Resultado líquido 2027',f'={DR_}C15',EUR,'DR!C15'),
 (11,'Demonstração de resultados','Resultado líquido 2032',f'={DR_}H15',EUR,'DR!H15'),
 (12,'Serviço da dívida','DSCR 2029',f'={DV}E34',X,'Dívida!E34'),

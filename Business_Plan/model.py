@@ -18,6 +18,7 @@ cmv=[0.05*r+f for r,f in zip(rev,FB_DIR)]
 fse=[0.18*r for r in rev]
 PES_EXTRA=200000
 pes=[p+PES_EXTRA*(8/12 if i==0 else 1) for i,p in enumerate(pes)]
+FEE=0.055  # fees de gestão Potência, % do total revenue em exploração
 T=0.20; MAINT={2037:330000}
 WACC=[0.075]*14; G=0.025
 def run(revf=1.0, r_new=R_NEW, n_amort=N_AMORT):
@@ -26,7 +27,7 @@ def run(revf=1.0, r_new=R_NEW, n_amort=N_AMORT):
     amort_new=NEW_INV/n_amort
     for i,y in enumerate(Y):
         r=rev[i]*revf; var=(cmv[i]+fse[i])*revf  # custos variaveis indexados ao VN
-        ebitda=r-var-pes[i]-(PRE_OPEX if y==2027 else 0)
+        ebitda=r-var-pes[i]-FEE*r-(PRE_OPEX if y==2027 else 0)
         f=8/12 if y==2027 else 1
         ffe_dep=min(FFE*0.125*f, FFE-ffe_acc); ffe_acc+=ffe_dep
         dep=DEP_BLD*0.02*f + ffe_dep + (PRE_CAPEX*0.2*f if y<=2031 else (PRE_CAPEX*0.2*(4/12) if y==2032 else 0)) + sum(v*0.1 for k,v in MAINT.items() if y>k)
@@ -67,10 +68,10 @@ base=run()
 sens={}
 for f in (0.9,1.0,1.1,1.2): o=run(f); sens[str(f)]=dict(val=o['val'],tir=o['tir'],dscr_min=min(d for d in o['dscr'][2:] if d), ebitda32=o['ebitda'][5])
 # revf para VAL=0
-lo,hi=0.5,1.0
+lo,hi=0.5,2.0
 for _ in range(60):
     mid=(lo+hi)/2; lo,hi=(lo,mid) if run(mid)['val']>0 else (mid,hi)
-json.dump(dict(Y=Y,base=base,sens=sens,be=mid,rev_aloj=rev_aloj,cmv=cmv,fse=fse,pes=pes),open('model.json','w'))
+json.dump(dict(Y=Y,base=base,sens=sens,be=mid,rev_aloj=rev_aloj,cmv=cmv,fse=fse,pes=pes,fee=[FEE*x for x in rev]),open('model.json','w'))
 for k in 'rev ebitda dep ebit juros rl serv_div dscr divida caixa fcff'.split(): print(k,[round(x/1000) if k!='dscr' else (round(x,2) if x else None) for x in base[k]])
 print('VAL',round(base['val']),'TIR',round(base['tir']*100,2),'inv0',base['inv0'])
 print(json.dumps(sens,indent=0)); print('breakeven revf',mid)
