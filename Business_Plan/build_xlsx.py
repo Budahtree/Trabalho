@@ -69,6 +69,7 @@ rows=[('sec','O que é este ficheiro'),
 ('t','Ventilação indicada pelo promotor: 15 € de pequeno-almoço e 35 € de jantar por pessoa saem do alojamento e passam para F&B. A receita total não muda com a ventilação.'),
 ('t','A receita do restaurante prevista em abril (40% dos hóspedes a 50 €, pago à parte) deixa de existir, porque o jantar passa a estar incluído. O spa não tem receita própria; entra só o custo por tratamento.'),
 ('t','Pressupostos a validar (células a azul na folha Pacote): custo do jantar de 40% da ventilação; pequeno-almoço sem custo adicional (já no plano de abril); custo de 25 € por tratamento de spa. Não foi considerado investimento na área de spa.'),
+('t','Gastos com pessoal: em 2027 mantém-se o valor do plano; a partir de 2028 ficam limitados a 33% do total da receita (Pressupostos, PES_MAX).'),
 ('k','Pacote','Quartos-noite, hóspedes, ventilação, efeito na receita e nos custos diretos, repartição das receitas e capacidade do spa.')] if JS else [])+[
 ('sec','Simplificações do modelo (a ter presente)'),
 ('t','1. O IRC na avaliação (FCFF) é calculado sobre o EBIT de cada ano, sem reporte de prejuízos; na DR e na tesouraria o reporte é considerado, sem o limite de 65% do lucro tributável previsto no CIRC.'),
@@ -104,6 +105,7 @@ P=[('sec','Operação'),
 ('ANOS_FEE_INI','Número de anos com fees reduzidos',5,'0','anos','Primeiros 5 anos de exploração: 2027 a 2031 (2027 conta como ano 1, com 8 meses).'),
 ('PCT_FEE','Fees de gestão (Potência) – a partir do 6.º ano',0.055,PCT,'% do VN','5,5% do total das receitas a partir de 2032, incluindo a perpetuidade.'),
 ('PES_EXTRA','Reforço anual dos gastos com pessoal',200000,EUR,'€/ano','Decisão do promotor (23/12/2026). Valor fixo, sem atualização; proporcional a 8 meses em 2027.'),
+]+([('PES_MAX','Limite dos gastos com pessoal a partir de 2028',0.33,PCT,'% do VN','Indicação do promotor: a partir do 2.º ano, os gastos com pessoal não ultrapassam 33% do total da receita. Em 2027 mantém-se o valor do plano.')] if JS else [])+[
 ('IRC','Taxa de IRC',0.20,PCT,'%','Como no plano de abril.'),
 ('sec','Investimento'),
 ('CAPEX','CAPEX da obra (apresentação)',16480000,EUR,'€','Mapa de controlo de investimento V04: 16 611 397 € previstos. A apresentação usa 16,48 M€ (abaixo do teto de 16,5 M€), por decisão do promotor.'),
@@ -261,7 +263,7 @@ yrow(ws,20,'CMVMC',lambda c,p,j:f'=(PCT_CMV*{c}13+{c}19'+(f"+'Pacote'!{c}46" if 
 yrow(ws,21,'FSE',lambda c,p,j:f'=PCT_FSE*{c}13*FATOR_CENARIO',note='18% do VN (energia, manutenção, comissões de venda, lavandaria, seguros, etc.).')
 yrow(ws,22,'Gastos com pessoal – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["pes"]}',note='73 colaboradores, +4% por ano até 2032.',font=f_link)
 yrow(ws,23,'Reforço de pessoal',lambda c,p,j:f'=PES_EXTRA*{c}6',note='200 000 €/ano × fração do ano (133 333 € em 2027).')
-yrow(ws,24,'Gastos com pessoal',lambda c,p,j:f'={c}22+{c}23',note='Fixos: não variam com os cenários de receita.')
+yrow(ws,24,'Gastos com pessoal',(lambda c,p,j:f'={c}22+{c}23' if j==0 else f'=MIN({c}22+{c}23,PES_MAX*{c}14)') if JS else (lambda c,p,j:f'={c}22+{c}23'),note=('2027: plano de abril + reforço. A partir de 2028: o menor entre esse valor e 33% do volume de negócios.' if JS else 'Fixos: não variam com os cenários de receita.'))
 yrow(ws,25,'Gastos de pré-abertura',lambda c,p,j:f'=IF({ano(c)}=2027,PRE_OPEX,0)',note='Gasto operacional da pré-abertura, todo em 2027.')
 yrow(ws,26,'Fees de gestão (Potência)',lambda c,p,j:f'=IF({ano(c)}<2027+ANOS_FEE_INI,PCT_FEE_INI,PCT_FEE)*{c}14',note='2% do volume de negócios (total revenue) de 2027 a 2031; 5,5% a partir de 2032.')
 yrow(ws,27,'Total de custos operacionais',lambda c,p,j:f'={c}20+{c}21+{c}24+{c}25+{c}26',bold=True)
@@ -493,7 +495,7 @@ cell(ws,'E5',1,f_in,FAC,fill_in); cell(ws,'F5',0,f_in,EUR,fill_in); cell(ws,'G5'
 cell(ws,'N5',0,f_in,PCT,fill_in); cell(ws,'O5','Do documento de abril: investimento de 12,81 M€ com terreno; sem pré-abertura e com dívida de 2,36 M€. Não comparável diretamente.',f_note)
 for i,(n,capex,w,g,(p,),*rest) in enumerate([(h[0],h[1],h[2],h[3],(h[4],)) for h in []]): pass
 VER=[('1.ª versão (22/12)',16609281.89,'8,1-8,7%',0.015,1.0,0),('CAPEX 16,48 M€',16480000,'8,1-8,7%',0.015,1.0,0),('WACC 7,5%',16480000,0.075,0.015,1.0,0),('Perpetuidade 2,5%',16480000,0.075,0.025,1.0,0),
-     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15%',16480000,0.075,0.025,1.15,200000),('Fees de gestão 5,5%',16480000,0.075,0.025,1.15,200000),('Preços +25% com fees',16480000,0.075,0.025,1.25,200000),('Preços +15%, fees 2% até 2031'+('' if JS else ' (versão atual)'),16480000,0.075,0.025,1.15,200000)]+([('Pacote PA + jantar + spa (esta versão)',16480000,0.075,0.025,1.15,200000)] if JS else [])
+     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15%',16480000,0.075,0.025,1.15,200000),('Fees de gestão 5,5%',16480000,0.075,0.025,1.15,200000),('Preços +25% com fees',16480000,0.075,0.025,1.25,200000),('Preços +15%, fees 2% até 2031'+('' if JS else ' (versão atual)'),16480000,0.075,0.025,1.15,200000)]+([('Pacote PA + jantar + spa, pessoal ≤ 33% (esta versão)',16480000,0.075,0.025,1.15,200000)] if JS else [])
 for i,((n,cx,w,g,p,pe),h) in enumerate(zip(VER,SC['hist'])):
     v=h[-1]; r=6+i; b=(i==len(VER)-1)
     cell(ws,f'N{r}','2% → 5,5%' if i>=len(VER)-1-JS else (0.055 if i>=len(VER)-3-JS else 0),f_in,PCT,fill_in)
