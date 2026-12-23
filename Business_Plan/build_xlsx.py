@@ -9,7 +9,8 @@ import os
 JS=int(os.environ.get('JS','0'))
 PF=1.18 if JS else 1.15; PFP=round((PF-1)*100); PFS=f'{PF:.2f}'.replace('.',',')
 M=json.load(open('model_js.json' if JS else 'model.json')); SC=json.load(open('scen_js.json' if JS else 'scen.json'))
-OUT='BP_Hotel_Vale_do_Tempo_Calculos_Pacote.xlsx' if JS else 'BP_Hotel_Vale_do_Tempo_Calculos.xlsx'
+MAIN=int(os.environ.get('MAIN','0'))  # 1 = versão pacote usada na apresentação (mantém a folha Diapositivos)
+OUT='BP_Hotel_Vale_do_Tempo_Calculos_Pacote.xlsx' if (JS and not MAIN) else 'BP_Hotel_Vale_do_Tempo_Calculos.xlsx'
 YEARS=list(range(2027,2041)); C0=3; CN=C0+len(YEARS)-1; NOTE=CN+1
 YC=[L(C0+i) for i in range(len(YEARS))]
 F='Arial'
@@ -42,7 +43,7 @@ def header(ws,row,labels,start=1):
 def name(n,ref): wb.defined_names[n]=DefinedName(n,attr_text=ref)
 
 # ---------------- Leia-me
-ws=sheet('Leia-me','Hotel Vale do Tempo – Plano de Negócio: memória de cálculo'+(' – versão com pacote (pequeno-almoço e jantar)' if JS else ''),('Versão alternativa: o preço do quarto inclui pequeno-almoço e jantar por pessoa (sem apresentação associada)' if JS else 'Suporte de todos os números da apresentação BP_Hotel_Vale_do_Tempo_2026-12 (versão de 23/12/2026)'),{'A':4,'B':28,'C':100})
+ws=sheet('Leia-me','Hotel Vale do Tempo – Plano de Negócio: memória de cálculo'+(' – versão com pacote (pequeno-almoço e jantar)' if JS else ''),('Versão alternativa: o preço do quarto inclui pequeno-almoço e jantar por pessoa (sem apresentação associada)' if (JS and not MAIN) else 'Suporte de todos os números da apresentação BP_Hotel_Vale_do_Tempo_2026-12 (versão de 23/12/2026)'),{'A':4,'B':28,'C':100})
 rows=[('sec','O que é este ficheiro'),
 ('t','Este livro reproduz, com fórmulas, todos os cálculos do plano de negócio apresentado ao Novo Banco. Cada número da apresentação tem origem numa célula deste ficheiro (ver folha Diapositivos). Se alterar um pressuposto, todas as folhas recalculam.'),
 ('sec','Como está organizado'),
@@ -82,7 +83,7 @@ rows=[('sec','O que é este ficheiro'),
 ('sec','Correção feita nesta versão'),
 ('t','Ao preparar este ficheiro detetou-se que o FF&E continuava a ser amortizado depois de totalmente amortizado (de 2035 a 2040). Corrigido (valores antes dos fees de gestão): o VAL passa de 1,29 M€ para 0,99 M€, a TIR de 8,2% para 8,1% e o DSCR mínimo de 1,14x para 1,11x. A apresentação foi atualizada com os valores corrigidos.'),
 ]
-if JS:
+if JS and not MAIN:
     rows=[t for t in rows if not (t[0]=='k' and t[1]=='Diapositivos')]
     rows[1]=('t','Versão alternativa do plano de negócio em que o preço de cada quarto vendido inclui pequeno-almoço e jantar por pessoa. Todos os cálculos estão em fórmulas: se alterar um pressuposto, todas as folhas recalculam. A apresentação ao banco não usa esta versão.')
 r=4
@@ -551,7 +552,8 @@ for i,(n,t,lab,fm,fmt,src) in enumerate(D):
 
 wb.move_sheet('Diapositivos',offset=-(len(wb.sheetnames)-2))
 if JS:
-    del wb['Diapositivos']; sh=wb['Pacote']; wb._sheets.remove(sh); wb._sheets.insert(wb.sheetnames.index('Operação')+1,sh)
+    if not MAIN: del wb['Diapositivos']
+    sh=wb['Pacote']; wb._sheets.remove(sh); wb._sheets.insert(wb.sheetnames.index('Operação')+1,sh)
 for w in wb.worksheets:
     w.sheet_properties.tabColor = TERRA if w.title in ('Pressupostos',) else OLIVE
     w.page_setup.orientation='landscape'; w.page_setup.fitToWidth=1; w.sheet_properties.pageSetUpPr.fitToPage=True; w.page_setup.fitToHeight=0
