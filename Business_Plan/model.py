@@ -11,7 +11,7 @@ DEP_BLD=CAPEX-1184731.51; FFE=1184731.51
 NB_OLD=2362573.5; R_OLD=0.024
 NEW_INV=8598955.36-400000; IVA=400000; R_NEW=0.04; GRACE_END=2028; N_AMORT=15
 T=0.20; MAINT={2037:330000}
-WACC=[0.0810,0.0818,0.0824,0.0835,0.0850,0.0870]+[0.0870]*8; G=0.015
+WACC=[0.075]*14; G=0.015
 def run(revf=1.0, r_new=R_NEW, n_amort=N_AMORT):
     out={k:[] for k in 'rev ebitda dep ebit juros ebt imp rl serv_div dscr divida caixa fcff'.split()}
     debt_old=NB_OLD; debt_new=NEW_INV; iva=IVA; loss=0; cash=918013.56
