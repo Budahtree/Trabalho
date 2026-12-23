@@ -41,7 +41,7 @@ def header(ws,row,labels,start=1):
 def name(n,ref): wb.defined_names[n]=DefinedName(n,attr_text=ref)
 
 # ---------------- Leia-me
-ws=sheet('Leia-me','Hotel Vale do Tempo – Plano de Negócio: memória de cálculo'+(' – versão com pacote (pequeno-almoço, jantar e spa)' if JS else ''),('Versão alternativa: o preço do quarto inclui pequeno-almoço, jantar e tratamento de spa por pessoa (sem apresentação associada)' if JS else 'Suporte de todos os números da apresentação BP_Hotel_Vale_do_Tempo_2026-12 (versão de 23/12/2026)'),{'A':4,'B':28,'C':100})
+ws=sheet('Leia-me','Hotel Vale do Tempo – Plano de Negócio: memória de cálculo'+(' – versão com pacote (pequeno-almoço e jantar)' if JS else ''),('Versão alternativa: o preço do quarto inclui pequeno-almoço e jantar por pessoa (sem apresentação associada)' if JS else 'Suporte de todos os números da apresentação BP_Hotel_Vale_do_Tempo_2026-12 (versão de 23/12/2026)'),{'A':4,'B':28,'C':100})
 rows=[('sec','O que é este ficheiro'),
 ('t','Este livro reproduz, com fórmulas, todos os cálculos do plano de negócio apresentado ao Novo Banco. Cada número da apresentação tem origem numa célula deste ficheiro (ver folha Diapositivos). Se alterar um pressuposto, todas as folhas recalculam.'),
 ('sec','Como está organizado'),
@@ -65,12 +65,12 @@ rows=[('sec','O que é este ficheiro'),
 ('sec','Pressupostos principais desta versão'),
 ('t','Preços por noite +15% face ao plano de abril (só alojamento; restauração, bar e eventos mantêm os valores de abril). Gastos com pessoal +200 000 € por ano (133 333 € em 2027). Fees de gestão da Potência de 2% do total das receitas de 2027 a 2031 e 5,5% a partir de 2032. CAPEX da obra de 16,48 M€ (o mapa de controlo prevê 16,61 M€; a apresentação usa 16,48 M€ por decisão do promotor). WACC de 7,5% constante e crescimento na perpetuidade de 2,5%.'),
 ]+([('sec','Pacote incluído no preço do quarto (esta versão)'),
-('t','O preço do quarto (+15% face a abril) passa a incluir, por pessoa e por noite, pequeno-almoço, jantar e 1 tratamento de spa. Densidade média de 2 pessoas por quarto (mínimo indicado pelo promotor). Cálculos na folha Pacote.'),
+('t','O preço do quarto (+15% face a abril) passa a incluir, por pessoa e por noite, pequeno-almoço e jantar. O tratamento de spa fica dentro do alojamento, sem ventilação nem custo próprio. Densidade média de 2 pessoas por quarto (mínimo indicado pelo promotor). Cálculos na folha Pacote.'),
 ('t','Ventilação indicada pelo promotor: 15 € de pequeno-almoço e 35 € de jantar por pessoa saem do alojamento e passam para F&B. A receita total não muda com a ventilação.'),
-('t','A receita do restaurante prevista em abril (40% dos hóspedes a 50 €, pago à parte) deixa de existir, porque o jantar passa a estar incluído. O spa não tem receita própria; entra só o custo por tratamento.'),
-('t','Pressupostos a validar (células a azul na folha Pacote): custo do jantar de 40% da ventilação; pequeno-almoço sem custo adicional (já no plano de abril); custo de 25 € por tratamento de spa. Não foi considerado investimento na área de spa.'),
+('t','A receita do restaurante prevista em abril (40% dos hóspedes a 50 €, pago à parte) deixa de existir, porque o jantar passa a estar incluído..'),
+('t','Pressupostos a validar (células a azul na folha Pacote): custo do jantar de 40% da ventilação; pequeno-almoço sem custo adicional (já no plano de abril).'),
 ('t','Gastos com pessoal: em 2027 mantém-se o valor do plano; a partir de 2028 ficam limitados a 33% do total da receita (Pressupostos, PES_MAX).'),
-('k','Pacote','Quartos-noite, hóspedes, ventilação, efeito na receita e nos custos diretos, repartição das receitas e capacidade do spa.')] if JS else [])+[
+('k','Pacote','Quartos-noite, hóspedes, ventilação, efeito na receita e nos custos diretos e repartição das receitas por departamento.')] if JS else [])+[
 ('sec','Simplificações do modelo (a ter presente)'),
 ('t','1. O IRC na avaliação (FCFF) é calculado sobre o EBIT de cada ano, sem reporte de prejuízos; na DR e na tesouraria o reporte é considerado, sem o limite de 65% do lucro tributável previsto no CIRC.'),
 ('t','2. O IVA da obra é tratado só através da linha de IVA de 0,4 M€ (usada em 2027 e reembolsada em 2028). Não há outras variações de fundo de maneio.'),
@@ -83,7 +83,7 @@ rows=[('sec','O que é este ficheiro'),
 ]
 if JS:
     rows=[t for t in rows if not (t[0]=='k' and t[1]=='Diapositivos')]
-    rows[1]=('t','Versão alternativa do plano de negócio em que cada quarto vendido inclui 1 jantar e 1 tratamento de spa por pessoa. Todos os cálculos estão em fórmulas: se alterar um pressuposto, todas as folhas recalculam. A apresentação ao banco não usa esta versão.')
+    rows[1]=('t','Versão alternativa do plano de negócio em que o preço de cada quarto vendido inclui pequeno-almoço e jantar por pessoa. Todos os cálculos estão em fórmulas: se alterar um pressuposto, todas as folhas recalculam. A apresentação ao banco não usa esta versão.')
 r=4
 for t in rows:
     if t[0]=='sec': r+=1; cell(ws,f'A{r}',t[1],f_sec)
@@ -259,7 +259,7 @@ yrow(ws,15,'Variação face ao plano de abril',lambda c,p,j:f'={c}14/{c}9-1',PCT
 cell(ws,'A17','Custos operacionais',f_sec)
 yrow(ws,18,'CMVMC – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["cmv"]}',note='Dados_Abril.',font=f_link)
 yrow(ws,19,'  dos quais custo direto de F&B (abril)',lambda c,p,j:f'={c}18-PCT_CMV*{c}9',note='CMVMC de abril – 5% do VN de abril. É o custo das refeições e bebidas (40-45% das vendas de F&B); não depende do preço dos quartos.')
-yrow(ws,20,'CMVMC',lambda c,p,j:f'=(PCT_CMV*{c}13+{c}19'+(f"+'Pacote'!{c}46" if JS else '')+')*FATOR_CENARIO',note='5% do VN atualizado (consumíveis) + custo direto de F&B'+(' + variação do custo direto com o pacote: jantares, spa e restaurante de abril (folha Pacote).' if JS else '. Cresce com o VN do cenário.'))
+yrow(ws,20,'CMVMC',lambda c,p,j:f'=(PCT_CMV*{c}13+{c}19'+(f"+'Pacote'!{c}44" if JS else '')+')*FATOR_CENARIO',note='5% do VN atualizado (consumíveis) + custo direto de F&B'+(' + variação do custo direto com o pacote: jantares e restaurante de abril (folha Pacote).' if JS else '. Cresce com o VN do cenário.'))
 yrow(ws,21,'FSE',lambda c,p,j:f'=PCT_FSE*{c}13*FATOR_CENARIO',note='18% do VN (energia, manutenção, comissões de venda, lavandaria, seguros, etc.).')
 yrow(ws,22,'Gastos com pessoal – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["pes"]}',note='73 colaboradores, +4% por ano até 2032.',font=f_link)
 yrow(ws,23,'Reforço de pessoal',lambda c,p,j:f'=PES_EXTRA*{c}6',note='200 000 €/ano × fração do ano (133 333 € em 2027).')
@@ -275,7 +275,7 @@ yrow(ws,31,'Pessoal em % do VN',lambda c,p,j:f'={c}24/{c}14',PCT,'Indicador de c
 
 # ---------------- Pacote (só na versão JS)
 if JS:
-    ws=ysheet('Pacote','Pacote: pequeno-almoço, jantar e tratamento de spa incluídos no preço do quarto','Por pessoa e por noite. Ventilação do preço do quarto indicada pelo promotor. Valores s/IVA.')
+    ws=ysheet('Pacote','Pacote: pequeno-almoço e jantar incluídos no preço do quarto','Por pessoa e por noite. Ventilação do preço do quarto indicada pelo promotor. Valores s/IVA.')
     cell(ws,'A5','Pressupostos (editáveis)',f_sec)
     JP=[('QUARTOS','Número de quartos',43,'0','quartos','39 duplos + 4 suites.'),
         ('DENSIDADE','Densidade média por quarto',2,FAC,'pessoas','Indicação do promotor: 2 ou mais pessoas por quarto. Usado o mínimo (2,0).'),
@@ -284,7 +284,6 @@ if JS:
         ('CRESC_COMPL','Atualização anual até 2032',0.03,PCT,'%/ano','Como os preços de F&B do plano de abril (+3%); constante após 2032.'),
         ('CUSTO_JANTAR','Custo direto do jantar',0.40,PCT,'% ventilação','Plano de abril: custo de restaurante de 40% das vendas.'),
         ('CUSTO_PA','Custo direto adicional do pequeno-almoço',0,PCT,'% ventilação','0%: o plano de abril já incluía o pequeno-almoço no preço do quarto, com custo nos consumíveis (5% do VN). A validar.'),
-        ('CUSTO_SPA','Custo por tratamento de spa (2027)',25,EUR2,'€','Spa incluído sem receita própria; só custo (terapeuta e produtos). Valor indicativo a confirmar pelo promotor.'),
         ('CUSTO_REST_ABRIL','Custo direto do restaurante no plano de abril',0.40,PCT,'% receita','Sai com a receita do restaurante de abril.')]
     for k,(n,lab,v,fmt,u,src) in enumerate(JP):
         rr=6+k; cell(ws,f'A{rr}',lab); cell(ws,f'B{rr}',u,f_note); cell(ws,f'C{rr}',v,f_in,fmt,fill_in)
@@ -315,19 +314,14 @@ if JS:
     cell(ws,'A40','Efeito nos custos diretos (CMVMC)',f_sec)
     yrow(ws,41,'Custo dos jantares incluídos',lambda c,p,j:f'={c}30*CUSTO_JANTAR',note='40% da ventilação do jantar (todos os hóspedes).')
     yrow(ws,42,'Custo adicional do pequeno-almoço',lambda c,p,j:f'={c}29*CUSTO_PA',note='0% por defeito (já no plano de abril).')
-    yrow(ws,43,'Tratamentos de spa',lambda c,p,j:f'={c}25',unit='tratam.',note='1 tratamento por hóspede e por noite.')
-    yrow(ws,44,'Custo dos tratamentos de spa',lambda c,p,j:f'={c}43*CUSTO_SPA*{c}26',note='Tratamentos × 25 € (atualizado). Sem receita própria.')
-    yrow(ws,45,'Custo do restaurante de abril que deixa de existir',lambda c,p,j:f'=-{c}37*CUSTO_REST_ABRIL')
-    yrow(ws,46,'Variação do custo direto',lambda c,p,j:f'={c}41+{c}42+{c}44+{c}45',bold=True,fill=fill_tot,note='Entra no CMVMC (Operação, linha 20).')
-    cell(ws,'A48','Repartição das receitas por departamento',f_sec)
-    yrow(ws,49,'Alojamento (líquido)',lambda c,p,j:f'={c}33')
-    yrow(ws,50,'F&B do pacote (pequeno-almoço e jantar)',lambda c,p,j:f'={c}31')
-    yrow(ws,51,'Bar, minibar e eventos',lambda c,p,j:f"='Operação'!{c}11-{c}37",note='Complementares de abril sem o restaurante.')
-    yrow(ws,52,'Volume de negócios',lambda c,p,j:f'=SUM({c}49:{c}51)',bold=True,note="Igual a Operação, linha 13.")
-    yrow(ws,53,'Controlo: diferença para a Operação',lambda c,p,j:f"={c}52-'Operação'!{c}13",note='Deve ser 0.')
-    cell(ws,'A55','Controlo de capacidade do spa',f_sec)
-    yrow(ws,56,'Tratamentos de spa por dia (média)',lambda c,p,j:f'={c}43/{c}24','#,##0',unit='por dia')
-    yrow(ws,57,'Tratamentos de spa por dia em agosto',lambda c,p,j:'=QUARTOS*$J$19/100*DENSIDADE','#,##0',unit='por dia',note='Pico de ocupação (89%).')
+    yrow(ws,43,'Custo do restaurante de abril que deixa de existir',lambda c,p,j:f'=-{c}37*CUSTO_REST_ABRIL')
+    yrow(ws,44,'Variação do custo direto',lambda c,p,j:f'={c}41+{c}42+{c}43',bold=True,fill=fill_tot,note='Entra no CMVMC (Operação, linha 20).')
+    cell(ws,'A46','Repartição das receitas por departamento',f_sec)
+    yrow(ws,47,'Alojamento (líquido)',lambda c,p,j:f'={c}33')
+    yrow(ws,48,'F&B do pacote (pequeno-almoço e jantar)',lambda c,p,j:f'={c}31')
+    yrow(ws,49,'Bar, minibar e eventos',lambda c,p,j:f"='Operação'!{c}11-{c}37",note='Complementares de abril sem o restaurante.')
+    yrow(ws,50,'Volume de negócios',lambda c,p,j:f'=SUM({c}47:{c}49)',bold=True,note="Igual a Operação, linha 13.")
+    yrow(ws,51,'Controlo: diferença para a Operação',lambda c,p,j:f"={c}50-'Operação'!{c}13",note='Deve ser 0.')
 
 # ---------------- Amortizações
 ws=ysheet('Amortizações','Amortizações','Diapositivo 11. Base: custo de aquisição s/IVA.')
@@ -495,7 +489,7 @@ cell(ws,'E5',1,f_in,FAC,fill_in); cell(ws,'F5',0,f_in,EUR,fill_in); cell(ws,'G5'
 cell(ws,'N5',0,f_in,PCT,fill_in); cell(ws,'O5','Do documento de abril: investimento de 12,81 M€ com terreno; sem pré-abertura e com dívida de 2,36 M€. Não comparável diretamente.',f_note)
 for i,(n,capex,w,g,(p,),*rest) in enumerate([(h[0],h[1],h[2],h[3],(h[4],)) for h in []]): pass
 VER=[('1.ª versão (22/12)',16609281.89,'8,1-8,7%',0.015,1.0,0),('CAPEX 16,48 M€',16480000,'8,1-8,7%',0.015,1.0,0),('WACC 7,5%',16480000,0.075,0.015,1.0,0),('Perpetuidade 2,5%',16480000,0.075,0.025,1.0,0),
-     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15%',16480000,0.075,0.025,1.15,200000),('Fees de gestão 5,5%',16480000,0.075,0.025,1.15,200000),('Preços +25% com fees',16480000,0.075,0.025,1.25,200000),('Preços +15%, fees 2% até 2031'+('' if JS else ' (versão atual)'),16480000,0.075,0.025,1.15,200000)]+([('Pacote PA + jantar + spa, pessoal ≤ 33% (esta versão)',16480000,0.075,0.025,1.15,200000)] if JS else [])
+     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15%',16480000,0.075,0.025,1.15,200000),('Fees de gestão 5,5%',16480000,0.075,0.025,1.15,200000),('Preços +25% com fees',16480000,0.075,0.025,1.25,200000),('Preços +15%, fees 2% até 2031'+('' if JS else ' (versão atual)'),16480000,0.075,0.025,1.15,200000)]+([('Pacote PA + jantar, pessoal ≤ 33% (esta versão)',16480000,0.075,0.025,1.15,200000)] if JS else [])
 for i,((n,cx,w,g,p,pe),h) in enumerate(zip(VER,SC['hist'])):
     v=h[-1]; r=6+i; b=(i==len(VER)-1)
     cell(ws,f'N{r}','2% → 5,5%' if i>=len(VER)-1-JS else (0.055 if i>=len(VER)-3-JS else 0),f_in,PCT,fill_in)

@@ -19,8 +19,8 @@ fse=[0.18*r for r in rev]
 PES_EXTRA=200000
 pes=[p+PES_EXTRA*(8/12 if i==0 else 1) for i,p in enumerate(pes)]
 import os
-JS=int(os.environ.get('JS','0'))  # 1 = pacote: pequeno-almoço, jantar e spa incluídos no preço do quarto
-QUARTOS=43; DENS=2.0; V_PA=15.0; V_JANTAR=35.0; G_COMPL=0.03; C_JANTAR=0.40; C_PA=0.0; C_SPA=25.0; C_REST=0.40
+JS=int(os.environ.get('JS','0'))  # 1 = pacote: pequeno-almoço e jantar incluídos no preço do quarto (spa fica no alojamento, sem custo)
+QUARTOS=43; DENS=2.0; V_PA=15.0; V_JANTAR=35.0; G_COMPL=0.03; C_JANTAR=0.40; C_PA=0.0; C_SPA=0.0; C_REST=0.40
 DIAS=[31,28,31,30,31,30,31,31,30,31,30,31]; OCC=[30,40,50,65,70,75,85,89,82,70,40,30]
 REST_ABRIL=[284840,391565,403312,415411,427873,440710]+[440710]*8  # receita do restaurante no plano de abril (hóspedes, 40% captação)
 RN=[QUARTOS*sum(d*o/100 for m,(d,o) in enumerate(zip(DIAS,OCC)) if (y>2027 or m>=4)) for y in Y]
