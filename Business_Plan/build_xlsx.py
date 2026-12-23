@@ -65,7 +65,7 @@ rows=[('sec','O que é este ficheiro'),
 ('k','Verde','Ligação a outra folha.'),
 ('k','Valores em euros','Sem IVA, salvo indicação em contrário. Anos civis; 2027 tem 8 meses de operação (maio a dezembro).'),
 ('sec','Pressupostos principais desta versão'),
-('t',f'Preços por noite +{PFP}% face ao plano de abril (só alojamento; restauração, bar e eventos mantêm os valores de abril). Gastos com pessoal +200 000 € por ano (133 333 € em 2027). Fees de gestão da Potência de 2% do total das receitas de 2027 a 2031 e 5,5% a partir de 2032. CAPEX da obra de 16,48 M€ (o mapa de controlo prevê 16,61 M€; a apresentação usa 16,48 M€ por decisão do promotor). WACC de 7,5% constante e crescimento na perpetuidade de 2,5%.'),
+('t',f'Preços por noite +{PFP}% face ao plano de abril (só alojamento; restauração, bar e eventos mantêm os valores de abril). Gastos com pessoal +200 000 € por ano (133 333 € em 2027). Fees de gestão da Potentia de 2% do total das receitas de 2027 a 2031 e 5,5% a partir de 2032. CAPEX da obra de 16,48 M€ (o mapa de controlo prevê 16,61 M€; a apresentação usa 16,48 M€ por decisão do promotor). WACC de 7,5% constante e crescimento na perpetuidade de 2,5%.'),
 ]+([('sec','Pacote incluído no preço do quarto (esta versão)'),
 ('t',f'O preço do quarto (+{PFP}% face a abril) passa a incluir, por pessoa e por noite, pequeno-almoço e jantar. O tratamento de spa fica dentro do alojamento, sem ventilação nem custo próprio. Densidade média de 2 pessoas por quarto (mínimo indicado pelo promotor). Cálculos na folha Pacote.'),
 ('t','Ventilação indicada pelo promotor: 15 € de pequeno-almoço e 35 € de jantar por pessoa saem do alojamento e passam para F&B. A receita total não muda com a ventilação.'),
@@ -103,9 +103,9 @@ P=[('sec','Operação'),
 ('MESES_2027','Meses de operação em 2027',8,'0','meses','Abertura prevista em maio de 2027.'),
 ('PCT_CMV','CMVMC – consumíveis de hotel',0.05,PCT,'% do VN','Plano de abril: consumíveis = 5% do volume de negócios. Acresce o custo direto de F&B de abril (ver Operação).'),
 ('PCT_FSE','Fornecimentos e serviços externos',0.18,PCT,'% do VN','Plano de abril: FSE = 18% do volume de negócios.'),
-('PCT_FEE_INI','Fees de gestão (Potência) – primeiros anos',0.02,PCT,'% do VN','Fees reduzidos nos primeiros anos de exploração (decisão do promotor, 23/12/2026). Não há fees na pré-abertura.'),
+('PCT_FEE_INI','Fees de gestão (Potentia) – primeiros anos',0.02,PCT,'% do VN','Fees reduzidos nos primeiros anos de exploração (decisão do promotor, 23/12/2026). Não há fees na pré-abertura.'),
 ('ANOS_FEE_INI','Número de anos com fees reduzidos',5,'0','anos','Primeiros 5 anos de exploração: 2027 a 2031 (2027 conta como ano 1, com 8 meses).'),
-('PCT_FEE','Fees de gestão (Potência) – a partir do 6.º ano',0.055,PCT,'% do VN','5,5% do total das receitas a partir de 2032, incluindo a perpetuidade.'),
+('PCT_FEE','Fees de gestão (Potentia) – a partir do 6.º ano',0.055,PCT,'% do VN','5,5% do total das receitas a partir de 2032, incluindo a perpetuidade.'),
 ('PES_EXTRA','Reforço anual dos gastos com pessoal',200000,EUR,'€/ano','Decisão do promotor (23/12/2026). Valor fixo, sem atualização; proporcional a 8 meses em 2027.'),
 ]+([('PES_MAX','Limite dos gastos com pessoal a partir de 2028',0.33,PCT,'% do VN','Indicação do promotor: a partir do 2.º ano, os gastos com pessoal não ultrapassam 33% do total da receita. Em 2027 mantém-se o valor do plano.')] if JS else [])+[
 ('IRC','Taxa de IRC',0.20,PCT,'%','Como no plano de abril.'),
@@ -267,7 +267,7 @@ yrow(ws,22,'Gastos com pessoal – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["
 yrow(ws,23,'Reforço de pessoal',lambda c,p,j:f'=PES_EXTRA*{c}6',note='200 000 €/ano × fração do ano (133 333 € em 2027).')
 yrow(ws,24,'Gastos com pessoal',(lambda c,p,j:f'={c}22+{c}23' if j==0 else f'=MIN({c}22+{c}23,PES_MAX*{c}14)') if JS else (lambda c,p,j:f'={c}22+{c}23'),note=('2027: plano de abril + reforço. A partir de 2028: o menor entre esse valor e 33% do volume de negócios.' if JS else 'Fixos: não variam com os cenários de receita.'))
 yrow(ws,25,'Gastos de pré-abertura',lambda c,p,j:f'=IF({ano(c)}=2027,PRE_OPEX,0)',note='Gasto operacional da pré-abertura, todo em 2027.')
-yrow(ws,26,'Fees de gestão (Potência)',lambda c,p,j:f'=IF({ano(c)}<2027+ANOS_FEE_INI,PCT_FEE_INI,PCT_FEE)*{c}14',note='2% do volume de negócios (total revenue) de 2027 a 2031; 5,5% a partir de 2032.')
+yrow(ws,26,'Fees de gestão (Potentia)',lambda c,p,j:f'=IF({ano(c)}<2027+ANOS_FEE_INI,PCT_FEE_INI,PCT_FEE)*{c}14',note='2% do volume de negócios (total revenue) de 2027 a 2031; 5,5% a partir de 2032.')
 yrow(ws,27,'Total de custos operacionais',lambda c,p,j:f'={c}20+{c}21+{c}24+{c}25+{c}26',bold=True)
 cell(ws,'A28','Resultado operacional antes de amortizações',f_sec)
 yrow(ws,29,'EBITDA',lambda c,p,j:f'={c}14-{c}27',note='VN do cenário – custos operacionais.',bold=True,fill=fill_tot)

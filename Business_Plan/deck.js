@@ -163,7 +163,7 @@ pres.addSection({ title: 'Operação' }); sec = 'Operação';
     { text: 'Preço do quarto inclui pequeno-almoço (15 €) e jantar (35 €) por pessoa, com 2 pessoas por quarto: estes valores passam do alojamento para F&B, sem alterar a receita total.', options: { bullet: true, breakLine: true } },
     { text: 'Restaurante, bar e minibar, 75 casamentos e 100 reuniões por ano, como no plano de abril.', options: { bullet: true, breakLine: true } },
     { text: 'Preços: +3% em 2028 e +4% por ano até 2032 (alojamento); +3% nos complementares.', options: { bullet: true, breakLine: true } },
-    { text: 'Custos: CMVMC 5% do VN + 40-45% do F&B + 40% dos jantares incluídos; FSE 18% do VN; pessoal de 2027 como no plano (+200 k€) e, a partir de 2028, até 33% das receitas; fees de gestão (Potência) de 2% das receitas até 2031 e 5,5% a partir de 2032.', options: { bullet: true, breakLine: true } },
+    { text: 'Custos: CMVMC 5% do VN + 40-45% do F&B + 40% dos jantares incluídos; FSE 18% do VN; pessoal de 2027 como no plano (+200 k€) e, a partir de 2028, até 33% das receitas; fees de gestão (Potentia) de 2% das receitas até 2031 e 5,5% a partir de 2032.', options: { bullet: true, breakLine: true } },
     { text: '2027 tem 8 meses de operação (maio a dezembro).', options: { bullet: true } } ],
     { x: 7.6, y: 3.25, w: 5.1, h: 3.4, fontSize: 14, color: C.text1, isTextBox: true, margin: 0, valign: 'top', paraSpaceAfter: 8 });
 }
@@ -176,7 +176,7 @@ pres.addSection({ title: 'Operação' }); sec = 'Operação';
   table(s, [['milhares de €', ...yrs], ['Vendas', ...B.rev.slice(0, 6).map(kE)], ['CMVMC', ...M.cmv.slice(0, 6).map(v => kE(-v))], ['FSE', ...M.fse.slice(0, 6).map(v => kE(-v))], ['Pessoal', ...B.pes.slice(0, 6).map(v => kE(-v))], ['Fees de gestão', ...M.fee.slice(0, 6).map(v => kE(-v))], ['Pré-abertura', kE(-1334721), '0', '0', '0', '0', '0'],
     R(['EBITDA', ...B.ebitda.slice(0, 6).map(kE)], 1), ['Margem EBITDA', ...B.ebitda.slice(0, 6).map((v, i) => pct(v / B.rev[i], 0))]],
     { x: 7.2, y: 1.85, w: 5.5, colW: [1.6, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65], fontSize: 11 });
-  s.addText('2027 inclui 1,33 M€ de gastos de pré-abertura e só 8 meses de vendas. Pessoal limitado a 33% das receitas a partir de 2028. Fees de gestão da Potência: 2% das receitas até 2031 e 5,5% a partir de 2032.', { x: 7.2, y: 4.85, w: 5.5, h: 0.6, fontSize: 12, color: C.accent4, isTextBox: true, margin: 0 });
+  s.addText('2027 inclui 1,33 M€ de gastos de pré-abertura e só 8 meses de vendas. Pessoal limitado a 33% das receitas a partir de 2028. Fees de gestão da Potentia: 2% das receitas até 2031 e 5,5% a partir de 2032.', { x: 7.2, y: 4.85, w: 5.5, h: 0.6, fontSize: 12, color: C.accent4, isTextBox: true, margin: 0 });
 }
 // ---------- 11 DR
 pres.addSection({ title: 'Demonstrações financeiras' }); sec = 'Demonstrações financeiras';

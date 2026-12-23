@@ -133,10 +133,10 @@ Q('Os preços estão 18% acima do estudo de abril. Não é otimista?',
 Q('A ocupação de 61% é realista logo a partir do segundo ano?',
   ['A ocupação é a do estudo de abril: média anual de 61%, com 30% em janeiro e dezembro e 89% em agosto. Para um hotel de 43 quartos de 5 estrelas no Algarve, com oferta de eventos, é um pressuposto moderado.',
    'Testámos o risco: com um arranque mais lento (−20%, −10% e −5% nas receitas de 2027 a 2029), a tesouraria mantém-se positiva. E com receitas 10% abaixo em todos os anos e sem ajuste de pessoal, o hotel continua a pagar a dívida, com DSCR médio de ' + xx(sf['rev0.9'].davg) + ' e tesouraria positiva em todos os anos.'],
-  ['O plano não tem curva de arranque própria (2027 tem 68% de ocupação por ser de maio a dezembro). É um ponto fraco: ter dados de ocupação de hotéis comparáveis no Algarve (rurais ou boutique de 5 estrelas) e da Potência no Hotel Alísios.']);
+  ['O plano não tem curva de arranque própria (2027 tem 68% de ocupação por ser de maio a dezembro). É um ponto fraco: ter dados de ocupação de hotéis comparáveis no Algarve (rurais ou boutique de 5 estrelas) e da Potentia no Hotel Alísios.']);
 Q('Como vão vender o hotel? Quem é o cliente?',
   'O cliente-alvo é o turista internacional de rendimento elevado que procura privacidade e autenticidade, mas com acesso rápido à costa, e o segmento de eventos (casamentos e reuniões). A venda é feita pela gestora, com canais diretos, agências online, operadores de luxo e a equipa comercial de eventos, apoiada no orçamento de marketing da pré-abertura (327 k€).',
-  ['Preparar um resumo do plano comercial da Potência (canais, peso esperado de cada um, comissões, pré-vendas e reservas de eventos para 2027). Contratos de casamentos já assinados para 2027 são o melhor argumento.']);
+  ['Preparar um resumo do plano comercial da Potentia (canais, peso esperado de cada um, comissões, pré-vendas e reservas de eventos para 2027). Contratos de casamentos já assinados para 2027 são o melhor argumento.']);
 Q('Quem são os concorrentes e porque é que o hotel se diferencia?',
   'A maior parte da oferta de 5 estrelas do Algarve está no litoral e em unidades de grande dimensão. A oferta de hotéis rurais de luxo com esta escala (43 quartos em mais de 6 hectares) é escassa, e o licenciamento de nova oferta em solo rural é longo e restritivo. O hotel combina o sossego do Barrocal com a proximidade às praias, ao golfe e ao aeroporto de Faro.',
   ['Preparar um quadro de 4 a 6 unidades comparáveis, com preço médio, ocupação e classificação (fontes públicas ou estudos de mercado). Sem esta comparação, os argumentos são só qualitativos.']);
@@ -147,12 +147,18 @@ SEC('D. Custos e gestão');
 Q('Como é possível manter os gastos com pessoal em 33% das receitas, se o estudo de abril previa 73 colaboradores?',
   ['Em 2027 mantemos o quadro do estudo de abril e ainda acrescentamos 200 k€. A partir de 2028, o limite de 33% é um objetivo de gestão: equipas dimensionadas à ocupação de cada mês, contratos sazonais, polivalência e gestão profissional. Em 2028 isso corresponde a ' + mE(B.pes[1]) + ', cerca de 4% abaixo do valor base do estudo de abril para esse ano.',
    'Mesmo que o objetivo não seja atingido e o pessoal fique ao nível do caso base com receitas 10% abaixo, a tesouraria mantém-se positiva em todos os anos.'],
-  ['É uma das perguntas mais difíceis. O limite de 33% fica cerca de 17% abaixo do estudo de abril mais o reforço de 200 k€. Ter um quadro de pessoal da Potência por departamento e por época que demonstre o valor, ou admitir que é um objetivo e mostrar o caso B dos testes de esforço.',
-   'Confirmar se a Potência aceita contratualizar este objetivo.']);
-Q('Quem é a Potência e qual a relação com os acionistas? Os fees de gestão são a preços de mercado?',
-  ['A Potência é a gestora da operação, com experiência na hotelaria do Algarve. Os fees de 2% das receitas nos primeiros cinco anos (2027 a 2031) e de 5,5% a partir de 2032 estão alinhados com contratos de gestão hoteleira, e o escalonamento alivia precisamente os anos em que o serviço da dívida começa.'],
-  ['Se a Potência for parte relacionada dos acionistas, o banco vai perguntar. Resposta recomendada: revelar a relação e oferecer a subordinação da parte dos fees acima de 2% ao serviço da dívida, ou o seu diferimento quando o DSCR ficar abaixo do limite acordado.',
-   'Ter o contrato de gestão (prazo, saída, indicadores de desempenho).']);
+  ['É uma das perguntas mais difíceis. O limite de 33% fica cerca de 17% abaixo do estudo de abril mais o reforço de 200 k€. Ter um quadro de pessoal da Potentia por departamento e por época que demonstre o valor, ou admitir que é um objetivo e mostrar o caso B dos testes de esforço.',
+   'Confirmar se a Potentia aceita contratualizar este objetivo.']);
+Q('Quem é a Potentia Group e qual a relação com os acionistas? Os fees de gestão são a preços de mercado?',
+  ['A Potentia Group é a plataforma de investimento e gestão hoteleira do grupo dos acionistas, que opera o Hotel Alísios há 36 anos (117 chaves, margem EBITDA na ordem dos 40%). É uma parte relacionada, e isso é uma vantagem para o banco: o gestor é o próprio dono, com o capital em risco no projeto, e não tem incentivo a retirar valor do ativo através de fees.',
+   'Os fees são de 2% das receitas nos primeiros cinco anos (2027 a 2031) e de 5,5% a partir de 2032, dentro dos valores de mercado para contratos de gestão hoteleira. O escalonamento alivia precisamente os anos em que o serviço da dívida começa. Estamos disponíveis para subordinar a parte dos fees acima de 2% ao serviço da dívida.'],
+  ['A disponibilidade para subordinar os fees acima de 2% é um compromisso novo: confirmar com os sócios antes de a oferecer.',
+   'Ter o contrato de gestão (prazo, saída, indicadores de desempenho) e a apresentação institucional da Potentia. Atenção: a apresentação da Potentia indica 12,8 M€ de investimento no Vale do Tempo, o valor do estudo de abril; o plano atual é de 18,77 M€. Corrigir antes de a entregar ao banco.']);
+Q('Que experiência tem a equipa de gestão?',
+  'A equipa de direção da Potentia vem de grandes plataformas hoteleiras e de investimento: o CEO (Sérgio Leandro) foi SVP de Operações da Highgate Portugal e participou no Project Crow (850 M€, 18 hotéis); o CFO (José Silva Pais) tem mais de 30 anos em finanças, na Highgate, NAU e Cabelte; o diretor técnico (Pedro Delgado) liderou mais de 100 M€ de CAPEX; e a diretora de receita (Mafalda Leandro) tem 10 anos de gestão de receita em Londres. Aplicam um modelo de gestão com reporting segundo o USALI, ao nível dos grandes operadores.');
+Q('A Potentia está a crescer e a procurar novos hotéis. Isso não vai desviar a atenção do Vale do Tempo?',
+  'O crescimento é disciplinado: 1 a 2 novos ativos por ciclo de 24 meses. O Vale do Tempo é o projeto de referência da plataforma e o primeiro resort de luxo de nova geração do grupo; o seu sucesso é a base do crescimento. A escala traz benefícios diretos ao hotel: compras centralizadas (Winds), sistemas, formação e equipas partilhadas.',
+  ['Ter uma resposta clara sobre quem fica dedicado ao Vale do Tempo (diretor de hotel, diretor comercial) e quem acompanha a partir da Potentia.']);
 Q('A manutenção prevista (330 k€ em 2037) não é baixa para um hotel de 5 estrelas?',
   ['A manutenção corrente está incluída nos FSE (18% do volume de negócios); os 330 k€ são a renovação de 2037. Se o banco preferir uma reserva anual para renovação de FF&E, testámos 2% e 3% das receitas a partir de 2029: o DSCR mínimo fica em ' + xx(1.173) + ' e ' + xx(1.128) + ', respetivamente, e deixa de haver o ano de 2037 com 1,02x, porque o investimento fica distribuído ao longo dos anos.',
    'Estamos disponíveis para constituir uma reserva de FF&E se o banco o considerar adequado.'],
@@ -206,7 +212,7 @@ children.push(H1('G. Documentos a ter prontos para a reunião'),
   BUL('Contrato de empreitada com a Oreco, cronograma atualizado e garantias de boa execução.'),
   BUL('Alvará de construção prorrogado e estado do processo ambiental.'),
   BUL('Contas da Valeandro e da Alísios II; mapa do empréstimo da CGD.'),
-  BUL('Contrato de gestão com a Potência e plano de pessoal por departamento e época.'),
+  BUL('Contrato de gestão com a Potentia e plano de pessoal por departamento e época.'),
   BUL('Plano comercial e reservas de eventos já confirmadas para 2027.'),
   BUL('Quadro de hotéis comparáveis (preço médio, ocupação, classificação).'),
   BUL('Extrato bancário que confirme a tesouraria de partida.'),
