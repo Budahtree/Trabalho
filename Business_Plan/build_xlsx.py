@@ -5,7 +5,10 @@ from openpyxl.utils import get_column_letter as L
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.comments import Comment
 
-M=json.load(open('model.json')); SC=json.load(open('scen.json'))
+import os
+JS=int(os.environ.get('JS','0'))
+M=json.load(open('model_js.json' if JS else 'model.json')); SC=json.load(open('scen_js.json' if JS else 'scen.json'))
+OUT='BP_Hotel_Vale_do_Tempo_Calculos_Jantar_Spa.xlsx' if JS else 'BP_Hotel_Vale_do_Tempo_Calculos.xlsx'
 YEARS=list(range(2027,2041)); C0=3; CN=C0+len(YEARS)-1; NOTE=CN+1
 YC=[L(C0+i) for i in range(len(YEARS))]
 F='Arial'
@@ -38,7 +41,7 @@ def header(ws,row,labels,start=1):
 def name(n,ref): wb.defined_names[n]=DefinedName(n,attr_text=ref)
 
 # ---------------- Leia-me
-ws=sheet('Leia-me','Hotel Vale do Tempo – Plano de Negócio: memória de cálculo','Suporte de todos os números da apresentação BP_Hotel_Vale_do_Tempo_2026-12 (versão de 23/12/2026)',{'A':4,'B':28,'C':100})
+ws=sheet('Leia-me','Hotel Vale do Tempo – Plano de Negócio: memória de cálculo'+(' – versão com jantar e spa incluídos' if JS else ''),('Versão alternativa: cada quarto vendido inclui 1 jantar e 1 tratamento de spa por pessoa (sem apresentação associada)' if JS else 'Suporte de todos os números da apresentação BP_Hotel_Vale_do_Tempo_2026-12 (versão de 23/12/2026)'),{'A':4,'B':28,'C':100})
 rows=[('sec','O que é este ficheiro'),
 ('t','Este livro reproduz, com fórmulas, todos os cálculos do plano de negócio apresentado ao Novo Banco. Cada número da apresentação tem origem numa célula deste ficheiro (ver folha Diapositivos). Se alterar um pressuposto, todas as folhas recalculam.'),
 ('sec','Como está organizado'),
@@ -61,6 +64,11 @@ rows=[('sec','O que é este ficheiro'),
 ('k','Valores em euros','Sem IVA, salvo indicação em contrário. Anos civis; 2027 tem 8 meses de operação (maio a dezembro).'),
 ('sec','Pressupostos principais desta versão'),
 ('t','Preços por noite +15% face ao plano de abril (só alojamento; restauração, bar e eventos mantêm os valores de abril). Gastos com pessoal +200 000 € por ano (133 333 € em 2027). Fees de gestão da Potência de 2% do total das receitas de 2027 a 2031 e 5,5% a partir de 2032. CAPEX da obra de 16,48 M€ (o mapa de controlo prevê 16,61 M€; a apresentação usa 16,48 M€ por decisão do promotor). WACC de 7,5% constante e crescimento na perpetuidade de 2,5%.'),
+]+([('sec','Jantar e tratamento de spa incluídos (esta versão)'),
+('t','Cada quarto vendido inclui, por pessoa e por noite, 1 jantar e 1 tratamento de spa. Densidade média de 2 pessoas por quarto (mínimo indicado pelo promotor). Os cálculos estão na folha Jantar_Spa e entram nas receitas e no CMVMC da folha Operação.'),
+('t','Para não contar duas vezes os jantares, só se acrescentam os 60% de jantares que o plano de abril não previa (abril já assumia 40% de captação dos hóspedes no restaurante a 50 €/pessoa).'),
+('t','Pressupostos a validar (células a azul na folha Jantar_Spa): preço do jantar 50 € (plano de abril), preço do tratamento de spa 80 €, ambos s/IVA e +3%/ano até 2032; custo direto de 40% no jantar e 45% no spa (terapeutas e produtos). Não foi considerado investimento adicional na área de spa nem a capacidade de tratamentos por dia (ver linha de controlo).'),
+('k','Jantar_Spa','Quartos-noite vendidos, hóspedes, jantares e tratamentos, receitas e custos diretos adicionais.')] if JS else [])+[
 ('sec','Simplificações do modelo (a ter presente)'),
 ('t','1. O IRC na avaliação (FCFF) é calculado sobre o EBIT de cada ano, sem reporte de prejuízos; na DR e na tesouraria o reporte é considerado, sem o limite de 65% do lucro tributável previsto no CIRC.'),
 ('t','2. O IVA da obra é tratado só através da linha de IVA de 0,4 M€ (usada em 2027 e reembolsada em 2028). Não há outras variações de fundo de maneio.'),
@@ -71,6 +79,9 @@ rows=[('sec','O que é este ficheiro'),
 ('sec','Correção feita nesta versão'),
 ('t','Ao preparar este ficheiro detetou-se que o FF&E continuava a ser amortizado depois de totalmente amortizado (de 2035 a 2040). Corrigido (valores antes dos fees de gestão): o VAL passa de 1,29 M€ para 0,99 M€, a TIR de 8,2% para 8,1% e o DSCR mínimo de 1,14x para 1,11x. A apresentação foi atualizada com os valores corrigidos.'),
 ]
+if JS:
+    rows=[t for t in rows if not (t[0]=='k' and t[1]=='Diapositivos')]
+    rows[1]=('t','Versão alternativa do plano de negócio em que cada quarto vendido inclui 1 jantar e 1 tratamento de spa por pessoa. Todos os cálculos estão em fórmulas: se alterar um pressuposto, todas as folhas recalculam. A apresentação ao banco não usa esta versão.')
 r=4
 for t in rows:
     if t[0]=='sec': r+=1; cell(ws,f'A{r}',t[1],f_sec)
@@ -238,13 +249,13 @@ yrow(ws,9,'Volume de negócios – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["
 yrow(ws,10,'Alojamento – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["aloj"]}',note='Dados_Abril.',font=f_link)
 yrow(ws,11,'Restauração, bar e eventos (complementares)',lambda c,p,j:f'={c}9-{c}10',note='VN de abril – alojamento de abril. Não é afetado pelo aumento de preços por noite.')
 yrow(ws,12,'Alojamento com preços atualizados',lambda c,p,j:f'={c}10*FATOR_PRECO',note='Alojamento de abril × FATOR_PRECO (1,15): preços por noite +15%, mesma ocupação.')
-yrow(ws,13,'Volume de negócios (caso base)',lambda c,p,j:f'={c}12+{c}11',note='Alojamento atualizado + complementares.')
+yrow(ws,13,'Volume de negócios (caso base)',lambda c,p,j:f'={c}12+{c}11'+(f"+'Jantar_Spa'!{c}32" if JS else ''),note='Alojamento atualizado + complementares'+(' + jantar e spa incluídos (folha Jantar_Spa).' if JS else '.'))
 yrow(ws,14,'Volume de negócios do cenário',lambda c,p,j:f'={c}13*FATOR_CENARIO',note='Igual ao caso base quando FATOR_CENARIO = 1. É este o VN da DR e da apresentação.',bold=True,fill=fill_tot)
 yrow(ws,15,'Variação face ao plano de abril',lambda c,p,j:f'={c}14/{c}9-1',PCT,'','%')
 cell(ws,'A17','Custos operacionais',f_sec)
 yrow(ws,18,'CMVMC – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["cmv"]}',note='Dados_Abril.',font=f_link)
 yrow(ws,19,'  dos quais custo direto de F&B (abril)',lambda c,p,j:f'={c}18-PCT_CMV*{c}9',note='CMVMC de abril – 5% do VN de abril. É o custo das refeições e bebidas (40-45% das vendas de F&B); não depende do preço dos quartos.')
-yrow(ws,20,'CMVMC',lambda c,p,j:f'=(PCT_CMV*{c}13+{c}19)*FATOR_CENARIO',note='5% do VN atualizado (consumíveis) + custo direto de F&B. Cresce com o VN do cenário.')
+yrow(ws,20,'CMVMC',lambda c,p,j:f'=(PCT_CMV*{c}13+{c}19'+(f"+'Jantar_Spa'!{c}35" if JS else '')+')*FATOR_CENARIO',note='5% do VN atualizado (consumíveis) + custo direto de F&B'+(' + custo direto do jantar e do spa incluídos (Jantar_Spa).' if JS else '. Cresce com o VN do cenário.'))
 yrow(ws,21,'FSE',lambda c,p,j:f'=PCT_FSE*{c}13*FATOR_CENARIO',note='18% do VN (energia, manutenção, comissões de venda, lavandaria, seguros, etc.).')
 yrow(ws,22,'Gastos com pessoal – plano de abril',lambda c,p,j:f'={DA_}{c}{DA["pes"]}',note='73 colaboradores, +4% por ano até 2032.',font=f_link)
 yrow(ws,23,'Reforço de pessoal',lambda c,p,j:f'=PES_EXTRA*{c}6',note='200 000 €/ano × fração do ano (133 333 € em 2027).')
@@ -256,6 +267,52 @@ cell(ws,'A28','Resultado operacional antes de amortizações',f_sec)
 yrow(ws,29,'EBITDA',lambda c,p,j:f'={c}14-{c}27',note='VN do cenário – custos operacionais.',bold=True,fill=fill_tot)
 yrow(ws,30,'Margem EBITDA',lambda c,p,j:f'=IF({c}14=0,0,{c}29/{c}14)',PCT,'EBITDA / VN.','%')
 yrow(ws,31,'Pessoal em % do VN',lambda c,p,j:f'={c}24/{c}14',PCT,'Indicador de controlo.','%')
+
+
+# ---------------- Jantar_Spa (só na versão JS)
+if JS:
+    ws=ysheet('Jantar_Spa','Jantar e tratamento de spa incluídos em cada quarto vendido','1 jantar e 1 tratamento de spa por pessoa e por noite. Valores s/IVA.')
+    ws.freeze_panes='C5'
+    cell(ws,'A5','Pressupostos (editáveis)',f_sec)
+    JP=[('QUARTOS','Número de quartos',43,'0','quartos','39 duplos + 4 suites.'),
+        ('DENSIDADE','Densidade média por quarto',2,FAC,'pessoas','Indicação do promotor: 2 ou mais pessoas por quarto. Usado o mínimo (2,0).'),
+        ('PRECO_JANTAR','Preço do jantar por pessoa (2027)',50,EUR2,'€','Plano de abril: 50 €/pessoa no restaurante.'),
+        ('PRECO_SPA','Preço do tratamento de spa por pessoa (2027)',80,EUR2,'€','Pressuposto a validar com a gestão do hotel e o operador do spa.'),
+        ('CRESC_COMPL','Atualização anual dos preços até 2032',0.03,PCT,'%/ano','Como as receitas complementares do plano de abril (+3%); constante após 2032.'),
+        ('CAPT_JANTAR','Jantares de hóspedes já previstos no plano de abril',0.40,PCT,'%','Abril: 40% de captação dos hóspedes no restaurante. Só se acrescentam os restantes 60%.'),
+        ('CUSTO_JANTAR','Custo direto do jantar',0.40,PCT,'% receita','Plano de abril: custo de F&B de 40-45% das vendas.'),
+        ('CUSTO_SPA','Custo direto do tratamento de spa',0.45,PCT,'% receita','Terapeutas em prestação de serviços e produtos. Pressuposto a validar.')]
+    for i,(n,lab,v,fmt,u,src) in enumerate(JP):
+        rr=6+i; cell(ws,f'A{rr}',lab); cell(ws,f'B{rr}',u,f_note); cell(ws,f'C{rr}',v,f_in,fmt,fill_in)
+        cell(ws,f'{L(NOTE)}{rr}',src,f_note,wrap=True); name(n,f"'Jantar_Spa'!$C${rr}")
+    cell(ws,'A15','Calendário mensal',f_sec)
+    for j,mn in enumerate(['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']):
+        c=L(3+j); cell(ws,f'{c}16',mn,f_bold,align='center')
+        cell(ws,f'{c}17',[31,28,31,30,31,30,31,31,30,31,30,31][j],f_in,'0',fill_in)
+        cell(ws,f'{c}18',f"='Dados_Abril'!{c}20",f_link,'0')
+        cell(ws,f'{c}19',1 if j>=4 else 0,f_in,'0',fill_in)
+    cell(ws,'A17','Dias do mês'); cell(ws,'A18','Ocupação (%)'); cell(ws,'A19','Em operação em 2027 (1 = sim)')
+    cell(ws,f'{L(NOTE)}18','Perfil de ocupação do plano de abril (igual todos os anos). 2027 só de maio a dezembro.',f_note,wrap=True)
+    cell(ws,'A20','Quartos e hóspedes',f_sec)
+    yrow(ws,21,'Quartos-noite vendidos',lambda c,p,j:f'=IF({ano(c)}=2027,QUARTOS*SUMPRODUCT($C$17:$N$17,$C$18:$N$18,$C$19:$N$19)/100,QUARTOS*SUMPRODUCT($C$17:$N$17,$C$18:$N$18)/100)',note='Quartos × Σ (dias do mês × ocupação do mês).',unit='noites')
+    yrow(ws,22,'Dias em operação',lambda c,p,j:f'=IF({ano(c)}=2027,SUMPRODUCT($C$17:$N$17,$C$19:$N$19),365)','0',unit='dias')
+    yrow(ws,23,'Hóspedes-noite',lambda c,p,j:f'={c}21*DENSIDADE',note='Quartos-noite × densidade.',unit='pessoas')
+    yrow(ws,24,'Preço do jantar',lambda c,p,j:f'=PRECO_JANTAR*(1+CRESC_COMPL)^(MIN({ano(c)},2032)-2027)',EUR2,'Preço de 2027 atualizado 3% ao ano até 2032.','€')
+    yrow(ws,25,'Preço do tratamento de spa',lambda c,p,j:f'=PRECO_SPA*(1+CRESC_COMPL)^(MIN({ano(c)},2032)-2027)',EUR2,'Preço de 2027 atualizado 3% ao ano até 2032.','€')
+    cell(ws,'A26','Jantar',f_sec)
+    yrow(ws,27,'Jantares incluídos',lambda c,p,j:f'={c}23',note='1 jantar por hóspede e por noite.',unit='jantares')
+    yrow(ws,28,'dos quais já previstos no plano de abril',lambda c,p,j:f'={c}27*CAPT_JANTAR',note='40% de captação de abril (já nas receitas complementares).',unit='jantares')
+    yrow(ws,29,'Jantares adicionais',lambda c,p,j:f'={c}27-{c}28',unit='jantares')
+    yrow(ws,30,'Receita adicional de jantares',lambda c,p,j:f'={c}29*{c}24',note='Jantares adicionais × preço.')
+    yrow(ws,31,'Receita de tratamentos de spa',lambda c,p,j:f'={c}23*{c}25',note='1 tratamento por hóspede e por noite × preço.')
+    yrow(ws,32,'Receita adicional total',lambda c,p,j:f'={c}30+{c}31',note='Entra no volume de negócios (Operação, linha 13).',bold=True,fill=fill_tot)
+    yrow(ws,33,'Custo direto dos jantares',lambda c,p,j:f'={c}30*CUSTO_JANTAR',note='40% da receita adicional de jantares.')
+    yrow(ws,34,'Custo direto dos tratamentos',lambda c,p,j:f'={c}31*CUSTO_SPA',note='45% da receita de spa.')
+    yrow(ws,35,'Custo direto total',lambda c,p,j:f'={c}33+{c}34',note='Entra no CMVMC (Operação, linha 20). Sobre a receita adicional aplicam-se ainda os 5% de consumíveis, os 18% de FSE e os fees de gestão.',bold=True,fill=fill_tot)
+    yrow(ws,36,'Margem bruta adicional',lambda c,p,j:f'={c}32-{c}35')
+    cell(ws,'A38','Controlo de capacidade',f_sec)
+    yrow(ws,39,'Tratamentos de spa por dia (média)',lambda c,p,j:f'={c}23/{c}22','#,##0',unit='por dia',note='Média anual. Confirmar cabines e terapeutas disponíveis.')
+    yrow(ws,40,'Tratamentos de spa por dia em agosto',lambda c,p,j:'=QUARTOS*$J$18/100*DENSIDADE','#,##0',unit='por dia',note='Pico de ocupação (89%). Com tratamentos de ~1 hora, exige cerca de 9 a 10 cabines em 8 horas de serviço.')
 
 # ---------------- Amortizações
 ws=ysheet('Amortizações','Amortizações','Diapositivo 11. Base: custo de aquisição s/IVA.')
@@ -385,7 +442,7 @@ ws.column_dimensions['B'].width=14
 ws=sheet('Sensibilidade','Análises de sensibilidade','Diapositivo 14 (cenários de receitas) e análise complementar.',{'A':38,'B':14,'C':12,'D':14,'E':14,'F':14,'G':14,'H':14,'I':60})
 cell(ws,'A4','1. Cenários de receitas (todas as receitas; custos variáveis acompanham, pessoal fixo)',f_sec)
 header(ws,5,['Cenário','Fator','VAL','TIR','DSCR mínimo','EBITDA 2032'])
-for i,(k,lab) in enumerate([('0.9','-10% receitas'),('1.0','Base'),('1.1','+10% receitas'),('1.2','+20% receitas')]):
+for i,(k,lab) in enumerate([('0.9','-10% receitas'),('1.0','Base'+(' (com jantar e spa)' if JS else '')),('1.1','+10% receitas'),('1.2','+20% receitas')]):
     s=M['sens'][k]; r=6+i
     cell(ws,f'A{r}',lab,f_bold if k=='1.0' else f_norm); cell(ws,f'B{r}',float(k),f_in,FAC,fill_in)
     cell(ws,f'C{r}',s['val'],f_in,EUR,fill_in); cell(ws,f'D{r}',round(s['tir'],6),f_in,PCT,fill_in); cell(ws,f'E{r}',round(s['dscr_min'],4),f_in,X,fill_in); cell(ws,f'F{r}',round(s['ebitda32'],2),f_in,EUR,fill_in)
@@ -423,10 +480,10 @@ cell(ws,'E5',1,f_in,FAC,fill_in); cell(ws,'F5',0,f_in,EUR,fill_in); cell(ws,'G5'
 cell(ws,'N5',0,f_in,PCT,fill_in); cell(ws,'O5','Do documento de abril: investimento de 12,81 M€ com terreno; sem pré-abertura e com dívida de 2,36 M€. Não comparável diretamente.',f_note)
 for i,(n,capex,w,g,(p,),*rest) in enumerate([(h[0],h[1],h[2],h[3],(h[4],)) for h in []]): pass
 VER=[('1.ª versão (22/12)',16609281.89,'8,1-8,7%',0.015,1.0,0),('CAPEX 16,48 M€',16480000,'8,1-8,7%',0.015,1.0,0),('WACC 7,5%',16480000,0.075,0.015,1.0,0),('Perpetuidade 2,5%',16480000,0.075,0.025,1.0,0),
-     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15%',16480000,0.075,0.025,1.15,200000),('Fees de gestão 5,5%',16480000,0.075,0.025,1.15,200000),('Preços +25% com fees',16480000,0.075,0.025,1.25,200000),('Preços +15%, fees 2% até 2031 (versão atual)',16480000,0.075,0.025,1.15,200000)]
+     ('Preços +25%',16480000,0.075,0.025,1.25,0),('Preços +18,75% (+25% e –5%)',16480000,0.075,0.025,1.1875,0),('Preços +20%',16480000,0.075,0.025,1.2,0),('Pessoal +200 k€/ano',16480000,0.075,0.025,1.2,200000),('Preços +15%',16480000,0.075,0.025,1.15,200000),('Fees de gestão 5,5%',16480000,0.075,0.025,1.15,200000),('Preços +25% com fees',16480000,0.075,0.025,1.25,200000),('Preços +15%, fees 2% até 2031'+('' if JS else ' (versão atual)'),16480000,0.075,0.025,1.15,200000)]+([('Jantar e spa incluídos (esta versão)',16480000,0.075,0.025,1.15,200000)] if JS else [])
 for i,((n,cx,w,g,p,pe),h) in enumerate(zip(VER,SC['hist'])):
     v=h[-1]; r=6+i; b=(i==len(VER)-1)
-    cell(ws,f'N{r}','2% → 5,5%' if b else (0.055 if i>=len(VER)-3 else 0),f_in,PCT,fill_in)
+    cell(ws,f'N{r}','2% → 5,5%' if i>=len(VER)-1-JS else (0.055 if i>=len(VER)-3-JS else 0),f_in,PCT,fill_in)
     cell(ws,f'A{r}',n,f_bold if b else f_norm,fill=fill_tot if b else None)
     for col,val,fmt in [('B',cx,EUR),('C',w,PCT),('D',g,PCT),('E',p,'0.00'),('F',pe,EUR),('G',v['val'],EUR),('H',round(v['tir'],6),PCT2),('I',round(v['dmin'],4),X),('J',round(v['eb32'],2),EUR),('K',round(v['c27'],2),EUR),('L',round(v['c40'],2),EUR)]:
         cell(ws,f'{col}{r}',val,f_in,fmt if not isinstance(val,str) else None,fill_in)
@@ -481,7 +538,9 @@ for i,(n,t,lab,fm,fmt,src) in enumerate(D):
     r=5+i; cell(ws,f'A{r}',n,align='center'); cell(ws,f'B{r}',t); cell(ws,f'C{r}',lab); cell(ws,f'D{r}',fm,f_link,fmt); cell(ws,f'E{r}',src,f_note)
 
 wb.move_sheet('Diapositivos',offset=-(len(wb.sheetnames)-2))
+if JS:
+    del wb['Diapositivos']; sh=wb['Jantar_Spa']; wb._sheets.remove(sh); wb._sheets.insert(wb.sheetnames.index('Operação')+1,sh)
 for w in wb.worksheets:
     w.sheet_properties.tabColor = TERRA if w.title in ('Pressupostos',) else OLIVE
     w.page_setup.orientation='landscape'; w.page_setup.fitToWidth=1; w.sheet_properties.pageSetUpPr.fitToPage=True; w.page_setup.fitToHeight=0
-wb.save('BP_Hotel_Vale_do_Tempo_Calculos.xlsx'); print('saved',wb.sheetnames)
+wb.save(OUT); print('saved',wb.sheetnames)

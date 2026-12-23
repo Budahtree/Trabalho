@@ -18,6 +18,18 @@ cmv=[0.05*r+f for r,f in zip(rev,FB_DIR)]
 fse=[0.18*r for r in rev]
 PES_EXTRA=200000
 pes=[p+PES_EXTRA*(8/12 if i==0 else 1) for i,p in enumerate(pes)]
+import os
+JS=int(os.environ.get('JS','0'))  # 1 = versão com jantar e tratamento de spa incluídos por pessoa
+QUARTOS=43; DENS=2.0; P_JANTAR=50.0; P_SPA=80.0; G_COMPL=0.03; CAPT_ABRIL=0.40; C_JANTAR=0.40; C_SPA=0.45
+DIAS=[31,28,31,30,31,30,31,31,30,31,30,31]; OCC=[30,40,50,65,70,75,85,89,82,70,40,30]
+RN=[QUARTOS*sum(d*o/100 for m,(d,o) in enumerate(zip(DIAS,OCC)) if (y>2027 or m>=4)) for y in Y]
+PAX=[n*DENS for n in RN]
+PJ=[P_JANTAR*(1+G_COMPL)**(min(y,2032)-2027) for y in Y]; PS=[P_SPA*(1+G_COMPL)**(min(y,2032)-2027) for y in Y]
+JS_REV_J=[JS*p*(1-CAPT_ABRIL)*pj for p,pj in zip(PAX,PJ)]; JS_REV_S=[JS*p*ps for p,ps in zip(PAX,PS)]
+JS_REV=[a+b for a,b in zip(JS_REV_J,JS_REV_S)]; JS_COST=[a*C_JANTAR+b*C_SPA for a,b in zip(JS_REV_J,JS_REV_S)]
+rev=[r+x for r,x in zip(rev,JS_REV)]
+cmv=[c+0.05*x+k for c,x,k in zip(cmv,JS_REV,JS_COST)]
+fse=[0.18*r for r in rev]
 FEE=0.055  # fees de gestão Potência, % do total revenue em exploração (a partir do 6.º ano)
 FEE_INI=0.02; FEE_ANOS=5  # fees reduzidos nos primeiros 5 anos de exploração (2027-2031)
 FEE_Y=[FEE_INI if y<2027+FEE_ANOS else FEE for y in Y]
@@ -73,7 +85,7 @@ for f in (0.9,1.0,1.1,1.2): o=run(f); sens[str(f)]=dict(val=o['val'],tir=o['tir'
 lo,hi=0.5,2.0
 for _ in range(60):
     mid=(lo+hi)/2; lo,hi=(lo,mid) if run(mid)['val']>0 else (mid,hi)
-json.dump(dict(Y=Y,base=base,sens=sens,be=mid,rev_aloj=rev_aloj,cmv=cmv,fse=fse,pes=pes,fee=[f*x for f,x in zip(FEE_Y,rev)]),open('model.json','w'))
+json.dump(dict(Y=Y,base=base,sens=sens,be=mid,rev_aloj=rev_aloj,cmv=cmv,fse=fse,pes=pes,fee=[f*x for f,x in zip(FEE_Y,rev)],rn=RN,js_rev=JS_REV,js_cost=JS_COST),open('model_js.json' if JS else 'model.json','w'))
 for k in 'rev ebitda dep ebit juros rl serv_div dscr divida caixa fcff'.split(): print(k,[round(x/1000) if k!='dscr' else (round(x,2) if x else None) for x in base[k]])
 print('VAL',round(base['val']),'TIR',round(base['tir']*100,2),'inv0',base['inv0'])
 print(json.dumps(sens,indent=0)); print('breakeven revf',mid)
