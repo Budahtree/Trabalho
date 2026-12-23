@@ -22,13 +22,14 @@ T=0.20; MAINT={2037:330000}
 WACC=[0.075]*14; G=0.025
 def run(revf=1.0, r_new=R_NEW, n_amort=N_AMORT):
     out={k:[] for k in 'rev ebitda dep ebit juros ebt imp rl serv_div dscr divida caixa fcff'.split()}
-    debt_old=NB_OLD; debt_new=NEW_INV; iva=IVA; loss=0; cash=918013.56
+    debt_old=NB_OLD; debt_new=NEW_INV; iva=IVA; loss=0; cash=918013.56; ffe_acc=0
     amort_new=NEW_INV/n_amort
     for i,y in enumerate(Y):
         r=rev[i]*revf; var=(cmv[i]+fse[i])*revf  # custos variaveis indexados ao VN
         ebitda=r-var-pes[i]-(PRE_OPEX if y==2027 else 0)
         f=8/12 if y==2027 else 1
-        dep=(DEP_BLD*0.02+FFE*0.125)*f + (PRE_CAPEX*0.2*f if y<=2031 else (PRE_CAPEX*0.2*(4/12) if y==2032 else 0)) + sum(v*0.1 for k,v in MAINT.items() if y>k)
+        ffe_dep=min(FFE*0.125*f, FFE-ffe_acc); ffe_acc+=ffe_dep
+        dep=DEP_BLD*0.02*f + ffe_dep + (PRE_CAPEX*0.2*f if y<=2031 else (PRE_CAPEX*0.2*(4/12) if y==2032 else 0)) + sum(v*0.1 for k,v in MAINT.items() if y>k)
         ebit=ebitda-dep
         j=debt_old*R_OLD+debt_new*r_new+iva*r_new*(1 if y==2027 else 0.5 if y==2028 else 0)
         ebt=ebit-j
