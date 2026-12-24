@@ -105,7 +105,7 @@ children.push(H1('1. Sumário para decisão'),
     [['Capacidade de reembolso demonstrada no caso base: ', { bold: true }], 'o DSCR médio de 2029 a 2040 é de ' + xx(davg) + ', com tesouraria positiva em todos os anos e dívida líquida/EBITDA abaixo de 3,5x a partir de 2031.'],
     [['Operador com histórico comprovado: ', { bold: true }], 'o hotel será gerido pela Potentia Group, que opera o Hotel Alísios há 36 anos com uma margem EBITDA na ordem dos 40%, acima dos ' + pct(eb[5] / rev[5], 0) + ' assumidos neste plano, e com uma equipa de gestão formada em operadores internacionais.'],
     [['Ativo real e de longa duração: ', { bold: true }], 'propriedade de 61 520 m² com 3 998 m² de construção nova, num segmento (turismo rural de luxo no Algarve) com oferta escassa e barreiras de licenciamento elevadas.'],
-    [['Transparência sobre os riscos: ', { bold: true }], 'o documento apresenta os pontos fracos do plano (ano de 2037, sensibilidade às receitas, preços acima do plano de abril) e as medidas de mitigação propostas, incluindo uma conta de reserva do serviço da dívida.']]),
+    [['Transparência sobre os riscos: ', { bold: true }], 'o documento apresenta os pontos fracos do plano (ano de 2037, sensibilidade às receitas, preços acima do plano de abril) e as medidas de mitigação propostas.']]),
   BR());
 
 // ---------- 2 PEDIDO
@@ -132,8 +132,7 @@ children.push(H1('2. O pedido de financiamento'),
   P('Para alinhar os interesses do acionista com os do banco, propõe-se que o pacote de garantias e obrigações inclua, entre outros a acordar:'),
   BUL([['Hipoteca sobre o imóvel ', { bold: true }], '(terreno, edifícios e benfeitorias) em primeiro grau, ou em grau que o banco considere adequado face ao financiamento existente.']),
   BUL([['Subordinação ', { bold: true }], 'do reembolso das prestações suplementares e de quaisquer créditos dos sócios ao serviço da dívida bancária; sem distribuição de dividendos enquanto o DSCR do ano anterior for inferior ao limite acordado.']),
-  BUL([['Conta de reserva do serviço da dívida ', { bold: true }], '(DSRA) equivalente a 6 meses de serviço da dívida (cerca de 0,55 M€), constituída com a tesouraria gerada até ao fim de 2029.']),
-  BUL([['Domiciliação das receitas ', { bold: true }], 'do hotel no Novo Banco e reporte financeiro trimestral (ocupação, preço médio, EBITDA e tesouraria).']),
+  BUL([['Domiciliação das receitas ', { bold: true }], 'do hotel no Novo Banco.']),
   BUL([['Seguros de construção e de exploração ', { bold: true }], 'com o banco como beneficiário.']),
   NOTE('A estrutura final de garantias e rácios (covenants) depende da negociação com o banco e da aprovação dos sócios.'),
   SP());
@@ -195,14 +194,14 @@ children.push(H1('4. A gestão: Potentia Group'),
     ['Pessoal até 33% das receitas', 'Dimensionamento de equipas por época, polivalência e partilha de serviços com o Hotel Alísios (formação, manutenção especializada, back-office).'],
     ['Custos de compras (CMVMC e FSE)', 'Gestão de compras centralizada através da Winds, com escala do grupo na negociação com fornecedores.'],
     ['Margem EBITDA', 'O plano assume ' + pct(eb[5] / rev[5], 0) + ' em 2032, bem abaixo da margem de cerca de 40% que o grupo obtém no Hotel Alísios.'],
-    ['Reporte e controlo pelo banco', 'Reporte financeiro segundo o USALI, orçamento e previsões de tesouraria; o CFO responde diretamente pelo cumprimento dos rácios.']], [3000, 6026], { leftCols: [1], size: 18 }),
+    ['Controlo financeiro', 'Contabilidade segundo o USALI, orçamento e previsões de tesouraria; o CFO responde diretamente pelo cumprimento das obrigações com o banco.']], [3000, 6026], { leftCols: [1], size: 18 }),
   SP(),
   CALLOUT('A segurança que dá ao banco', [
     [['Operador comprovado no mesmo mercado: ', { bold: true }], '36 anos de operação contínua no Algarve, sem curva de aprendizagem sobre a região, a sazonalidade ou os canais.'],
     [['Margem de segurança nos custos: ', { bold: true }], 'a margem EBITDA do plano (' + pct(eb[5] / rev[5], 0) + ') fica cerca de 10 pontos abaixo do que o grupo já obtém. Cada ponto adicional de margem em 2032 representa cerca de ' + kE(rev[5] * 0.01) + ' k€ de meios libertos por ano para o serviço da dívida.'],
     [['Alinhamento total de interesses: ', { bold: true }], 'o gestor é o próprio grupo acionista. A Potentia investe para operar e opera para valorizar: não tem incentivo a maximizar fees à custa do ativo, e os fees de gestão estão reduzidos a 2% nos primeiros cinco anos.'],
     [['Continuidade e escala: ', { bold: true }], 'uma plataforma em crescimento, com relações preferenciais com financiadores e parceiros de capital, dá ao Vale do Tempo acesso a compras, sistemas e equipas que um hotel independente de 43 quartos não teria sozinho.'],
-    [['Governação e informação: ', { bold: true }], 'standards de reporte de operador internacional, com a informação de que o banco precisa para acompanhar o crédito.']]),
+    [['Governação e informação: ', { bold: true }], 'controlo financeiro e standards de gestão de operador internacional.']]),
 );
 
 // ---------- 4 PROJETO
@@ -332,7 +331,7 @@ children.push(H1('11. Testes de esforço'),
     ['…leva o DSCR mínimo (2037) a 1,00x', pct(BED, 1), pct(1 - SF.be_dscr1, 1)],
     ['…torna a tesouraria negativa em algum ano', pct(BEC, 0), pct(BECF, 0)]], [5026, 2000, 2000]),
   SP(),
-  P(['A conclusão relevante para o banco é a última linha: ', ['as receitas teriam de ficar ' + pct(BECF, 0) + ' abaixo do previsto, em todos os anos e sem qualquer ajuste de pessoal, para o hotel deixar de conseguir pagar a dívida com a tesouraria acumulada', { bold: true }], '. Com a gestão a ajustar o pessoal, essa margem sobe para ' + pct(BEC, 0) + '. O VAL e o DSCR de 2037 são mais sensíveis, mas uma quebra no rácio de um ano isolado é coberta pela tesouraria e pela conta de reserva proposta.']),
+  P(['A conclusão relevante para o banco é a última linha: ', ['as receitas teriam de ficar ' + pct(BECF, 0) + ' abaixo do previsto, em todos os anos e sem qualquer ajuste de pessoal, para o hotel deixar de conseguir pagar a dívida com a tesouraria acumulada', { bold: true }], '. Com a gestão a ajustar o pessoal, essa margem sobe para ' + pct(BEC, 0) + '. O VAL e o DSCR de 2037 são mais sensíveis, mas uma quebra no rácio de um ano isolado é coberta pela tesouraria acumulada.']),
   P('As alavancas para reforçar a cobertura, caso o banco o pretenda, são conhecidas e estão quantificadas: um prazo de amortização de 20 anos eleva o DSCR mínimo para ' + xx(SC.amort20.dmin) + ' e o médio para ' + xx(SC.amort20.davg) + '; a renovação de 2037 pode ser financiada pela reserva de tesouraria; e a distribuição de dividendos fica bloqueada abaixo do DSCR acordado.'),
   SP());
 
@@ -361,7 +360,7 @@ children.push(H1('13. Matriz de riscos e mitigantes'),
   H1('14. Conclusão'),
   P('O Hotel Vale do Tempo é um projeto em fase final de construção, com a maior parte do investimento já realizada e paga pelo promotor. O financiamento agora pedido permite concluir e abrir um ativo hoteleiro de 5 estrelas com elevado valor de escassez, num mercado com procura internacional consolidada.'),
   P('A operação fica a cargo da Potentia Group, que gere o Hotel Alísios há 36 anos com margens superiores às assumidas neste plano e com uma equipa formada em operadores internacionais. O plano é prudente na ocupação, transparente nas alterações face ao estudo de abril e completo na identificação de riscos. No caso base, o hotel serve a dívida com folga média de ' + pct(davg - 1, 0) + ', mantém tesouraria positiva em todos os anos e reduz a dívida líquida para menos de 3,5x o EBITDA em 2031. O único ano mais apertado, 2037, resulta de um investimento planeado que pode ser pago com a tesouraria acumulada.'),
-  P(['Com as garantias e os compromissos propostos (hipoteca, subordinação dos créditos dos sócios, conta de reserva e restrição a dividendos), ', ['o risco do banco fica protegido pelo valor do ativo, pela capacidade de geração de caixa da operação e pelo capital que o acionista já colocou no projeto', { bold: true }], '. Por estas razões, a Valeandro solicita a aprovação do financiamento de ' + mE(NEWF) + ' nas condições propostas.']),
+  P(['Com as garantias e os compromissos propostos (hipoteca, subordinação dos créditos dos sócios, domiciliação das receitas e restrição a dividendos), ', ['o risco do banco fica protegido pelo valor do ativo, pela capacidade de geração de caixa da operação e pelo capital que o acionista já colocou no projeto', { bold: true }], '. Por estas razões, a Valeandro solicita a aprovação do financiamento de ' + mE(NEWF) + ' nas condições propostas.']),
   SP());
 
 // ---------- ANEXOS

@@ -217,24 +217,6 @@ pres.addSection({ title: 'Viabilidade' }); sec = 'Viabilidade';
   s.addText('Metodologia do plano de abril (FCFF), com WACC de 7,5% em todos os anos (abril: 8,0% a 8,7%) e perpetuidade em 2040 com crescimento de 2,5%. A TIR inclui o valor residual, que depende do WACC. Caso base: preços por noite +18% com pequeno-almoço e jantar incluídos, pessoal até 33% das receitas a partir de 2028 e fees de gestão de 2% até 2031 e 5,5% a partir de 2032. Os cenários aplicam a variação a todas as receitas, com custos variáveis indexados e pessoal fixo até ao limite de 33%.', { x: 7.0, y: 3.85, w: 5.7, h: 1.4, fontSize: 12, color: C.accent4, isTextBox: true, margin: 0, valign: 'top' });
   s.addText((B.val > 0 ? 'Com preços 18% acima do plano de abril (pequeno-almoço e jantar incluídos), pessoal até 33% das receitas e fees de gestão de 2% até 2031 e 5,5% a partir de 2032, o projeto remunera o investimento de 20,3 M€ acima do custo do capital (TIR ' : 'Com fees de gestão de 2% até 2031 e 5,5% a partir de 2032, o projeto não remunera o investimento de 20,3 M€ ao custo do capital (TIR ') + pct(B.tir, 1) + ' vs WACC 7,5%).', { x: 0.6, y: 5.55, w: 12.1, h: 0.8, fontSize: 14, bold: true, color: C.text1, isTextBox: true, margin: 0, valign: 'top' });
 }
-// ---------- 15 Riscos e próximos passos
-{ const s = slide('Pontos a confirmar e próximos passos', 'O que deve estar fechado antes de submeter o pedido ao banco');
-  const blocks = [
-    ['Receitas', 'Validar os novos preços (266 € a 484 € por noite num duplo, com pequeno-almoço e jantar) e o limite de 33% no pessoal com estudo de mercado e a gestão do hotel.'],
-    ['Condições da dívida', 'Taxa, prazo e carência assumidos (4,0%, 15 anos + 2 de carência). Um prazo maior melhora o DSCR.'],
-    ['Custo da obra', 'Adjudicar os 1,71 M€ em falta dentro das estimativas, para manter o CAPEX abaixo de 16,5 M€.'],
-    ['Tesouraria e IVA', 'Confirmar o saldo bancário real e o calendário dos reembolsos de IVA (0,26 M€ pendentes).'],
-    ['Estrutura de capital', 'Formalizar a subordinação do reembolso das prestações suplementares à Alísios II ao serviço da dívida.'],
-    ['Pré-abertura', '70% do envelope ainda está por orçamentar; a margem até ao teto de 2,3 M€ é de 8 k€.'] ];
-  blocks.forEach((b, i) => {
-    const x = 0.6 + (i % 3) * 4.1, y = 1.85 + Math.floor(i / 3) * 2.45;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 3.85, h: 2.2, rectRadius: 0.08, fill: { color: C.background2 }, line: { color: C.background2 }, objectName: 'bloco' });
-    s.addShape(pres.shapes.OVAL, { x: x + 0.2, y: y + 0.2, w: 0.5, h: 0.5, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: 'num' });
-    s.addText(String(i + 1), { x: x + 0.2, y: y + 0.2, w: 0.5, h: 0.5, fontSize: 16, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, isTextBox: true });
-    s.addText(b[0], { x: x + 0.85, y: y + 0.2, w: 2.8, h: 0.5, fontSize: 16, bold: true, color: C.text2, valign: 'middle', margin: 0, isTextBox: true });
-    s.addText(b[1], { x: x + 0.2, y: y + 0.85, w: 3.45, h: 1.25, fontSize: 13, color: C.text1, valign: 'top', margin: 0, isTextBox: true });
-  });
-}
 // ---------- 16 Fecho
 { const s = pres.addSlide({ masterName: 'CAPA', sectionTitle: sec });
   s.addText('Hotel Vale do Tempo', { x: 0.8, y: 2.3, w: 11, h: 1, fontSize: 44, bold: true, color: 'FFFFFF', fontFace: 'Cambria', isTextBox: true, margin: 0 });

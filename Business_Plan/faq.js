@@ -170,7 +170,7 @@ Q('Os FSE a 18% das receitas chegam para energia, lavandaria, comissões e manut
 SEC('E. Rácios financeiros e avaliação');
 Q('O DSCR de 2037 é 1,02x. Um covenant típico é 1,20x. Como respondem?',
   ['2037 é o único ano abaixo de 1,20x e por uma razão conhecida: a renovação de 330 k€. Sem ela, o DSCR desse ano é ' + xx(dscr37x) + '. No fim de 2036 o hotel terá ' + mE(B.caixa[9]) + ' em tesouraria, mais de 11 vezes o valor da renovação.',
-   'Propomos que o DSCR contratual seja calculado excluindo a renovação financiada pela reserva, ou que a renovação seja paga a partir da conta de reserva. De 2029 a 2036 o DSCR mínimo é ' + xx(dmin36) + ' e a média de 2029 a 2040 é ' + xx(davg) + '.'],
+   'Propomos que o DSCR contratual seja calculado excluindo a renovação, que é paga com a tesouraria acumulada. De 2029 a 2036 o DSCR mínimo é ' + xx(dmin36) + ' e a média de 2029 a 2040 é ' + xx(davg) + '.'],
   ['Se o banco exigir 1,20x em todos os anos sem exceções, as alavancas são: prazo de 20 anos (DSCR mínimo de ' + xx(sx.amort20.dmin) + '), reserva anual de FF&E em vez da renovação concentrada em 2037 (mínimo de 1,17x com 2%) ou ambas.']);
 Q('A dívida líquida/EBITDA de 6,7x em 2028 é elevada. Porque devemos aceitar?',
   'É o pico, no primeiro ano completo e ainda em carência, típico de um projeto hoteleiro novo. O rácio desce todos os anos: ' + xx(nd[3]) + ' em 2030, ' + xx(nd[4]) + ' em 2031, ' + xx(nd[7]) + ' em 2034, e o hotel passa a ter caixa líquida em 2037. O banco é reembolsado sem depender de refinanciamento.');
@@ -184,7 +184,7 @@ Q('A taxa de 4% é realista? E se as taxas subirem?',
   'A taxa de 4% é um pressuposto a negociar. Com +1 p.p. (5%) o DSCR médio desce para ' + xx(sx['rate0.05'].davg) + ' e com +2 p.p. (6%) para ' + xx(sx['rate0.06'].davg) + '; a tesouraria mantém-se positiva em todos os anos. Estamos disponíveis para avaliar uma cobertura de taxa de juro.');
 Q('Qual é o ponto de rutura do plano?',
   ['Com o pessoal a ajustar-se ao limite de 33%, as receitas teriam de ficar ' + pct(1 - sx.be_cash0, 0) + ' abaixo do previsto, em todos os anos, para a tesouraria ficar negativa. Com o pessoal fixo, ' + pct(1 - sf.be_cash0, 0) + '.',
-   'O VAL anula-se com uma quebra de ' + pct(1 - sx.be_val0, 1) + ' e o DSCR de 2037 desce abaixo de 1,00x com uma quebra de ' + pct(1 - sx.be_dscr1, 1) + ', mas um rácio abaixo de 1,00x num ano isolado é coberto pela tesouraria e pela conta de reserva.'],
+   'O VAL anula-se com uma quebra de ' + pct(1 - sx.be_val0, 1) + ' e o DSCR de 2037 desce abaixo de 1,00x com uma quebra de ' + pct(1 - sx.be_dscr1, 1) + ', mas um rácio abaixo de 1,00x num ano isolado é coberto pela tesouraria acumulada.'],
   ['Não esconder: o VAL e o DSCR de 2037 são muito sensíveis. A defesa é a tesouraria acumulada e o capital próprio.']);
 Q('A tesouraria inicial de 918 k€ está confirmada?',
   'É o saldo teórico em dezembro de 2026 (fontes menos pagamentos). Será confirmado com o extrato bancário e o mapa de pagamentos da responsável financeira antes da decisão.',
@@ -194,16 +194,16 @@ Q('Como está tratado o IVA da obra?',
 
 SEC('F. Garantias, governação e cenário de incumprimento');
 Q('Que garantias oferecem?',
-  ['Hipoteca sobre o imóvel (terreno, edifícios e benfeitorias); subordinação do reembolso das prestações suplementares e dos créditos dos sócios ao serviço da dívida; conta de reserva do serviço da dívida equivalente a 6 meses (cerca de 0,55 M€), constituída até ao fim de 2029; domiciliação das receitas no Novo Banco; restrição a dividendos abaixo do DSCR acordado; e seguros com o banco como beneficiário.'],
-  ['É provável que o banco peça também aval pessoal ou garantia da Alísios II. Decidir antes da reunião até onde os sócios estão dispostos a ir.']);
+  ['Hipoteca sobre o imóvel (terreno, edifícios e benfeitorias); subordinação do reembolso das prestações suplementares e dos créditos dos sócios ao serviço da dívida; domiciliação das receitas no Novo Banco; restrição a dividendos abaixo do DSCR acordado; e seguros com o banco como beneficiário.'],
+  ['É provável que o banco peça também aval pessoal ou garantia da Alísios II. Decidir antes da reunião até onde os sócios estão dispostos a ir.', 'Não oferecer conta de reserva do serviço da dívida (DSRA) nem reporte trimestral: só se o banco pedir. A DSRA obriga a manter cerca de 0,55 M€ imobilizados em caixa.']);
 Q('Qual o valor do imóvel? Qual o rácio entre a dívida e o valor da garantia?',
   'O investimento total no ativo é de ' + mE(20335584) + ' (com terreno e pré-abertura). A exposição total ao banco, de ' + mE(EXPO) + ', representa ' + pct(EXPO / 20335584, 0) + ' desse investimento. Estamos disponíveis para uma avaliação independente do ativo, concluído e em funcionamento.',
   ['O banco vai usar o valor de avaliação, não o custo. Um hotel por abrir pode ser avaliado abaixo do custo. Ponderar encomendar já a avaliação (valor atual e valor após conclusão).']);
 Q('O que acontece se o hotel não atingir os objetivos?',
-  ['Há várias linhas de defesa antes do incumprimento: a tesouraria acumulada, a conta de reserva, a suspensão de dividendos, a redução dos fees de gestão subordinados e o ajuste dos custos operacionais. Os acionistas, que têm mais capital em risco do que o banco, têm todo o interesse em proteger o ativo.',
+  ['Há várias linhas de defesa antes do incumprimento: a tesouraria acumulada, a suspensão de dividendos, a redução dos fees de gestão subordinados e o ajuste dos custos operacionais. Os acionistas, que têm mais capital em risco do que o banco, têm todo o interesse em proteger o ativo.',
    'No limite, o banco tem como garantia um hotel de 5 estrelas novo, licenciado e em funcionamento, num segmento com oferta escassa, o que facilita a venda ou a entrada de um novo operador.']);
 Q('Que informação vão reportar ao banco?',
-  'Reporte trimestral com ocupação, preço médio por quarto, RevPAR, EBITDA, tesouraria e cumprimento dos rácios; contas anuais certificadas; e, durante a obra, relatório mensal do mapa de controlo do investimento (adjudicações, autos, trabalhos a mais e a menos e pagamentos).');
+  'As contas anuais e a informação habitual exigida pelo banco nos contratos de financiamento. A domiciliação das receitas no Novo Banco dá ao banco visibilidade direta sobre a atividade do hotel.', ['Não propor reporte trimestral nem relatórios mensais da obra por iniciativa própria; se o banco pedir, negociar uma periodicidade semestral.']);
 
 // lista final
 children.push(H1('G. Documentos a ter prontos para a reunião'),
