@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-24 17:48 (verificação diária)
-- Email verificado até: 2026-12-24 17:45
+- Data/hora: 2026-12-25 17:48 (verificação diária)
+- Email verificado até: 2026-12-25 17:45
 
 ## Estado conhecido
 - TEC registadas até à TEC 126 (folha TEC Extra).
@@ -65,3 +65,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-22 17:48 (verificação diária): PA-030 Carpintarias interiores atualizada com a proposta Mensagem Intemporal OR-26-113 v04 (202 115,34 € + IVA 23%, antes estimativa de 200 000 €), Proposta recebida, não adjudicada. Investimento total previsto 16 611 397,23 € (margem -111 397,23 €). Sem novas TEC nem faturas. Em curso sem valor no mapa: porta principal Carpilux (proposta 0822-26, entrega fim de março se adjudicada até 1.ª semana de janeiro); Sampedro (têxteis, objetivo 44 000 € s/IVA, decisão até 15/01, pré-opening); orçamento Damásio & Leal (porta) reenviado; tdrv 2 orçamentos (Dúvida / orçamento). José Pais enviou comentários ao business plan (RE: NB).
 - 2026-12-23 17:48 (verificação diária): sem alterações ao mapa. Sem novas TEC, aprovações, adjudicações nem faturas. Autos de dezembro da Oreco ainda sem fatura. Sem valor: prorrogação do prazo de execução da obra comunicada à ACT (reencaminhada pelo Miguel Ângelo); emails internos sobre o business plan para o Novo Banco (Projeto NB, Ventilações); reunião semanal de direção cancelada.
 - 2026-12-24 17:48 (verificação diária): sem alterações ao mapa. Sem novas TEC, aprovações, adjudicações nem faturas. Autos de dezembro da Oreco ainda sem fatura. Sem valor: auditoria ambiental e aviso da APA (Sérgio, prazo 30/12; decisão do regime AIA a expirar, reencaminhada pela Sandra); relatório 'Perspetivas 22/12' do Miguel Ângelo.
+- 2026-12-25 17:48 (verificação diária): sem alterações ao mapa. Sem novas TEC, aprovações, adjudicações nem faturas. Sem valor: emails internos sobre o financiamento NB ('Dados para extra financiamento NB') e o benefício fiscal RFAI no business plan.
