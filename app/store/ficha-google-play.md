@@ -4,41 +4,41 @@
 Poeira Estelar
 
 ## Descrição breve (máx. 80)
-Viaja de Plutão ao Sol contra hordas de monstros, sozinho ou com 3 amigos!
+Naves 3D contra hordas de monstros: de Plutão ao Sol, sozinho ou com amigos!
 
 ## Descrição completa (máx. 4000)
-O Sistema Solar foi invadido por monstros do espaço. Parte de Plutão e abre caminho, planeta a planeta, até ao Sol. Consegues chegar ao fim da viagem?
+O Sistema Solar foi invadido por monstros do espaço. Parte de Plutão e abre caminho, planeta a planeta, até ao Sol. Ou explora o espaço infinito com outros pilotos. Consegues sobreviver?
 
-Poeira Estelar é um jogo de sobrevivência espacial feito para jogar com um só dedo. A tua nave dispara sozinha: tu só tens de te desviar, apanhar cristais de energia e escolher as melhorias certas, enquanto centenas de monstros te cercam por todos os lados.
+Poeira Estelar é um jogo de sobrevivência espacial com naves em 3D, feito para jogar com um só dedo. A tua nave dispara sozinha: tu desvias-te, apanhas cristais de energia e escolhes as melhorias certas enquanto as hordas te cercam por todos os lados.
+
+★ 28 NAVES EM 3D
+Cada nave tem as suas características e um poder especial só dela. Duas naves exclusivas só aparecem a quem derrota o boss final da Expedição de Guilda.
+
+★ ÁRVORE DE EVOLUÇÃO COM 3 CAMINHOS
+Escolhe o caminho de cada nave: Tanque (casco, blindagem e espinhos), Dano (poder de fogo e críticos) ou Equilibrado (um pouco de tudo). As melhorias aparecem na tua nave: placas de blindagem, canhões extra, drones e escudos.
+
+★ ARMAS QUE EVOLUEM ATÉ ULTIMATE
+Cada nave escolhe uma de duas armas principais e evolui-a até à forma Ultimate. Em cada partida juntas até 15 armas auxiliares: mísseis teleguiados, satélites, arco iónico, vórtices, ataques orbitais e muito mais.
 
 ★ 10 SETORES, DE PLUTÃO AO SOL
-Plutão, Neptuno, Úrano, Saturno, Júpiter, Marte, Lua, Vénus, Mercúrio e o Sol: cada setor tem o seu aspeto, os seus perigos e mais dificuldade. Para avançar tens de encontrar 1, 2 ou 3 artefactos perdidos, guardados por monstros de elite.
+Cada planeta tem o seu aspeto e perigos novos: ventos solares, granizo de cristais, tempestades elétricas, radiação, chuva ácida e erupções do Sol. Para avançar encontra os artefactos perdidos.
 
-★ HORDAS GIGANTES
-Larvas, medusas, caranguejos espaciais, vermes blindados e piratas que disparam de longe. Cercos em anel, muralhas de monstros e enxames, cada vez mais rápidos e mais perigosos.
+★ MUNDO ABERTO SEM LIMITE DE TEMPO
+Entra e sai quando quiseres. Explora o espaço inteiro com até 4 pilotos, junta-te a uma de duas facções, cumpre contratos difíceis, abre cofres e enfrenta eventos e bosses. Quanto mais longe da estação, mais perigoso.
+
+★ EXPEDIÇÕES DE GUILDA
+Cria uma guilda com os teus amigos e enfrenta uma expedição de 15 desafios, de 45 minutos a 1 hora. No fim espera-te o Leviatã, com armas e naves exclusivas como recompensa.
 
 ★ BOSSES ÉPICOS
-O Kraken do Vazio aparece várias vezes por partida, com aviso antes de chegar. Os melhores pilotos podem ainda abrir o Portal do Desafio e enfrentar a Sentinela Solar.
+O Kraken do Vazio aparece com aviso antes de chegar. A Sentinela Solar guarda a forma Ultimate das armas.
 
-★ 20 NAVES DIFERENTES
-Cada nave começa com poderes próprios, e as mais raras têm poderes especiais exclusivos: roubar vida, renascer como uma fénix, ignorar buracos negros, descargas elétricas automáticas…
-
-★ 5 ARMAS, NÍVEL 10 ULTIMATE
-Escolhe até 5 armas por partida e evolui-as até ao nível 9. O nível 10 desbloqueia a versão Ultimate: Canhão Solar, Constelação, Escudo Estelar, Chuva de Bombas e Tempestade Iónica.
-
-★ UM ESPAÇO CHEIO DE PERIGOS
-Cinturas de asteroides que te encurralam, nebulosas que te abrandam e buracos negros que te puxam. Rebenta meteoros para ganhar créditos, kits de reparação, escudos e bombas.
-
-★ JOGA COM AMIGOS
-Cria uma sala, envia o código de 4 letras e joga com até 3 amigos online.
-
-★ EVOLUÇÃO PERMANENTE
-Usa os créditos na árvore de evolução, cumpre missões para ganhar naves grátis e bate os teus recordes.
+★ COMBATE CHEIO DE ENERGIA
+Balas de plasma, raios laser, explosões e um som espacial com motores, lasers e ambiente do espaço.
 
 ★ O TEU PROGRESSO SEMPRE CONTIGO
-Entra com Google ou email e continua no mesmo ponto noutro telemóvel.
+Entra com Google ou email e continua no mesmo ponto noutro telemóvel. Cumpre missões para ganhar créditos e bilhetes para naves novas.
 
-Partidas curtas, perfeitas para jogar em qualquer lado. Boa sorte, piloto!
+Partidas curtas ou exploração sem fim: tu escolhes. Boa sorte, piloto!
 
 ## Categoria
 Jogos > Ação (ou Arcada)
@@ -63,7 +63,7 @@ https://poeira-estelar.web.app/privacidade.html#apagar
 |---|---|
 | Ícone da app (512×512) | `store/icone-512.png` |
 | Gráfico de destaque (1024×500) | `store/destaque-1024x500.png` |
-| Capturas de ecrã do telemóvel (2 a 8) | `store/capturas/1-menu.png` … `5-alerta-boss.png` |
+| Capturas de ecrã do telemóvel (2 a 8) | `store/capturas/1-menu.png` … `5-hangar.png` |
 
 ---
 
