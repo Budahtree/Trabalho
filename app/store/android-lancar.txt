@@ -3,4 +3,4 @@
 faixa=alpha
 # estado: completed (sai logo) | draft (fica em rascunho na consola, para carregares em "Lançar")
 estado=draft
-notas=Primeira versão do Poeira Estelar: naves 3D, Mundo Aberto, Expedições de Guilda e árvore de evolução.
+notas=Primeira versão do Poeira Estelar: naves 3D, Mundo Aberto, Expedições de Guilda e árvore de evolução com 3 caminhos.
