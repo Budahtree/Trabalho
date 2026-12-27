@@ -1,0 +1,6 @@
+# Alterar este ficheiro (no ramo do jogo) lança uma nova versão Android na Google Play.
+# faixa: internal (teste interno) | alpha (teste fechado) | production (produção)
+faixa=alpha
+# estado: completed (sai logo) | draft (fica em rascunho na consola, para carregares em "Lançar")
+estado=draft
+notas=Primeira versão do Poeira Estelar: naves 3D, Mundo Aberto, Expedições de Guilda e árvore de evolução.

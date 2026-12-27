@@ -1,0 +1,78 @@
+# Compila, assina e envia o Poeira Estelar Android para a Google Play.
+# Corre quando app/store/android-lancar.txt muda, ou à mão (Actions > Android Google Play > Run workflow).
+name: Android Google Play
+
+on:
+  push:
+    branches: [claude/ecstatic-lovelace-n8srkf]
+    paths: ['app/store/android-lancar.txt', '.github/workflows/android-play.yml']
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Ler definições do lançamento
+        id: cfg
+        run: |
+          f=app/store/android-lancar.txt
+          echo "faixa=$(grep '^faixa=' $f | cut -d= -f2)" >> $GITHUB_OUTPUT
+          echo "estado=$(grep '^estado=' $f | cut -d= -f2)" >> $GITHUB_OUTPUT
+          mkdir -p notas && grep '^notas=' $f | cut -d= -f2- > notas/whatsnew-pt-PT
+      - name: Verificar chaves
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          GS: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          ok=1
+          [ -n "$KS" ] || { echo "::error::Falta o secret ANDROID_KEYSTORE_BASE64"; ok=0; }
+          [ -n "$KP" ] || { echo "::error::Falta o secret ANDROID_KEYSTORE_PASSWORD"; ok=0; }
+          [ -n "$SA" ] || { echo "::error::Falta o secret PLAY_SERVICE_ACCOUNT_JSON"; ok=0; }
+          [ -n "$GS" ] || echo "::warning::Falta o secret GOOGLE_SERVICES_JSON (login Google na app Android não vai funcionar)"
+          [ $ok = 1 ]
+      - name: Construir o jogo
+        working-directory: app
+        run: npm ci && npm run build && npx cap sync android
+      - name: Preparar chaves
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          GS: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          echo "$KS" | base64 -d > $RUNNER_TEMP/upload.jks
+          if [ -n "$GS" ]; then printf '%s' "$GS" > app/android/app/google-services.json; fi
+      - name: Compilar e assinar (.aab)
+        working-directory: app/android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          VERSION_CODE: ${{ github.run_number }}0
+          VERSION_NAME: 1.0.${{ github.run_number }}
+        run: chmod +x gradlew && ./gradlew bundleRelease --no-daemon
+      - name: Guardar o .aab
+        uses: actions/upload-artifact@v4
+        with:
+          name: poeira-estelar-aab
+          path: app/android/app/build/outputs/bundle/release/app-release.aab
+      - name: Enviar para a Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: pt.poeiraestelar.app
+          releaseFiles: app/android/app/build/outputs/bundle/release/app-release.aab
+          track: ${{ steps.cfg.outputs.faixa }}
+          status: ${{ steps.cfg.outputs.estado }}
+          whatsNewDirectory: notas
