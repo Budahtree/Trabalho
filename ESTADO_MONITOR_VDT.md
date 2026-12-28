@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-25 17:48 (verificação diária)
-- Email verificado até: 2026-12-25 17:45
+- Data/hora: 2026-12-28 17:48 (verificação diária)
+- Email verificado até: 2026-12-28 17:45
 
 ## Estado conhecido
 - TEC registadas até à TEC 126 (folha TEC Extra).
@@ -70,3 +70,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-28 (pedido do Pedro): retiradas da Síntese as linhas 79 a 90 (cálculos auxiliares do Pedro sem formatação: total CAPEX + pré-abertura, capital confirmado, IVA, capital necessário, total de empréstimo e tetos). Os cálculos passaram para dentro da folha Resumo Financiamento NB, que dependia dessas linhas; os valores ficaram iguais.
 - 2026-12-28 (versão do Pedro, passa a ser a base): contratual Oreco (ENC-005) corrigido para 7 307 548,73 € (valor do auto n.º 35); PA-024 100 000 €; PA-032 40 000 €; linha PA-034 (gerador Rolear) apagada pelo Pedro. Corrigidos os #REF! que isso deixou (Novo Banco linha 137 e Plano Pagamentos linha 89, retiradas). A fatura FT-276 (Rolear, FT 4270000186, 14 160 €) ficou sem encomenda ('Enc. não encontrada'): confirmar com o Pedro. TEC Extra: preenchido o Nº 93 na linha 106 (TEC 93 Rev01, -27 867,16 €, aprovada). Nova folha 'Controlo Autos Oreco': autos de dezembro (contratual n.º 35, 16 605,00 €; TEC n.º 39, 155 768,81 €) face ao mapa. TEC: auto 3 956 635,51 € (soma das linhas 3 954 667,91 €) vs aprovado no mapa 3 808 739,85 €; diferença 145 928,06 € nas linhas (maiores: TEC 50 +197 590,89; TEC 54 +100 525,07; TEC 42 +90 567,84; TEC 118 -232 691,78; TEC 122/125/126 aprovadas e ainda fora do auto -35 922,32). Executado Oreco 8 433 516,58 € vs faturado 8 322 413,20 €. Investimento total previsto 16 418 490,87 €.
 - 2026-12-28: o Pedro confirmou que a PA-034 (gerador Rolear, 28 320 €) fica apagada. Não repor. A fatura FT-276 (14 160 €) fica sem encomenda de propósito.
+- 2026-12-28 17:48 (verificação diária): fatura Mensagem Intemporal FT 2026N/102 (auto n.º 1 da OR-26-113, 50% na adjudicação) = 101 057,67 €, IVA autoliquidado, vence a 28/12. Registada como FT-307 (PA-030). PA-030 passa a IVA 0% (autoliquidação). Faturado total 11 467 618,01 € c/IVA; pagamentos futuros 7 725 493,26 €. Sem novas TEC da Oreco nem aprovações. Sem valor: emails internos 'VALEANDRO - NOVO BANCO - Atualização do Mapa dos Trabalhos'; reenvio do estudo dos autos para o acerto (TEC 118).
