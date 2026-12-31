@@ -3,8 +3,8 @@
 Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório, branch `claude/bold-newton-d84qs8`).
 
 ## Última verificação
-- Data/hora: 2026-12-30 17:48 (verificação diária)
-- Email verificado até: 2026-12-30 17:45
+- Data/hora: 2026-12-31 17:48 (verificação diária)
+- Email verificado até: 2026-12-31 17:45
 
 ## Estado conhecido
 - TEC registadas até à TEC 126 (folha TEC Extra).
@@ -73,3 +73,4 @@ Ficheiro principal: `Mapa_Controlo_Investimento_VDT_V04.xlsx` (este repositório
 - 2026-12-28 17:48 (verificação diária): fatura Mensagem Intemporal FT 2026N/102 (auto n.º 1 da OR-26-113, 50% na adjudicação) = 101 057,67 €, IVA autoliquidado, vence a 28/12. Registada como FT-307 (PA-030). PA-030 passa a IVA 0% (autoliquidação). Faturado total 11 467 618,01 € c/IVA; pagamentos futuros 7 725 493,26 €. Sem novas TEC da Oreco nem aprovações. Sem valor: emails internos 'VALEANDRO - NOVO BANCO - Atualização do Mapa dos Trabalhos'; reenvio do estudo dos autos para o acerto (TEC 118).
 - 2026-12-29 17:48 (verificação diária): sem alterações ao mapa. Sem novas TEC, aprovações, adjudicações nem faturas. Sem valor: Novo Banco (Macário Raimundo) responde sobre a atualização do mapa dos trabalhos; José Pais atualizou o orçamento de pré-abertura (admissões e conta de exploração IN TEMPO).
 - 2026-12-30 17:48 (verificação diária): Casa do Esparto (PA-028), 30% da adjudicação = 6 486 € em duas faturas-recibo de 21/12 (FR ATSIRE01FR/47, Maria José Ramos, 3 243 €; FR ATSIRE01FR/36, Manuela Limas, 3 243 €), sem IVA. Registadas como FT-308 e FT-309, por pagar: o Sérgio autorizou o pagamento à Sandra a 29/12, após confirmação dos IBAN. Faturado total 11 474 104,01 € c/IVA. Sem novas TEC da Oreco. A Sandra enviou faturas por WeTransfer (30/12): o conteúdo não está acessível por email, por isso fica por registar até chegar o mapa de pagamentos.
+- 2026-12-31 17:48 (verificação diária): FT-309 Casa do Esparto (Manuela Limas, 3 243 €) paga a 31/12 (comprovativo da Sandra). FT-308 (Maria José Ramos, 3 243 €) ainda por pagar: é preciso reforçar o saldo da conta. Pago total 9 677 936,57 €; pagamentos futuros 7 722 250,26 €. PENDENTE: fatura n.º 12 do César F Guerreiro, validada pelo Miguel Ângelo a 31/12; o PDF é digitalizado e não deu para ler o valor, por isso não está registada. Sem novas TEC da Oreco. Sem valor: Barrocal (orçamento 379 das amenities, adiantamento de 50% até 8/1; é pré-abertura, não entra no mapa); o Sérgio pensa encomendar mais 20 cestos à Casa do Esparto (ainda não confirmado).
